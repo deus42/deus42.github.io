@@ -29,13 +29,9 @@ const flagship: Product = {
   name: 'AllCheck',
   status: 'Open beta',
   tone: 'open',
-  category: 'Web Platform',
-  text: 'Bilingual media catalog and personal library for films, series, games, and books — built for fast discovery and open browsing without an account.',
-  spec: [
-    'Bilingual catalog',
-    'Zero-account browsing',
-    'Films, series, games & books',
-  ],
+  category: 'Media Tracker',
+  text: 'Track, rate, and organize films, series, games, and books in one place — with personal lists, a watch journal, and semantic search.',
+  spec: ['Films, TV, games & books', 'Lists & journal', 'Semantic search'],
   image: {
     src: '/images/plate-allcheck.webp',
     alt: 'Conceptual editorial still life: a stack of cloth-bound books beside a dark film reel and a smoked glass prism on travertine',
@@ -56,9 +52,9 @@ const pair: Product[] = [
     name: 'Capsula',
     status: 'Private beta',
     tone: 'private',
-    category: 'AI Product',
-    text: 'Capsule-wardrobe styling platform built around closed, coherent garment sets, with private photo-grounded visual try-ons.',
-    spec: ['Vision AI', 'Closed garment sets', 'AGPL-3.0'],
+    category: 'Wardrobe & AI',
+    text: 'Build a capsule wardrobe where every piece works together, and preview outfits privately on your own photos.',
+    spec: ['Virtual try-on', 'Capsule outfits', 'AGPL-3.0'],
     image: {
       src: '/images/plate-capsula.webp',
       alt: 'Conceptual editorial still life: a folded charcoal jacket, an ivory linen shirt, and a camel knit arranged on a travertine bench',
@@ -78,9 +74,9 @@ const pair: Product[] = [
     name: 'MoneyWave',
     status: 'Open source',
     tone: 'source',
-    category: 'Financial Systems',
-    text: 'Local-first, SQLCipher-encrypted personal finance engine that turns multi-bank statements into an auditable ledger.',
-    spec: ['SQLCipher', 'Local-first', 'Multi-bank ledger', 'MIT'],
+    category: 'Personal Finance',
+    text: 'Private, local-first personal finance app that turns bank statements into an encrypted database and clear spending reports.',
+    spec: ['SQLCipher', 'Local-first', 'Multi-bank', 'MIT'],
     image: {
       src: '/images/plate-moneywave.webp',
       alt: 'Conceptual editorial still life: graduated blocks in black, brass, and deep green beside a knurled cylinder on travertine',
@@ -116,15 +112,15 @@ const alsoBuilt = [
 const competencies = [
   {
     title: 'Enterprise Architecture',
-    text: 'Cloud modernization across Azure and AWS, identity and SSO boundaries, API governance, and distributed workflows.',
+    text: 'Cloud migrations on Azure and AWS, identity and SSO, API governance, and distributed workflows.',
   },
   {
     title: 'Product Engineering',
-    text: 'End-to-end architecture and production delivery across TypeScript, React, .NET, Python, and Swift.',
+    text: 'End-to-end software delivery in TypeScript, React, .NET, Python, and Swift.',
   },
   {
-    title: 'AI-Native Delivery',
-    text: 'Specification-first workflows, structured knowledge systems, and independent cross-model verification.',
+    title: 'AI-Assisted Engineering',
+    text: 'Written specs, structured project memory, and independent cross-model review before shipping.',
   },
 ];
 
@@ -170,9 +166,9 @@ const pillars = [
 ];
 
 const blueprintTitle =
-  'Systems and delivery architecture: a specification-first delivery loop resting on an enterprise foundation';
+  'Delivery loop resting on twenty years of enterprise architecture experience';
 const blueprintDesc =
-  'Two-band diagram. Upper band, AI-native delivery: a specification-first loop that runs from 01 Written Spec to 02 Architecture & Build, to 03 Independent Verification, marked as the verification gate, to 04 Production. A dashed return path labeled Continuous Refinement leads from Production back to Written Spec. Between the bands, a continuous datum line labeled Shared Architectural Discipline carries three evenly spaced tie-lines down to the foundation. Lower band, Enterprise Core since 2006: one continuous foundation divided into four pillars: Identity & SSO, API Governance, Azure & AWS, and Distributed Workflows.';
+  'Two-band diagram. Upper band, Delivery Loop: runs from 01 Written Spec to 02 Architecture & Build, to 03 Independent Verification, marked as the verification gate, to 04 Production. A dashed return path labeled Iterate leads from Production back to Written Spec. Between the bands, a continuous datum line labeled Same Standards carries three evenly spaced tie-lines down to the foundation. Lower band, Enterprise Experience since 2006: one continuous foundation divided into four pillars: Identity & SSO, API Governance, Azure & AWS, and Distributed Workflows.';
 
 function stageStyle(i: number) {
   if (i === 3) return { stroke: INK, fill: INK, text: PAPER, index: SOFT };
@@ -293,7 +289,7 @@ function Datum({
         textAnchor="middle"
         fill={STONE}
       >
-        SHARED ARCHITECTURAL DISCIPLINE
+        SAME STANDARDS
       </text>
       <path
         d={`M${x1} ${y}H${x2}M${x1} ${y - 4}V${y + 4}M${x2} ${y - 4}V${y + 4}`}
@@ -347,7 +343,7 @@ function BlueprintWide() {
       <Tick x={798} y={246} />
 
       <text className="bp-tier" x={x0} y={28} fill={INK}>
-        AI-NATIVE DELIVERY
+        DELIVERY LOOP
       </text>
       {[0, 1, 2].map((i) => (
         <path
@@ -362,14 +358,14 @@ function BlueprintWide() {
         <Stage key={label} i={i} x={left(i)} y={y} w={w} h={h} />
       ))}
       <path
-        d={`M${center(3)} ${y + h + 2}V${loopY}H${mid + 80}`}
+        d={`M${center(3)} ${y + h + 2}V${loopY}H${mid + 34}`}
         fill="none"
         stroke={STONE}
         strokeWidth="0.85"
         strokeDasharray="3 3"
       />
       <path
-        d={`M${mid - 80} ${loopY}H${center(0)}V${y + h + 2}`}
+        d={`M${mid - 34} ${loopY}H${center(0)}V${y + h + 2}`}
         fill="none"
         stroke={STONE}
         strokeWidth="0.85"
@@ -383,7 +379,7 @@ function BlueprintWide() {
         textAnchor="middle"
         fill={STONE}
       >
-        CONTINUOUS REFINEMENT
+        ITERATE
       </text>
 
       <Datum
@@ -426,7 +422,7 @@ function BlueprintWide() {
       ))}
       <path d="M16 220H792" stroke={INK} strokeWidth="1.2" />
       <text className="bp-tier" x={x0} y={238} fill={INK}>
-        ENTERPRISE CORE · SINCE 2006
+        ENTERPRISE EXPERIENCE · SINCE 2006
       </text>
     </svg>
   );
@@ -468,7 +464,7 @@ function BlueprintCompact() {
       <Tick x={312} y={372} />
 
       <text className="bp-tier" x={14} y={26} fill={INK}>
-        AI-NATIVE DELIVERY
+        DELIVERY LOOP
       </text>
       {[0, 1, 2].map((i) => (
         <path
@@ -498,7 +494,7 @@ function BlueprintCompact() {
         transform={`rotate(90 ${loopX + 10} ${(loopTop + loopBottom) / 2})`}
         fill={STONE}
       >
-        CONTINUOUS REFINEMENT
+        ITERATE
       </text>
 
       <Datum
@@ -538,7 +534,7 @@ function BlueprintCompact() {
       ))}
       <path d="M10 340H310" stroke={INK} strokeWidth="1.2" />
       <text className="bp-tier" x={14} y={358} fill={INK}>
-        ENTERPRISE CORE · SINCE 2006
+        ENTERPRISE EXPERIENCE · SINCE 2006
       </text>
     </svg>
   );
@@ -623,7 +619,7 @@ export default function Home() {
           </a>
           <nav aria-label="Main navigation">
             <a href="#products">Products</a>
-            <a href="#practice">Practice</a>
+            <a href="#experience">Experience</a>
             <a href="#contact">Contact</a>
           </nav>
         </div>
@@ -638,10 +634,9 @@ export default function Home() {
               </p>
               <h1 id="hero-title">Oleksii Gapchenko</h1>
               <p className="hero-lead">
-                Twenty years designing <em>enterprise systems</em>, cloud
-                platforms, and large-scale modernizations — alongside{' '}
-                <em>independent production software</em> built with AI-native
-                engineering workflows.
+                Twenty years designing <em>enterprise systems</em> and cloud
+                platforms — alongside <em>my own software</em>, built with AI
+                coding workflows.
               </p>
             </div>
             <figure className="hero-plate">
@@ -662,12 +657,12 @@ export default function Home() {
           </div>
           <dl className="spec-strip">
             <div>
-              <dt>Experience</dt>
+              <dt>Career</dt>
               <dd>Since 2006 · 20 years</dd>
             </div>
             <div>
               <dt>Focus</dt>
-              <dd>Enterprise architecture &amp; product systems</dd>
+              <dd>Enterprise architecture &amp; own software</dd>
             </div>
             <div>
               <dt>Location</dt>
@@ -694,8 +689,7 @@ export default function Home() {
               <span>01</span> / Products
             </h2>
             <p className="chapter-note">
-              Independent software designed, architected, and operated in
-              production.
+              Independent software I design, build, and run in production.
             </p>
           </div>
           <div className="plates">
@@ -735,30 +729,28 @@ export default function Home() {
 
         <section
           className="chapter frame"
-          id="practice"
-          aria-labelledby="practice-title"
+          id="experience"
+          aria-labelledby="experience-title"
         >
           <div className="chapter-rail">
-            <h2 className="chapter-index" id="practice-title">
-              <span>02</span> / Practice
+            <h2 className="chapter-index" id="experience-title">
+              <span>02</span> / Experience
             </h2>
             <p className="chapter-note">
-              Enterprise continuity and independent product discipline.
+              Twenty years in enterprise systems, plus software of my own.
             </p>
           </div>
           <div className="chapter-body">
             <div className="prose">
               <p>
-                For two decades I have led architecture for enterprise
-                modernization: identity and access platforms, cloud platforms
-                across Azure and AWS, API governance, distributed workflows, and
-                complex migrations where continuity matters more than novelty.
+                For twenty years I have led enterprise architecture: identity
+                and access, Azure and AWS cloud platforms, API governance,
+                distributed workflows, and complex migrations on live systems.
               </p>
               <p>
-                The same discipline carries into my own products. Each begins as
-                a written specification, is delivered through multi-model AI
-                engineering workflows, and is verified independently before it
-                reaches production.
+                I build my own software the same way: start from a written spec,
+                build with AI coding agents, and verify every change
+                independently before shipping.
               </p>
             </div>
             <figure className="blueprint-plate">
@@ -803,11 +795,11 @@ export default function Home() {
           </div>
           <div className="chapter-body">
             <h2 className="contact-title" id="contact-title">
-              Correspondence
+              Get in touch
             </h2>
             <p className="contact-line">
-              For architecture advisory, technical leadership, or conversations
-              around software and AI engineering.
+              For architecture consulting, technical leadership, or a
+              conversation about software and AI.
             </p>
             <CopyEmail />
             <ul className="contact-links" aria-label="Profiles">

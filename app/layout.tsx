@@ -27,7 +27,7 @@ const plex = IBM_Plex_Mono({
 const title = 'Oleksii Gapchenko — Principal Architect & Product Founder';
 
 const description =
-  'Oleksii Gapchenko — Principal Architect & Product Founder. Twenty years of enterprise systems, cloud platforms, and large-scale modernization, alongside independent production software: AllCheck, Capsula, and MoneyWave.';
+  'Oleksii Gapchenko — Principal Architect & Product Founder. Twenty years designing enterprise systems and cloud platforms, alongside my own software: AllCheck, Capsula, and MoneyWave.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://deus42.github.io/'),
