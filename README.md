@@ -1,6 +1,6 @@
 # Deus
 
-Personal website for Oleksii Gapchenko. Built with React, TypeScript, and Vinext, with self-hosted fonts and a static export.
+Personal website for Oleksii Gapchenko. Built with React, TypeScript, and Vinext, with self-hosted fonts (`Newsreader`, `Inter`, and `IBM Plex Mono` via `next/font/google`) and a static export.
 
 Live at **https://deus42.github.io/**.
 
@@ -22,13 +22,28 @@ npm run build
 
 ## Content
 
-The page lives in `app/page.tsx`, the design in `app/globals.css`, and small progressive interactions in `app/site-interactions.tsx`. Project links are real: AllCheck is invitation-only, The Getaway is a playable prototype, Routewise links to the AI Maps code, and MoneyWave has no public demo.
+The page lives in `app/page.tsx`, the design in `app/globals.css`, metadata in `app/layout.tsx`, and small progressive interactions in `app/site-interactions.tsx`.
 
-The Futurama section at `/#futurama` describes the private agent setup: Signal coordination, Hermes, Zoidberg/Codex engineering, and Vault-Tec with separate per-agent continuity. Leela is presented as an architect agent and Bender as an IronClaw-based finance and blockchain specialist, both in development. This is an architectural overview, not a live runtime status page; keep model versions, host details, private records, and operational logs out of the public copy.
+The site is an editorial, architectural-monograph page: warm alabaster paper (`#faf9f6`), obsidian ink (`#141413`), `1px` hairline rules (`#e6e3dc`), a `1120px` frame, `Newsreader` for display and titles, `Inter` for body and UI, and `IBM Plex Mono` for indices, metadata, and captions. Deep pine (`#2c4a3e`) marks the open-beta status, the forward arrows in the diagram, and focus outlines; muted bronze (`#8a6934`) marks the private-beta status and the verification gate in the diagram. Images are presented as framed editorial plates on a warm stone mat (`#f3f1eb`) with quiet mono captions. There are no screenshots, portraits, accordions, collapsible sections, side panels, image hover effects, or decorative animation.
 
-The featured MoneyWave card at `/#moneywave` uses its own product mark for a brand preview, followed by a short description and expandable capabilities. The preview is branding, not an app screenshot. Never publish personal amounts, statements, account identifiers, private access URLs, or screenshots of real financial records.
+- **Header:** `Oleksii Gapchenko` wordmark and `Products`, `Practice`, `Contact` anchors.
+- **Opening (`/#top`):** a two-column split with `Principal Architect & Product Founder · Croatia`, the `<h1>` `Oleksii Gapchenko`, and a one-sentence lead with two restrained italic accents on the left, and the architectural study plate (ink top rule, `Architectural Study` / `Croatia · Adriatic` caption) on the right. A four-column specification strip (Experience, Focus, Location, Direct) runs below; it has no bottom rule of its own, so the Products chapter's top rule closes it.
+- **01 / Products (`/#products`):** an asymmetric layout. AllCheck (`01`, open beta, `allcheck.app`) is a full-width flagship spread with a large plate on the left and its details on the right. Capsula (`02`, private beta, `capsula.fit` and GitHub) and MoneyWave (`03`, open source, GitHub) sit below as a balanced two-column pair. Each product has a mono index, status, and category, a short description, a mono engineering signature (for example `SQLCipher · Local-first · Multi-bank ledger · MIT`, with licences shown here), and a link bar. A single `Also built` line links Untagged, StandUp Pal, and Afterchess.
+- **02 / Practice (`/#practice`):** two paragraphs on enterprise modernization and specification-first, multi-model AI engineering, then Fig. 01, an inline SVG two-band schematic. The upper band (AI-native delivery) is a loop: Written Spec → Architecture & Build → Independent Verification (the bronze gate) → Production, with a dashed `Continuous Refinement` return path back to Written Spec. A datum line labelled `Shared Architectural Discipline`, with three tie-lines, sits on the lower band: one Enterprise Core foundation (since 2006) divided into four pillars, Identity & SSO, API Governance, Azure & AWS, and Distributed Workflows. A three-column competency matrix and the stack line follow. Fig. 01 defaults to a compact stacked drawing and switches to the wide drawing at desktop widths (`1120px` and up); print always uses the wide drawing.
+- **03 / Contact (`/#contact`) and colophon:** a full-bleed obsidian closing band. The left rail has `03 / Contact` and a decorative `OG` monogram (`2006 — 2026`, hidden at `960px` and below); the right column has `Correspondence`, the copyable email, and LinkedIn, GitHub, and X. The colophon closes the band. Print renders the band as white paper with dark ink.
 
-The hero is original generated architectural artwork, not a photograph of a real landmark. The portrait comes from Oleksii's public GitHub profile. The game image is an actual development screenshot. AllCheck uses its own app icon. No personal project databases or private financial records are part of this website.
+The four plates are conceptual, generated editorial imagery. They are not product screenshots, photographs of real places, or records of real data, and they contain no text, faces, or logos. They are the only files in `public/images/`:
+
+- `public/images/architecture-study.webp` (1536×1024) — a conceptual architectural study of a cast-concrete spiral staircase above the Adriatic.
+- `public/images/plate-allcheck.webp` (1200×750) — a still life of books, a film reel, and a glass prism.
+- `public/images/plate-capsula.webp` (1200×750) — a still life of three folded garments on travertine.
+- `public/images/plate-moneywave.webp` (1200×750) — a still life of graduated blocks and a knurled cylinder.
+
+`public/og-card.png` (1200×630) is the Open Graph and Twitter `summary_large_image` card, wired up in `app/layout.tsx`.
+
+Keep employer names, private hostnames, model versions, operational logs, agent-setup details, and personal records out of public copy.
+
+No personal project databases, financial records, personal wardrobe photos, or local Road to AGI analytics are part of the public website.
 
 ## Deployment
 

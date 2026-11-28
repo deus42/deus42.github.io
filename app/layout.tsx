@@ -1,47 +1,70 @@
-import type { Metadata } from 'next';
-import { Space_Grotesk, IBM_Plex_Mono } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { IBM_Plex_Mono, Inter, Newsreader } from 'next/font/google';
 import './globals.css';
-const space = Space_Grotesk({
-  variable: '--font-space',
+
+const newsreader = Newsreader({
+  variable: '--font-newsreader',
   subsets: ['latin'],
+  style: ['normal', 'italic'],
+  axes: ['opsz'],
   display: 'swap',
 });
+
+const inter = Inter({
+  variable: '--font-inter',
+  subsets: ['latin'],
+  weight: '400',
+  display: 'swap',
+});
+
 const plex = IBM_Plex_Mono({
   variable: '--font-plex',
   subsets: ['latin'],
-  weight: ['400', '500'],
+  weight: '400',
   display: 'swap',
 });
+
+const title = 'Oleksii Gapchenko — Principal Architect & Product Founder';
+
+const description =
+  'Oleksii Gapchenko — Principal Architect & Product Founder. Twenty years of enterprise systems, cloud platforms, and large-scale modernization, alongside independent production software: AllCheck, Capsula, and MoneyWave.';
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://deus42.github.io/'),
-  title: 'Deus — Oleksii Gapchenko, solutions architect',
-  description:
-    'Oleksii Gapchenko, solutions architect in Croatia. Enterprise systems for work; a media library, a browser RPG, a map workspace, and a finance app built for myself.',
+  title,
+  description,
   alternates: { canonical: '/' },
+  authors: [{ name: 'Oleksii Gapchenko' }],
   openGraph: {
-    title: 'Deus — Oleksii Gapchenko',
-    description:
-      'Solutions architect in Croatia. Four personal projects: AllCheck, The Getaway, Routewise, and MoneyWave.',
-    type: 'website',
+    title,
+    description,
+    type: 'profile',
     locale: 'en_US',
     url: 'https://deus42.github.io/',
+    images: [{ url: '/og-card.png', width: 1200, height: 630, alt: title }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+    images: [{ url: '/og-card.png', alt: title }],
   },
   icons: { icon: '/favicon.svg' },
 };
+
+export const viewport: Viewport = {
+  themeColor: '#faf9f6',
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <head>
-        <link
-          rel="preload"
-          href="/images/architecture-study.webp"
-          as="image"
-          fetchPriority="high"
-        />
-      </head>
-      <body className={`${space.variable} ${plex.variable}`}>{children}</body>
+    <html
+      lang="en"
+      className={`${newsreader.variable} ${inter.variable} ${plex.variable}`}
+    >
+      <body>{children}</body>
     </html>
   );
 }
