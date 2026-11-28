@@ -31,7 +31,7 @@ const flagship: Product = {
   tone: 'open',
   category: 'Media Tracker',
   text: 'Track, rate, and organize films, series, games, and books in one place — with personal lists, a watch journal, and semantic search.',
-  spec: ['Films, TV, games & books', 'Lists & journal', 'Semantic search'],
+  spec: ['Films, TV, games, books', 'Lists, journal', 'Semantic search'],
   image: {
     src: '/images/plate-allcheck.webp',
     alt: 'Conceptual editorial still life: a stack of cloth-bound books beside a dark film reel and a smoked glass prism on travertine',
@@ -52,7 +52,7 @@ const pair: Product[] = [
     name: 'Capsula',
     status: 'Private beta',
     tone: 'private',
-    category: 'Wardrobe & AI',
+    category: 'Personal Style',
     text: 'Build a capsule wardrobe where every piece works together, and preview outfits privately on your own photos.',
     spec: ['Virtual try-on', 'Capsule outfits', 'AGPL-3.0'],
     image: {
@@ -153,22 +153,22 @@ const SOFT = '#c8c4bc';
 
 const stages = [
   'Written Spec',
-  'Architecture & Build',
+  'Design and Build',
   'Independent Verification',
   'Production',
 ];
 
 const pillars = [
-  'Identity & SSO',
+  'Identity and Access',
   'API Governance',
-  'Azure & AWS',
+  'Azure and AWS',
   'Distributed Workflows',
 ];
 
 const blueprintTitle =
   'Delivery loop resting on twenty years of enterprise architecture experience';
 const blueprintDesc =
-  'Two-band diagram. Upper band, Delivery Loop: runs from 01 Written Spec to 02 Architecture & Build, to 03 Independent Verification, marked as the verification gate, to 04 Production. A dashed return path labeled Iterate leads from Production back to Written Spec. Between the bands, a continuous datum line labeled Same Standards carries three evenly spaced tie-lines down to the foundation. Lower band, Enterprise Experience since 2006: one continuous foundation divided into four pillars: Identity & SSO, API Governance, Azure & AWS, and Distributed Workflows.';
+  'Two-band diagram. Upper band, Delivery Loop: runs from 01 Written Spec to 02 Design and Build, to 03 Independent Verification, marked as the verification gate, to 04 Production. A dashed return path labeled Iterate leads from Production back to Written Spec. Between the bands, a continuous datum line labeled Same Standards carries three evenly spaced tie-lines down to the foundation. Lower band, Enterprise Experience since 2006: one continuous foundation divided into four pillars: Identity and Access, API Governance, Azure and AWS, and Distributed Workflows.';
 
 function stageStyle(i: number) {
   if (i === 3) return { stroke: INK, fill: INK, text: PAPER, index: SOFT };
@@ -629,14 +629,12 @@ export default function Home() {
         <section className="hero frame" id="top" aria-labelledby="hero-title">
           <div className="hero-split">
             <div className="hero-copy">
-              <p className="eyebrow">
-                Principal Architect &amp; Product Founder · Croatia
-              </p>
+              <p className="eyebrow">Software Architect</p>
               <h1 id="hero-title">Oleksii Gapchenko</h1>
               <p className="hero-lead">
                 Twenty years designing <em>enterprise systems</em> and cloud
-                platforms — alongside <em>my own software</em>, built with AI
-                coding workflows.
+                platforms — and building <em>independent software</em>{' '}
+                with&nbsp;AI.
               </p>
             </div>
             <figure className="hero-plate">
@@ -658,11 +656,11 @@ export default function Home() {
           <dl className="spec-strip">
             <div>
               <dt>Career</dt>
-              <dd>Since 2006 · 20 years</dd>
+              <dd>Since 2006</dd>
             </div>
             <div>
               <dt>Focus</dt>
-              <dd>Enterprise architecture &amp; own software</dd>
+              <dd>Cloud platforms, identity, AI</dd>
             </div>
             <div>
               <dt>Location</dt>
@@ -759,7 +757,7 @@ export default function Home() {
                 <BlueprintCompact />
               </div>
               <figcaption className="plate-caption">
-                <span>Fig. 01 · Systems &amp; Delivery Architecture</span>
+                <span>Fig. 01 · Architecture and Delivery</span>
                 <span>Specification-First</span>
               </figcaption>
             </figure>
