@@ -31,10 +31,10 @@ jobs:
         run: npm run lint
       - name: Build static website
         run: npm run build
+      - name: Verify built site (landmarks, anchors, assets, email markup)
+        run: node scripts/verify-dist.mjs
       - name: Check types
         run: npx tsc --noEmit
-      - name: Verify static entry point
-        run: test -s dist/client/index.html
       - name: Upload website
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
