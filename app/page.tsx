@@ -109,7 +109,13 @@ const alsoBuilt = [
   },
 ];
 
-const competencies = [
+type Competency = {
+  title: string;
+  text: string;
+  link?: { label: string; href: string };
+};
+
+const competencies: Competency[] = [
   {
     title: 'Enterprise Architecture',
     text: 'Cloud migrations on Azure and AWS, identity and SSO, API governance, and distributed workflows.',
@@ -121,6 +127,7 @@ const competencies = [
   {
     title: 'AI-Assisted Engineering',
     text: 'Written specs, structured project memory, and independent cross-model review before shipping.',
+    link: { label: 'Read the Agentic Playbook', href: '/playbook' },
   },
 ];
 
@@ -540,10 +547,10 @@ function BlueprintCompact() {
   );
 }
 
-function Arrow() {
+function Arrow({ glyph = '↗' }: { glyph?: '↗' | '→' }) {
   return (
     <span className="arrow" aria-hidden="true">
-      ↗
+      {glyph}
     </span>
   );
 }
@@ -620,6 +627,8 @@ export default function Home() {
           <nav aria-label="Main navigation">
             <a href="#products">Products</a>
             <a href="#experience">Experience</a>
+            {/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- static export: full-document load */}
+            <a href="/playbook">Playbook</a>
             <a href="#contact">Contact</a>
           </nav>
         </div>
@@ -765,7 +774,19 @@ export default function Home() {
               {competencies.map((item) => (
                 <div key={item.title}>
                   <dt>{item.title}</dt>
-                  <dd>{item.text}</dd>
+                  <dd>
+                    {item.text}
+                    {item.link ? (
+                      // oxlint-disable-next-line nextjs/no-html-link-for-pages -- static export: full-document load
+                      <a
+                        className="text-link matrix-link"
+                        href={item.link.href}
+                      >
+                        {item.link.label}
+                        <Arrow glyph="→" />
+                      </a>
+                    ) : null}
+                  </dd>
                 </div>
               ))}
             </dl>

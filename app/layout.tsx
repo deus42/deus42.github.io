@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Mono, Inter, Newsreader } from 'next/font/google';
+import { IBM_Plex_Mono, Inter, Literata, Newsreader } from 'next/font/google';
 import './globals.css';
 
 const newsreader = Newsreader({
@@ -10,16 +10,26 @@ const newsreader = Newsreader({
   display: 'swap',
 });
 
+// Newsreader ships Latin only; Literata (same optical-size lineage) carries
+// Cyrillic text so Ukrainian pages keep an editorial serif voice.
+const literata = Literata({
+  variable: '--font-serif-cyrillic',
+  subsets: ['cyrillic'],
+  style: ['normal', 'italic'],
+  weight: ['400', '500'],
+  display: 'swap',
+});
+
 const inter = Inter({
   variable: '--font-inter',
-  subsets: ['latin'],
-  weight: '400',
+  subsets: ['latin', 'cyrillic'],
+  weight: ['400', '500'],
   display: 'swap',
 });
 
 const plex = IBM_Plex_Mono({
   variable: '--font-plex',
-  subsets: ['latin'],
+  subsets: ['latin', 'cyrillic'],
   weight: '400',
   display: 'swap',
 });
@@ -62,7 +72,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${inter.variable} ${plex.variable}`}
+      className={`${newsreader.variable} ${literata.variable} ${inter.variable} ${plex.variable}`}
     >
       <body>{children}</body>
     </html>

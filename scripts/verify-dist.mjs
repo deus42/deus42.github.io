@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Post-build smoke check for the static site. Usage: node scripts/verify-dist.mjs [dist-dir]
-// Fails (exit 1) when the built entry point, landmarks, anchors, local assets or email markup are broken,
-// or when anything under the dist directory is a symlink or resolves outside it (Pages dereferences links).
+// Checks every page route (home and /playbook): fails (exit 1) when an entry point, landmarks, anchors,
+// local assets or (home only) email markup are broken, or when anything under the dist directory is a
+// symlink or resolves outside it (Pages dereferences links).
 import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,11 +36,23 @@ let entries = 0;
   }
 })(dist);
 
-const indexPath = join(dist, 'index.html');
-if (!existsSync(indexPath) || !lstatSync(indexPath).isFile() || statSync(indexPath).size === 0) {
-  fail(`${indexPath} is missing or empty`);
-  bail(failures.join('; '));
-}
+// Page routes to verify. Root must be index.html inside dist; subroutes resolve like a static host
+// (<route>/index.html, then <route>.html) and must stay inside dist.
+const pages = [
+  { route: '/', email: true },
+  { route: '/playbook', email: false },
+];
+const resolvePage = route => {
+  if (route === '/') {
+    const index = join(dist, 'index.html');
+    return existsSync(index) && lstatSync(index).isFile() && inside(realpathSync(index)) ? index : undefined;
+  }
+  const base = resolve(dist, '.' + (route.startsWith('/') ? route : '/' + route));
+  if (!base.startsWith(dist + sep)) return undefined;
+  return [join(base, 'index.html'), `${base.replace(/[\\/]$/, '')}.html`].find(
+    candidate => existsSync(candidate) && lstatSync(candidate).isFile() && inside(realpathSync(candidate)),
+  );
+};
 
 // --- Minimal, comment-aware HTML scanning -------------------------------------------------------
 const decode = value => value
@@ -47,98 +60,158 @@ const decode = value => value
   .replace(/&#(\d+);/g, (_, number) => String.fromCodePoint(Number(number)))
   .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
-// Drop comments and the raw bodies of <script>/<style> in a single left-to-right pass so
-// comment markers inside a script/style string never swallow markup after </script>.
-const source = readFileSync(indexPath, 'utf8').replace(
-  /(<(script|style)\b[^>]*>)[\s\S]*?(<\/\2\s*>|$)|<!--[\s\S]*?(?:-->|$)/gi,
-  (_, open, _tag, close) => (open ? `${open}${close ?? ''}` : ''),
-);
-
 const attributePattern = /([^\s"'<>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
-const tags = [];
-for (const match of source.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:"[^"]*"|'[^']*'|[^'">])*)>/g)) {
-  const attributes = {};
-  for (const attribute of match[3].matchAll(attributePattern)) {
-    const name = attribute[1].toLowerCase();
-    if (!(name in attributes)) attributes[name] = decode(attribute[2] ?? attribute[3] ?? attribute[4] ?? '');
+
+const parsedHtmlCache = new Map();
+function parseHtml(filePath) {
+  const key = realpathSync(filePath);
+  const cached = parsedHtmlCache.get(key);
+  if (cached) return cached;
+
+  // Drop comments and the raw bodies of <script>/<style> in a single left-to-right pass so
+  // comment markers inside a script/style string never swallow markup after </script>.
+  const source = readFileSync(filePath, 'utf8').replace(
+    /(<(script|style)\b[^>]*>)[\s\S]*?(<\/\2\s*>|$)|<!--[\s\S]*?(?:-->|$)/gi,
+    (_, open, _tag, close) => (open ? `${open}${close ?? ''}` : ''),
+  );
+
+  const tags = [];
+  for (const match of source.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:"[^"]*"|'[^']*'|[^'">])*)>/g)) {
+    const attributes = {};
+    for (const attribute of match[3].matchAll(attributePattern)) {
+      const name = attribute[1].toLowerCase();
+      if (!(name in attributes)) attributes[name] = decode(attribute[2] ?? attribute[3] ?? attribute[4] ?? '');
+    }
+    tags.push({ name: match[2].toLowerCase(), closing: match[1] === '/', attributes, start: match.index, end: match.index + match[0].length });
   }
-  tags.push({ name: match[2].toLowerCase(), closing: match[1] === '/', attributes, start: match.index, end: match.index + match[0].length });
-}
-const elements = tags.filter(tag => !tag.closing);
-const find = (name, predicate = () => true) => elements.filter(tag => tag.name === name && predicate(tag.attributes));
-const hasClass = (attributes, token) => (attributes.class ?? '').split(/\s+/).includes(token);
-const textAfter = tag => {
-  const close = tags.find(candidate => candidate.closing && candidate.name === tag.name && candidate.start >= tag.end);
-  return decode(source.slice(tag.end, close ? close.start : tag.end).replace(/<[^>]*>/g, '')).trim();
-};
-
-// Document basics and landmarks.
-if (!/^\s*<!doctype html>/i.test(source)) fail('index.html has no doctype');
-if (!find('html', a => a.lang?.trim()).length) fail('<html> has no lang attribute');
-const titleTag = find('title')[0];
-const title = titleTag ? textAfter(titleTag) : '';
-if (!title) fail('missing or empty <title>');
-if (!find('meta', a => a.name?.toLowerCase() === 'description' && a.content?.trim()).length) fail('missing meta description');
-if (!find('meta', a => a.name?.toLowerCase() === 'viewport').length) fail('missing viewport meta');
-if (!find('header').length) fail('missing <header> landmark');
-if (!find('nav', a => a['aria-label']?.trim()).length) fail('missing labelled <nav> landmark');
-if (!find('main', a => a.id?.trim()).length) fail('missing <main id> landmark');
-if (!find('footer').length) fail('missing <footer> landmark');
-if (find('h1').length !== 1) fail('page must have exactly one <h1>');
-
-// Every internal #anchor resolves to an id in the same document.
-const ids = new Set(elements.map(tag => tag.attributes.id).filter(Boolean));
-const anchors = new Set(find('a', a => a.href?.startsWith('#')).map(tag => tag.attributes.href.slice(1)));
-for (const anchor of anchors) {
-  if (!anchor) fail('empty href="#" link');
-  else if (!ids.has(anchor)) fail(`anchor #${anchor} has no element with that id`);
+  const elements = tags.filter(tag => !tag.closing);
+  const ids = new Set(elements.map(tag => tag.attributes.id).filter(Boolean));
+  const parsed = { source, tags, elements, ids };
+  parsedHtmlCache.set(key, parsed);
+  return parsed;
 }
 
-// Every local href/src/srcset target resolves to a real, non-empty file inside the dist directory.
-const references = new Set();
-for (const tag of elements) {
-  for (const key of ['href', 'src']) if (key in tag.attributes) references.add(tag.attributes[key]);
-  if (tag.attributes.srcset) for (const part of tag.attributes.srcset.split(',')) references.add(part.trim().split(/\s+/)[0]);
-}
 let checkedAssets = 0;
-for (const reference of references) {
-  if (!reference.trim()) { fail('empty href/src attribute'); continue; }
-  if (/^(?:#|[a-z][a-z0-9+.-]*:|\/\/)/i.test(reference)) continue; // anchors, mailto:, https:, data:, protocol-relative
-  let path;
-  try { path = decodeURIComponent(reference.split(/[?#]/)[0]); } catch { fail(`undecodable reference ${reference}`); continue; }
-  const base = resolve(dist, '.' + (path.startsWith('/') ? path : '/' + path));
-  if (base !== dist && !base.startsWith(dist + sep)) { fail(`${reference} escapes the dist directory`); continue; }
-  const candidates = [base, join(base, 'index.html'), `${base}.html`];
-  const file = candidates.find(candidate => existsSync(candidate) && statSync(candidate).isFile());
-  checkedAssets += 1;
-  if (!file || statSync(file).size === 0) fail(`local reference ${reference} does not resolve to a non-empty file`);
-  else if (!inside(realpathSync(file))) fail(`local reference ${reference} resolves outside dist`);
+const summaries = [];
+
+function verifyPage({ route, email }) {
+  const pagePath = resolvePage(route);
+  const label = route === '/' ? 'index.html' : relative(dist, pagePath ?? join(dist, route)) || route;
+  const failPage = message => fail(`${label}: ${message}`);
+  if (!pagePath || statSync(pagePath).size === 0) {
+    failPage(route === '/' ? 'index.html is missing or empty' : `route ${route} has no non-empty <route>/index.html or <route>.html`);
+    return;
+  }
+
+  const { source, tags, elements, ids } = parseHtml(pagePath);
+  const find = (name, predicate = () => true) => elements.filter(tag => tag.name === name && predicate(tag.attributes));
+  const hasClass = (attributes, token) => (attributes.class ?? '').split(/\s+/).includes(token);
+  const textAfter = tag => {
+    const close = tags.find(candidate => candidate.closing && candidate.name === tag.name && candidate.start >= tag.end);
+    return decode(source.slice(tag.end, close ? close.start : tag.end).replace(/<[^>]*>/g, '')).trim();
+  };
+
+  // Document basics and landmarks.
+  if (!/^\s*<!doctype html>/i.test(source)) failPage('no doctype');
+  if (!find('html', a => a.lang?.trim()).length) failPage('<html> has no lang attribute');
+  const titleTag = find('title')[0];
+  const title = titleTag ? textAfter(titleTag) : '';
+  if (!title) failPage('missing or empty <title>');
+  if (!find('meta', a => a.name?.toLowerCase() === 'description' && a.content?.trim()).length) failPage('missing meta description');
+  if (!find('meta', a => a.name?.toLowerCase() === 'viewport').length) failPage('missing viewport meta');
+  if (!find('header').length) failPage('missing <header> landmark');
+  if (!find('nav', a => a['aria-label']?.trim()).length) failPage('missing labelled <nav> landmark');
+  if (!find('main', a => a.id?.trim()).length) failPage('missing <main id> landmark');
+  if (!find('footer').length) failPage('missing <footer> landmark');
+  if (find('h1').length !== 1) failPage('page must have exactly one <h1>');
+
+  // Every internal #anchor resolves to an id in the same document.
+  const anchors = new Set(find('a', a => a.href?.startsWith('#')).map(tag => tag.attributes.href.slice(1)));
+  for (const anchor of anchors) {
+    if (!anchor) failPage('empty href="#" link');
+    else if (!ids.has(anchor)) failPage(`anchor #${anchor} has no element with that id`);
+  }
+
+  // Every local href/src/srcset target resolves to a real, non-empty file inside the dist directory,
+  // and any cross-page #fragment resolves to an id in the target HTML file.
+  const references = new Set();
+  for (const tag of elements) {
+    for (const key of ['href', 'src']) if (key in tag.attributes) references.add(tag.attributes[key]);
+    if (tag.attributes.srcset) for (const part of tag.attributes.srcset.split(',')) references.add(part.trim().split(/\s+/)[0]);
+  }
+  let pageAssets = 0;
+  for (const reference of references) {
+    if (!reference.trim()) { failPage('empty href/src attribute'); continue; }
+    if (/^(?:#|[a-z][a-z0-9+.-]*:|\/\/)/i.test(reference)) continue; // anchors, mailto:, https:, data:, protocol-relative
+    const hashIndex = reference.indexOf('#');
+    const rawPath = hashIndex === -1 ? reference : reference.slice(0, hashIndex);
+    const rawFragment = hashIndex === -1 ? null : reference.slice(hashIndex + 1);
+    let path;
+    try { path = decodeURIComponent(rawPath.split('?')[0]); } catch { failPage(`undecodable reference ${reference}`); continue; }
+    const base = resolve(dist, '.' + (path.startsWith('/') ? path : '/' + path));
+    if (base !== dist && !base.startsWith(dist + sep)) { failPage(`${reference} escapes the dist directory`); continue; }
+    const candidates = base === dist
+      ? [join(dist, 'index.html')]
+      : [base, join(base, 'index.html'), `${base.replace(/[\\/]$/, '')}.html`];
+    const file = candidates.find(candidate => existsSync(candidate) && statSync(candidate).isFile());
+    pageAssets += 1;
+    if (!file || statSync(file).size === 0) {
+      failPage(`local reference ${reference} does not resolve to a non-empty file`);
+      continue;
+    }
+    if (!inside(realpathSync(file))) {
+      failPage(`local reference ${reference} resolves outside dist`);
+      continue;
+    }
+    if (rawFragment !== null) {
+      let fragment;
+      try { fragment = decodeURIComponent(rawFragment); } catch { failPage(`undecodable fragment in ${reference}`); continue; }
+      if (!fragment) {
+        failPage(`local reference ${reference} has an empty fragment`);
+      } else if (/\.html?$/i.test(file)) {
+        const target = parseHtml(file);
+        if (!target.ids.has(fragment)) {
+          failPage(`local reference ${reference} targets missing id "#${fragment}" in ${relative(dist, file)}`);
+        }
+      }
+    }
+  }
+  checkedAssets += pageAssets;
+
+  const summary = { label, title, anchors: anchors.size, localAssets: pageAssets };
+
+  // Email markup (home): valid mailto links with matching text, and a complete copy control.
+  if (email) {
+    const mailLinks = find('a', a => /^mailto:/i.test(a.href ?? ''));
+    if (!mailLinks.length) failPage('no mailto link found');
+    for (const link of mailLinks) {
+      const address = link.attributes.href.replace(/^mailto:/i, '').split('?')[0];
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) failPage(`invalid mailto address "${address}"`);
+      if (textAfter(link).toLowerCase() !== address.toLowerCase()) failPage(`mailto text for ${address} is empty or does not match the address`);
+    }
+    const copyBlocks = find('div', a => hasClass(a, 'email-contact'));
+    if (!copyBlocks.length) failPage('missing email-contact copy block');
+    for (const block of copyBlocks) {
+      let depth = 1;
+      let blockEnd = source.length;
+      for (const tag of tags.filter(candidate => candidate.name === 'div' && candidate.start >= block.end)) {
+        depth += tag.closing ? -1 : 1;
+        if (depth === 0) { blockEnd = tag.start; break; }
+      }
+      const inner = elements.filter(tag => tag.start >= block.end && tag.start < blockEnd);
+      const within = (name, predicate = () => true) => inner.filter(tag => tag.name === name && predicate(tag.attributes));
+      if (!within('a', a => hasClass(a, 'email-address') && /^mailto:[^@\s]+@/i.test(a.href ?? '')).length) failPage('email-contact has no email-address mailto link');
+      if (!within('button', a => hasClass(a, 'copy-button') && a['aria-label']?.trim()).length) failPage('copy button is missing or has no aria-label');
+      if (!within('output', a => a['aria-live'] === 'polite').length) failPage('copy status <output aria-live> is missing');
+      if (!within('svg').length) failPage('copy button has no icon');
+    }
+    summary.mailto = mailLinks.length;
+    summary.copyBlocks = copyBlocks.length;
+  }
+  summaries.push(summary);
 }
 
-// Email markup: valid mailto links with matching text, and a complete copy control.
-const mailLinks = find('a', a => /^mailto:/i.test(a.href ?? ''));
-if (!mailLinks.length) fail('no mailto link found');
-for (const link of mailLinks) {
-  const address = link.attributes.href.replace(/^mailto:/i, '').split('?')[0];
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) fail(`invalid mailto address "${address}"`);
-  if (textAfter(link).toLowerCase() !== address.toLowerCase()) fail(`mailto text for ${address} is empty or does not match the address`);
-}
-const copyBlocks = find('div', a => hasClass(a, 'email-contact'));
-if (!copyBlocks.length) fail('missing email-contact copy block');
-for (const block of copyBlocks) {
-  let depth = 1;
-  let blockEnd = source.length;
-  for (const tag of tags.filter(candidate => candidate.name === 'div' && candidate.start >= block.end)) {
-    depth += tag.closing ? -1 : 1;
-    if (depth === 0) { blockEnd = tag.start; break; }
-  }
-  const inner = elements.filter(tag => tag.start >= block.end && tag.start < blockEnd);
-  const within = (name, predicate = () => true) => inner.filter(tag => tag.name === name && predicate(tag.attributes));
-  if (!within('a', a => hasClass(a, 'email-address') && /^mailto:[^@\s]+@/i.test(a.href ?? '')).length) fail('email-contact has no email-address mailto link');
-  if (!within('button', a => hasClass(a, 'copy-button') && a['aria-label']?.trim()).length) fail('copy button is missing or has no aria-label');
-  if (!within('output', a => a['aria-live'] === 'polite').length) fail('copy status <output aria-live> is missing');
-  if (!within('svg').length) fail('copy button has no icon');
-}
+for (const page of pages) verifyPage(page);
 
 if (!existsSync(join(dist, '404.html'))) fail('404.html is missing');
 
@@ -147,4 +220,8 @@ if (failures.length) {
   for (const message of failures) console.error(`  - ${message}`);
   process.exit(1);
 }
-console.log(`verify-dist: OK title="${title}" entries=${entries} anchors=${anchors.size} localAssets=${checkedAssets} mailto=${mailLinks.length} copyBlocks=${copyBlocks.length}`);
+const describe = ({ label, title, anchors, localAssets, mailto, copyBlocks }) =>
+  [`${label} title="${title}"`, `anchors=${anchors}`, `localAssets=${localAssets}`, mailto === undefined ? '' : `mailto=${mailto} copyBlocks=${copyBlocks}`]
+    .filter(Boolean).join(' ');
+console.log(`verify-dist: OK pages=${summaries.length} entries=${entries} localAssets=${checkedAssets}`);
+for (const summary of summaries) console.log(`  - ${describe(summary)}`);
