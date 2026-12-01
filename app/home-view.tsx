@@ -1,153 +1,11 @@
-import { CopyEmail } from './site-interactions';
+/* oxlint-disable nextjs/no-html-link-for-pages -- static export: cross-page links are plain full-document loads */
+
+import { home, type Blueprint, type Product } from './home-content';
+import { CopyEmail, HomeHeader, LegacyLangRedirect } from './site-interactions';
+import { ROUTES, type Lang } from './site-metadata';
 
 const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
 const ownProductExternal = { target: '_blank', rel: 'noopener' } as const;
-
-type ProductLink = {
-  label: string;
-  href: string;
-  ariaLabel?: string;
-  allowReferrer?: boolean;
-};
-
-type Product = {
-  id: string;
-  index: string;
-  name: string;
-  status: string;
-  tone: 'open' | 'private' | 'source';
-  category: string;
-  text: string;
-  spec: string[];
-  image: { src: string; alt: string };
-  links: ProductLink[];
-};
-
-const flagship: Product = {
-  id: 'allcheck',
-  index: '01',
-  name: 'AllCheck',
-  status: 'Open beta',
-  tone: 'open',
-  category: 'Media Tracker',
-  text: 'Track, rate, and organize films, series, games, and books in one place — with personal lists, a watch journal, and semantic search.',
-  spec: ['Films, TV, games, books', 'Lists, journal', 'Semantic search'],
-  image: {
-    src: '/images/plate-allcheck.webp',
-    alt: 'Conceptual editorial still life: a stack of cloth-bound books beside a dark film reel and a smoked glass prism on travertine',
-  },
-  links: [
-    {
-      label: 'allcheck.app',
-      href: 'https://allcheck.app/?utm_source=deus&utm_medium=referral&utm_campaign=portfolio',
-      allowReferrer: true,
-    },
-  ],
-};
-
-const pair: Product[] = [
-  {
-    id: 'capsula',
-    index: '02',
-    name: 'Capsula',
-    status: 'Private beta',
-    tone: 'private',
-    category: 'Personal Style',
-    text: 'Build a capsule wardrobe where every piece works together, and preview outfits privately on your own photos.',
-    spec: ['Virtual try-on', 'Capsule outfits', 'AGPL-3.0'],
-    image: {
-      src: '/images/plate-capsula.webp',
-      alt: 'Conceptual editorial still life: a folded charcoal jacket, an ivory linen shirt, and a camel knit arranged on a travertine bench',
-    },
-    links: [
-      { label: 'capsula.fit', href: 'https://capsula.fit/' },
-      {
-        label: 'GitHub',
-        href: 'https://github.com/deus42/capsula',
-        ariaLabel: 'Capsula on GitHub',
-      },
-    ],
-  },
-  {
-    id: 'moneywave',
-    index: '03',
-    name: 'MoneyWave',
-    status: 'Open source',
-    tone: 'source',
-    category: 'Personal Finance',
-    text: 'Private, local-first personal finance app that turns bank statements into an encrypted database and clear spending reports.',
-    spec: ['SQLCipher', 'Local-first', 'Multi-bank', 'MIT'],
-    image: {
-      src: '/images/plate-moneywave.webp',
-      alt: 'Conceptual editorial still life: graduated blocks in black, brass, and deep green beside a knurled cylinder on travertine',
-    },
-    links: [
-      {
-        label: 'GitHub',
-        href: 'https://github.com/deus42/moneywave',
-        ariaLabel: 'MoneyWave on GitHub',
-      },
-    ],
-  },
-];
-
-const alsoBuilt = [
-  {
-    name: 'Untagged',
-    note: 'surveillance RPG prototype',
-    href: 'https://deus42.github.io/the-getaway/',
-  },
-  {
-    name: 'StandUp Pal',
-    note: 'native macOS utility in Swift',
-    href: 'https://github.com/deus42/standup-pal/releases/latest',
-  },
-  {
-    name: 'Afterchess',
-    note: 'Chess.com to Lichess browser extension',
-    href: 'https://github.com/deus42/afterchess',
-  },
-];
-
-type Competency = {
-  title: string;
-  text: string;
-  link?: { label: string; href: string };
-};
-
-const competencies: Competency[] = [
-  {
-    title: 'Enterprise Architecture',
-    text: 'Cloud migrations on Azure and AWS, identity and SSO, API governance, and distributed workflows.',
-  },
-  {
-    title: 'Product Engineering',
-    text: 'End-to-end software delivery in TypeScript, React, .NET, Python, and Swift.',
-  },
-  {
-    title: 'AI-Assisted Engineering',
-    text: 'Written specs, structured project memory, and independent cross-model review before shipping.',
-    link: { label: 'Read the Agentic Playbook', href: '/playbook' },
-  },
-];
-
-const contactLinks = [
-  {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/deus42/',
-    ariaLabel: 'Oleksii Gapchenko on LinkedIn',
-  },
-  {
-    label: 'GitHub',
-    href: 'https://github.com/deus42',
-    ariaLabel: 'Oleksii Gapchenko on GitHub',
-  },
-  {
-    label: 'X',
-    href: 'https://x.com/deuslexic',
-    ariaLabel: 'Oleksii Gapchenko on X',
-  },
-];
 
 /* ---------- FIG. 01 two-band schematic ---------- */
 
@@ -157,25 +15,6 @@ const PINE = '#2c4a3e';
 const BRONZE = '#8a6934';
 const PAPER = '#faf9f6';
 const SOFT = '#c8c4bc';
-
-const stages = [
-  'Written Spec',
-  'Design and Build',
-  'Independent Verification',
-  'Production',
-];
-
-const pillars = [
-  'Identity and Access',
-  'API Governance',
-  'Azure and AWS',
-  'Distributed Workflows',
-];
-
-const blueprintTitle =
-  'Delivery loop resting on twenty years of enterprise architecture experience';
-const blueprintDesc =
-  'Two-band diagram. Upper band, Delivery Loop: runs from 01 Written Spec to 02 Design and Build, to 03 Independent Verification, marked as the verification gate, to 04 Production. A dashed return path labeled Iterate leads from Production back to Written Spec. Between the bands, a continuous datum line labeled Same Standards carries three evenly spaced tie-lines down to the foundation. Lower band, Enterprise Experience since 2006: one continuous foundation divided into four pillars: Identity and Access, API Governance, Azure and AWS, and Distributed Workflows.';
 
 function stageStyle(i: number) {
   if (i === 3) return { stroke: INK, fill: INK, text: PAPER, index: SOFT };
@@ -204,6 +43,7 @@ function Diamond({ x, y }: { x: number; y: number }) {
 
 function Stage({
   i,
+  label,
   x,
   y,
   w,
@@ -211,6 +51,7 @@ function Stage({
   inline,
 }: {
   i: number;
+  label: string;
   x: number;
   y: number;
   w: number;
@@ -244,7 +85,7 @@ function Stage({
         y={inline ? y + h / 2 + 4 : y + 30}
         fill={style.text}
       >
-        {stages[i]}
+        {label}
       </text>
     </g>
   );
@@ -273,6 +114,7 @@ function ArrowMarker({ id, color }: { id: string; color: string }) {
 }
 
 function Datum({
+  label,
   x1,
   x2,
   y,
@@ -280,6 +122,7 @@ function Datum({
   tieEnd,
   labelX,
 }: {
+  label: string;
   x1: number;
   x2: number;
   y: number;
@@ -296,7 +139,7 @@ function Datum({
         textAnchor="middle"
         fill={STONE}
       >
-        SAME STANDARDS
+        {label}
       </text>
       <path
         d={`M${x1} ${y}H${x2}M${x1} ${y - 4}V${y + 4}M${x2} ${y - 4}V${y + 4}`}
@@ -313,7 +156,7 @@ function Datum({
   );
 }
 
-function BlueprintWide() {
+function BlueprintWide({ bp }: { bp: Blueprint }) {
   const x0 = 22;
   const x1 = 786;
   const w = 176;
@@ -338,8 +181,8 @@ function BlueprintWide() {
       aria-labelledby="blueprint-title"
       aria-describedby="blueprint-desc"
     >
-      <title id="blueprint-title">{blueprintTitle}</title>
-      <desc id="blueprint-desc">{blueprintDesc}</desc>
+      <title id="blueprint-title">{bp.title}</title>
+      <desc id="blueprint-desc">{bp.desc}</desc>
       <defs>
         <ArrowMarker id="bp-arrow-wide" color={PINE} />
         <ArrowMarker id="bp-return-wide" color={STONE} />
@@ -350,7 +193,7 @@ function BlueprintWide() {
       <Tick x={798} y={246} />
 
       <text className="bp-tier" x={x0} y={28} fill={INK}>
-        DELIVERY LOOP
+        {bp.loop}
       </text>
       {[0, 1, 2].map((i) => (
         <path
@@ -361,8 +204,16 @@ function BlueprintWide() {
           markerEnd="url(#bp-arrow-wide)"
         />
       ))}
-      {stages.map((label, i) => (
-        <Stage key={label} i={i} x={left(i)} y={y} w={w} h={h} />
+      {bp.stages.map((label, i) => (
+        <Stage
+          key={label}
+          i={i}
+          label={label}
+          x={left(i)}
+          y={y}
+          w={w}
+          h={h}
+        />
       ))}
       <path
         d={`M${center(3)} ${y + h + 2}V${loopY}H${mid + 34}`}
@@ -386,10 +237,11 @@ function BlueprintWide() {
         textAnchor="middle"
         fill={STONE}
       >
-        ITERATE
+        {bp.iterate}
       </text>
 
       <Datum
+        label={bp.datum}
         x1={x0}
         x2={x1}
         y={datumY}
@@ -415,7 +267,7 @@ function BlueprintWide() {
           strokeWidth="0.85"
         />
       ))}
-      {pillars.map((label, k) => (
+      {bp.pillars.map((label, k) => (
         <text
           key={label}
           className="bp-node"
@@ -429,13 +281,13 @@ function BlueprintWide() {
       ))}
       <path d="M16 220H792" stroke={INK} strokeWidth="1.2" />
       <text className="bp-tier" x={x0} y={238} fill={INK}>
-        ENTERPRISE EXPERIENCE · SINCE 2006
+        {bp.foundation}
       </text>
     </svg>
   );
 }
 
-function BlueprintCompact() {
+function BlueprintCompact({ bp }: { bp: Blueprint }) {
   const x0 = 24;
   const w = 216;
   const h = 30;
@@ -459,8 +311,8 @@ function BlueprintCompact() {
       aria-labelledby="blueprint-title-compact"
       aria-describedby="blueprint-desc-compact"
     >
-      <title id="blueprint-title-compact">{blueprintTitle}</title>
-      <desc id="blueprint-desc-compact">{blueprintDesc}</desc>
+      <title id="blueprint-title-compact">{bp.title}</title>
+      <desc id="blueprint-desc-compact">{bp.desc}</desc>
       <defs>
         <ArrowMarker id="bp-arrow-compact" color={PINE} />
         <ArrowMarker id="bp-return-compact" color={STONE} />
@@ -471,7 +323,7 @@ function BlueprintCompact() {
       <Tick x={312} y={372} />
 
       <text className="bp-tier" x={14} y={26} fill={INK}>
-        DELIVERY LOOP
+        {bp.loop}
       </text>
       {[0, 1, 2].map((i) => (
         <path
@@ -482,8 +334,17 @@ function BlueprintCompact() {
           markerEnd="url(#bp-arrow-compact)"
         />
       ))}
-      {stages.map((label, i) => (
-        <Stage key={label} i={i} x={x0} y={stageY(i)} w={w} h={h} inline />
+      {bp.stages.map((label, i) => (
+        <Stage
+          key={label}
+          i={i}
+          label={label}
+          x={x0}
+          y={stageY(i)}
+          w={w}
+          h={h}
+          inline
+        />
       ))}
       <path
         d={`M${x0 + w + 2} ${loopBottom}H${loopX}V${loopTop}H${x0 + w + 2}`}
@@ -501,10 +362,11 @@ function BlueprintCompact() {
         transform={`rotate(90 ${loopX + 10} ${(loopTop + loopBottom) / 2})`}
         fill={STONE}
       >
-        ITERATE
+        {bp.iterate}
       </text>
 
       <Datum
+        label={bp.datum}
         x1={14}
         x2={306}
         y={datumY}
@@ -527,7 +389,7 @@ function BlueprintCompact() {
         stroke={STONE}
         strokeWidth="0.85"
       />
-      {pillars.map((label, k) => (
+      {bp.pillars.map((label, k) => (
         <text
           key={label}
           className="bp-node"
@@ -541,11 +403,13 @@ function BlueprintCompact() {
       ))}
       <path d="M10 340H310" stroke={INK} strokeWidth="1.2" />
       <text className="bp-tier" x={14} y={358} fill={INK}>
-        ENTERPRISE EXPERIENCE · SINCE 2006
+        {bp.foundation}
       </text>
     </svg>
   );
 }
+
+/* ---------- Plates ---------- */
 
 function Arrow({ glyph = '↗' }: { glyph?: '↗' | '→' }) {
   return (
@@ -573,7 +437,13 @@ function PlateImage({ product }: { product: Product }) {
   );
 }
 
-function PlateDetails({ product }: { product: Product }) {
+function PlateDetails({
+  product,
+  linksLabel,
+}: {
+  product: Product;
+  linksLabel: string;
+}) {
   return (
     <>
       <p className="plate-meta">
@@ -594,7 +464,7 @@ function PlateDetails({ product }: { product: Product }) {
           </span>
         ))}
       </p>
-      <ul className="plate-links" aria-label={`${product.name} links`}>
+      <ul className="plate-links" aria-label={linksLabel}>
         {product.links.map((link) => (
           <li key={link.href}>
             <a
@@ -613,70 +483,58 @@ function PlateDetails({ product }: { product: Product }) {
   );
 }
 
-export default function Home() {
+/* ---------- Page ---------- */
+
+export function HomeView({ lang }: { lang: Lang }) {
+  const t = home[lang];
+  const { products, experience, contact, colophon } = t;
+  const { flagship } = products;
+
   return (
     <>
+      {lang === 'en' ? <LegacyLangRedirect target={ROUTES.home.uk} /> : null}
       <a className="skip-link" href="#main">
-        Skip to content
+        {t.skip}
       </a>
-      <header className="site-header">
-        <div className="frame header-inner">
-          <a className="wordmark" href="#top">
-            Oleksii Gapchenko
-          </a>
-          <nav aria-label="Main navigation">
-            <a href="#products">Products</a>
-            <a href="#experience">Experience</a>
-            {/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- static export: full-document load */}
-            <a href="/playbook">Playbook</a>
-            <a href="#contact">Contact</a>
-          </nav>
-        </div>
-      </header>
+      <HomeHeader lang={lang} />
 
       <main id="main">
         <section className="hero frame" id="top" aria-labelledby="hero-title">
           <div className="hero-split">
             <div className="hero-copy">
-              <p className="eyebrow">Software Architect</p>
-              <h1 id="hero-title">Oleksii Gapchenko</h1>
+              <p className="eyebrow">{t.eyebrow}</p>
+              <h1 id="hero-title">{t.name}</h1>
               <p className="hero-lead">
-                Twenty years designing <em>enterprise systems</em> and cloud
-                platforms — and building <em>independent software</em>{' '}
-                with&nbsp;AI.
+                {t.lead.map((run) =>
+                  run.em ? <em key={run.text}>{run.text}</em> : run.text,
+                )}
               </p>
             </div>
             <figure className="hero-plate">
               {/* oxlint-disable-next-line nextjs/no-img-element -- static export has no image optimizer */}
               <img
                 src="/images/architecture-study.webp"
-                alt="Conceptual architectural study of a cast-concrete spiral staircase overlooking the Adriatic sea"
+                alt={t.heroAlt}
                 width={1536}
                 height={1024}
                 fetchPriority="high"
                 decoding="async"
               />
               <figcaption className="plate-caption">
-                <span>Architectural Study</span>
-                <span>Croatia · Adriatic</span>
+                <span>{t.heroCaption[0]}</span>
+                <span>{t.heroCaption[1]}</span>
               </figcaption>
             </figure>
           </div>
           <dl className="spec-strip">
+            {t.spec.map((item) => (
+              <div key={item.term}>
+                <dt>{item.term}</dt>
+                <dd>{item.value}</dd>
+              </div>
+            ))}
             <div>
-              <dt>Career</dt>
-              <dd>Since 2006</dd>
-            </div>
-            <div>
-              <dt>Focus</dt>
-              <dd>Cloud platforms, identity, AI</dd>
-            </div>
-            <div>
-              <dt>Location</dt>
-              <dd>Croatia, European Union</dd>
-            </div>
-            <div>
-              <dt>Direct</dt>
+              <dt>{t.directLabel}</dt>
               <dd>
                 <a className="text-link" href="mailto:deusson@gmail.com">
                   deusson@gmail.com
@@ -693,36 +551,40 @@ export default function Home() {
         >
           <div className="chapter-head">
             <h2 className="chapter-index" id="products-title">
-              <span>01</span> / Products
+              <span>01</span> / {products.label}
             </h2>
-            <p className="chapter-note">
-              Independent software I design, build, and run in production.
-            </p>
+            <p className="chapter-note">{products.note}</p>
           </div>
           <div className="plates">
             <article id={flagship.id} className="plate-feature">
               <PlateImage product={flagship} />
               <div className="plate-body">
-                <PlateDetails product={flagship} />
+                <PlateDetails
+                  product={flagship}
+                  linksLabel={products.linksLabel(flagship.name)}
+                />
               </div>
             </article>
             <div className="plate-pair">
-              {pair.map((product) => (
+              {products.pair.map((product) => (
                 <article
                   key={product.id}
                   id={product.id}
                   className="plate-card"
                 >
                   <PlateImage product={product} />
-                  <PlateDetails product={product} />
+                  <PlateDetails
+                    product={product}
+                    linksLabel={products.linksLabel(product.name)}
+                  />
                 </article>
               ))}
             </div>
           </div>
           <div className="also-built">
-            <span className="also-label">Also built</span>
-            <ul className="also-list" aria-label="Additional projects">
-              {alsoBuilt.map((item) => (
+            <span className="also-label">{products.alsoLabel}</span>
+            <ul className="also-list" aria-label={products.alsoListLabel}>
+              {products.also.map((item) => (
                 <li key={item.href} className="also-item">
                   <a className="text-link" href={item.href} {...external}>
                     {item.name}
@@ -741,43 +603,33 @@ export default function Home() {
         >
           <div className="chapter-rail">
             <h2 className="chapter-index" id="experience-title">
-              <span>02</span> / Experience
+              <span>02</span> / {experience.label}
             </h2>
-            <p className="chapter-note">
-              Twenty years in enterprise systems, plus software of my own.
-            </p>
+            <p className="chapter-note">{experience.note}</p>
           </div>
           <div className="chapter-body">
             <div className="prose">
-              <p>
-                For twenty years I have led enterprise architecture: identity
-                and access, Azure and AWS cloud platforms, API governance,
-                distributed workflows, and complex migrations on live systems.
-              </p>
-              <p>
-                I build my own software the same way: start from a written spec,
-                build with AI coding agents, and verify every change
-                independently before shipping.
-              </p>
+              {experience.paragraphs.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
             </div>
             <figure className="blueprint-plate">
               <div className="blueprint-canvas">
-                <BlueprintWide />
-                <BlueprintCompact />
+                <BlueprintWide bp={experience.blueprint} />
+                <BlueprintCompact bp={experience.blueprint} />
               </div>
               <figcaption className="plate-caption">
-                <span>Fig. 01 · Architecture and Delivery</span>
-                <span>Specification-First</span>
+                <span>{experience.caption[0]}</span>
+                <span>{experience.caption[1]}</span>
               </figcaption>
             </figure>
             <dl className="matrix">
-              {competencies.map((item) => (
+              {experience.competencies.map((item) => (
                 <div key={item.title}>
                   <dt>{item.title}</dt>
                   <dd>
                     {item.text}
                     {item.link ? (
-                      // oxlint-disable-next-line nextjs/no-html-link-for-pages -- static export: full-document load
                       <a
                         className="text-link matrix-link"
                         href={item.link.href}
@@ -805,24 +657,21 @@ export default function Home() {
         >
           <div className="chapter-rail">
             <p className="chapter-index">
-              <span>03</span> / Contact
+              <span>03</span> / {contact.label}
             </p>
             <div className="monogram-mark" aria-hidden="true">
-              <span className="monogram-letters">OG</span>
+              <span className="monogram-letters">{contact.monogram}</span>
               <span className="monogram-years">2006 — 2026</span>
             </div>
           </div>
           <div className="chapter-body">
             <h2 className="contact-title" id="contact-title">
-              Get in touch
+              {contact.title}
             </h2>
-            <p className="contact-line">
-              For architecture consulting, technical leadership, or a
-              conversation about software and AI.
-            </p>
-            <CopyEmail />
-            <ul className="contact-links" aria-label="Profiles">
-              {contactLinks.map((link) => (
+            <p className="contact-line">{contact.line}</p>
+            <CopyEmail lang={lang} />
+            <ul className="contact-links" aria-label={contact.profilesLabel}>
+              {contact.links.map((link) => (
                 <li key={link.href}>
                   <a
                     className="text-link"
@@ -840,10 +689,10 @@ export default function Home() {
         </section>
 
         <footer className="colophon frame">
-          <span>© 2026 Oleksii Gapchenko</span>
-          <span>Croatia, EU</span>
+          <span>{colophon.owner}</span>
+          <span>{colophon.place}</span>
           <a className="text-link" href="#top">
-            Top <span aria-hidden="true">↑</span>
+            {colophon.top} <span aria-hidden="true">↑</span>
           </a>
         </footer>
       </div>

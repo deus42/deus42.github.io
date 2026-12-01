@@ -65,6 +65,7 @@
 }
 
 html {
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header) + 16px);
   -webkit-text-size-adjust: 100%;
@@ -182,7 +183,6 @@ button:focus-visible {
   height: var(--header);
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 24px;
 }
 
@@ -197,6 +197,7 @@ button:focus-visible {
 .site-header nav {
   display: flex;
   align-items: center;
+  margin-left: auto;
   gap: 36px;
   font-size: 14px;
   color: var(--muted);
@@ -973,19 +974,6 @@ button:focus-visible {
 }
 
 @media (max-width: 640px) {
-  :root {
-    --header: 64px;
-  }
-
-  .wordmark {
-    font-size: 17px;
-  }
-
-  .site-header nav {
-    gap: 16px;
-    font-size: 13px;
-  }
-
   .hero {
     padding-top: 40px;
   }
@@ -1038,28 +1026,6 @@ button:focus-visible {
   }
 }
 
-@media (max-width: 380px) {
-  .header-inner {
-    height: auto;
-    flex-wrap: wrap;
-    padding-block: 12px;
-    gap: 4px 16px;
-  }
-
-  .wordmark {
-    font-size: 16px;
-  }
-
-  .site-header nav {
-    gap: 16px;
-    font-size: 13px;
-  }
-
-  .site-header nav a {
-    padding-block: 4px;
-  }
-}
-
 /* ---------- Header: current page + language toggle ---------- */
 
 .site-header nav a[aria-current='page'] {
@@ -1083,10 +1049,6 @@ button:focus-visible {
   grid-area: lang;
 }
 
-.pb-header-nav {
-  margin-left: auto;
-}
-
 .lang-toggle {
   display: inline-flex;
   flex: none;
@@ -1096,38 +1058,40 @@ button:focus-visible {
   border: 1px solid var(--rule-strong);
 }
 
-.lang-toggle button {
+.lang-toggle > a,
+.lang-toggle > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   min-width: 38px;
   height: 28px;
   padding: 0 9px;
-  border: 0;
-  background: transparent;
   font-family: var(--mono);
   font-size: 11px;
   line-height: 1;
   letter-spacing: 0.08em;
   color: var(--muted);
-  cursor: pointer;
   transition:
     color 0.15s ease,
     background-color 0.15s ease;
 }
 
-.lang-toggle button + button {
+.lang-toggle > * + * {
   border-left: 1px solid var(--rule-strong);
 }
 
-.lang-toggle button:hover {
+.lang-toggle > a:hover {
   color: var(--ink);
 }
 
-.lang-toggle button[aria-pressed='true'] {
+.lang-toggle > .lang-active {
   background: var(--ink);
   color: var(--paper);
   cursor: default;
 }
 
-.lang-toggle button:focus-visible {
+.lang-toggle > a:focus-visible {
   outline-offset: 2px;
 }
 
@@ -1152,18 +1116,6 @@ button:focus-visible {
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.03em;
-  font-optical-sizing: auto;
-}
-
-.pb-lead {
-  max-width: 44ch;
-  margin: 28px 0 0;
-  font-family: var(--serif);
-  font-size: clamp(20px, 1.9vw, 25px);
-  font-weight: 400;
-  line-height: 1.45;
-  letter-spacing: -0.006em;
-  color: var(--ink-soft);
   font-optical-sizing: auto;
 }
 
@@ -1313,6 +1265,13 @@ button:focus-visible {
   border-top: 1px solid var(--rule);
 }
 
+.pb-anchor-alias {
+  display: block;
+  height: 0;
+  pointer-events: none;
+  scroll-margin-top: calc(var(--header) + 24px);
+}
+
 .pb-h3 {
   display: flex;
   align-items: baseline;
@@ -1333,17 +1292,6 @@ button:focus-visible {
   font-size: 11.5px;
   letter-spacing: 0.07em;
   color: var(--bronze);
-}
-
-.pb-h4 {
-  max-width: 40ch;
-  margin: 40px 0 16px;
-  font-family: var(--serif);
-  font-size: 20px;
-  font-weight: 400;
-  font-style: italic;
-  line-height: 1.3;
-  color: var(--ink);
 }
 
 .pb-p,
@@ -1575,25 +1523,6 @@ button:focus-visible {
   color: var(--ink);
 }
 
-/* Closing band */
-.pb-closing-text {
-  max-width: 40ch;
-  margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(22px, 2.3vw, 30px);
-  font-weight: 400;
-  line-height: 1.42;
-  letter-spacing: -0.01em;
-  color: var(--band-text);
-  font-optical-sizing: auto;
-}
-
-.pb-home {
-  display: inline-block;
-  margin-top: 36px;
-  font-size: 15px;
-}
-
 /* ---------- Playbook responsive ---------- */
 
 @media (max-width: 959px) {
@@ -1665,33 +1594,9 @@ button:focus-visible {
     scroll-margin-top: 48px;
   }
 
-  .pb-section {
+  .pb-section,
+  .pb-anchor-alias {
     scroll-margin-top: 64px;
-  }
-}
-
-@media (max-width: 760px) {
-  :root:has(.pb-header-inner) {
-    --header: 92px;
-  }
-
-  .pb-header-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: minmax(0, 1fr) 40px;
-    grid-template-areas:
-      'mark lang'
-      'nav nav';
-    align-items: center;
-    height: var(--header);
-    padding-block: 0;
-    gap: 0 16px;
-  }
-
-  .pb-header-nav {
-    align-self: start;
-    margin-left: 0;
-    gap: 20px;
   }
 }
 
@@ -1702,10 +1607,6 @@ button:focus-visible {
 
   .pb-hero h1 {
     margin-top: 20px;
-  }
-
-  .pb-lead {
-    margin-top: 22px;
   }
 
   .pb-p,
@@ -1731,8 +1632,9 @@ button:focus-visible {
   }
 }
 
-/* Four nav links no longer share a row with the wordmark on phones */
-@media (max-width: 560px) {
+/* One header breakpoint for every route: below 760px the nav drops to its
+   own row under the wordmark and the language toggle, at a fixed height. */
+@media (max-width: 760px) {
   :root {
     --header: 92px;
   }
@@ -1745,20 +1647,23 @@ button:focus-visible {
       'mark lang'
       'nav nav';
     align-items: center;
-    height: var(--header);
     padding-block: 0;
     gap: 0 16px;
   }
 
   .site-header nav {
     align-self: start;
+    margin-left: 0;
     gap: 20px;
   }
 }
 
+/* Narrow phones: the four links share the full row instead of overflowing it */
 @media (max-width: 380px) {
   .site-header nav {
-    gap: 16px;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
   }
 }
 

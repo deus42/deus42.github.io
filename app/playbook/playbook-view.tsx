@@ -6,12 +6,16 @@ import {
   useEffect,
   useRef,
   useState,
-  useSyncExternalStore,
   type CSSProperties,
   type ReactNode,
 } from 'react';
+import { SiteHeader } from '../site-header';
+import { useActiveSection } from '../site-hooks';
+import { LegacyLangRedirect } from '../site-interactions';
+import { ROUTES } from '../site-metadata';
 import {
   CHAPTER_IDS,
+  RETIRED_SECTION_ALIASES,
   playbook,
   playbookStats,
   type Block,
@@ -19,38 +23,6 @@ import {
 } from './playbook-content';
 
 const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
-
-/* ---------- Language store: the URL (?lang=uk) is the single source ---------- */
-
-const LANG_EVENT = 'playbook:lang';
-
-function subscribeLang(onChange: () => void) {
-  window.addEventListener('popstate', onChange);
-  window.addEventListener(LANG_EVENT, onChange);
-  return () => {
-    window.removeEventListener('popstate', onChange);
-    window.removeEventListener(LANG_EVENT, onChange);
-  };
-}
-
-function readLang(): Lang {
-  return new URLSearchParams(window.location.search).get('lang') === 'uk'
-    ? 'uk'
-    : 'en';
-}
-
-// Server and hydration render always use English, so markup never mismatches.
-function serverLang(): Lang {
-  return 'en';
-}
-
-function writeLang(next: Lang) {
-  const url = new URL(window.location.href);
-  if (next === 'uk') url.searchParams.set('lang', 'uk');
-  else url.searchParams.delete('lang');
-  window.history.replaceState(window.history.state, '', url);
-  window.dispatchEvent(new Event(LANG_EVENT));
-}
 
 /* ---------- Inline markup: **bold**, *italic*, `code`, [label](url) ---------- */
 
@@ -104,8 +76,6 @@ function BlockView({ block }: { block: Block }) {
           <Inline text={block.text} />
         </p>
       );
-    case 'h4':
-      return <h4 className="pb-h4">{block.text}</h4>;
     case 'ul':
     case 'ol': {
       const List = block.kind;
@@ -183,6 +153,14 @@ function BlockView({ block }: { block: Block }) {
           id={block.id}
           aria-labelledby={`${block.id}-title`}
         >
+          {(RETIRED_SECTION_ALIASES[block.id] ?? []).map((alias) => (
+            <span
+              key={alias}
+              id={alias}
+              className="pb-anchor-alias"
+              aria-hidden="true"
+            />
+          ))}
           <h3 className="pb-h3" id={`${block.id}-title`}>
             {block.index ? (
               <span className="pb-h3-index">{block.index}</span>
@@ -199,36 +177,18 @@ function BlockView({ block }: { block: Block }) {
 
 /* ---------- Page ---------- */
 
-export function PlaybookView() {
-  const lang = useSyncExternalStore(subscribeLang, readLang, serverLang);
+export function PlaybookView({ lang }: { lang: Lang }) {
   const content = playbook[lang];
   const stats = playbookStats(content);
 
-  const [active, setActive] = useState<string>(CHAPTER_IDS[0]);
+  // The chapter being read; undefined while the hero is on screen.
+  const current = useActiveSection(CHAPTER_IDS);
+  const active = current ?? CHAPTER_IDS[0];
   const [progress, setProgress] = useState(0);
   const articleRef = useRef<HTMLElement>(null);
   const tocRef = useRef<HTMLOListElement>(null);
 
-  // Active chapter: the one crossing a reading band near the top of the viewport.
-  useEffect(() => {
-    const visible = new Map<string, boolean>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries)
-          visible.set(entry.target.id, entry.isIntersecting);
-        const current = CHAPTER_IDS.find((id) => visible.get(id));
-        if (current) setActive(current);
-      },
-      { rootMargin: '-22% 0px -68% 0px' },
-    );
-    for (const id of CHAPTER_IDS) {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    }
-    return () => observer.disconnect();
-  }, []);
-
-  // Reading progress across the article, re-measured when the language changes.
+  // Reading progress across the article.
   useEffect(() => {
     let frame = 0;
     const measure = () => {
@@ -251,7 +211,7 @@ export function PlaybookView() {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
-  }, [lang]);
+  }, []);
 
   // On the compact strip, keep the active chapter scrolled into view.
   useEffect(() => {
@@ -263,59 +223,32 @@ export function PlaybookView() {
       left: Math.max(0, link.offsetLeft - 16),
       behavior: 'smooth',
     });
-  }, [active, lang]);
+  }, [active]);
 
   const progressStyle = { '--pb-progress': progress / 100 } as CSSProperties;
 
   return (
     <>
+      {lang === 'en' ? (
+        <LegacyLangRedirect target={ROUTES.playbook.uk} />
+      ) : null}
       <a className="skip-link" href="#main">
-        Skip to content
+        {content.skip}
       </a>
-      <header className="site-header">
-        <div className="frame header-inner pb-header-inner">
-          <a className="wordmark" href="/">
-            Oleksii Gapchenko
-          </a>
-          <nav aria-label="Main navigation" className="pb-header-nav">
-            <a href="/#products">Products</a>
-            <a href="/#experience">Experience</a>
-            <a href="/playbook" aria-current="page">
-              Playbook
-            </a>
-            <a href="/#contact">Contact</a>
-          </nav>
-          <fieldset className="lang-toggle">
-            <legend className="visually-hidden">{content.languageLabel}</legend>
-            <button
-              type="button"
-              aria-pressed={lang === 'en'}
-              onClick={() => writeLang('en')}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              aria-pressed={lang === 'uk'}
-              onClick={() => writeLang('uk')}
-            >
-              UA
-            </button>
-          </fieldset>
-        </div>
-      </header>
+      <SiteHeader lang={lang} page="playbook" activeSection={current} />
 
-      <main id="main" lang={lang}>
+      <main id="main">
         <section className="pb-hero frame" id="top" aria-labelledby="pb-title">
           <p className="eyebrow">{content.eyebrow}</p>
-          <h1 id="pb-title">{content.title}</h1>
-          <p className="pb-lead">{content.lead}</p>
+          <h1 id="pb-title" lang="en">
+            {content.title}
+          </h1>
           <dl className="spec-strip">
             <div>
               <dt>{content.spec.chapters}</dt>
               <dd>
-                {String(stats.chapters).padStart(2, '0')} · 00–
-                {content.chapters.at(-1)?.index}
+                {String(stats.chapters).padStart(2, '0')} ·{' '}
+                {content.chapters[0]?.index}–{content.chapters.at(-1)?.index}
               </dd>
             </div>
             <div>
@@ -372,6 +305,14 @@ export function PlaybookView() {
                 className="pb-chapter"
                 aria-labelledby={`${chapter.id}-title`}
               >
+                {(RETIRED_SECTION_ALIASES[chapter.id] ?? []).map((alias) => (
+                  <span
+                    key={alias}
+                    id={alias}
+                    className="pb-anchor-alias"
+                    aria-hidden="true"
+                  />
+                ))}
                 <h2 className="pb-h2" id={`${chapter.id}-title`}>
                   <span className="pb-h2-index">{chapter.index}</span>
                   <span>{chapter.title}</span>
@@ -386,29 +327,13 @@ export function PlaybookView() {
       </main>
 
       <div className="closing-band">
-        <section
-          className="chapter frame pb-closing"
-          aria-labelledby="pb-closing-title"
-          lang={lang}
-        >
-          <div className="chapter-rail">
-            <h2 className="chapter-index" id="pb-closing-title">
-              {content.closingLabel}
-            </h2>
-          </div>
-          <div className="chapter-body">
-            <p className="pb-closing-text">{content.closing}</p>
-            <a className="text-link pb-home" href="/">
-              <span aria-hidden="true">←</span> {content.home}
-            </a>
-          </div>
-        </section>
-
         <footer className="colophon frame">
-          <span>© 2026 Oleksii Gapchenko</span>
-          <span>Croatia, EU</span>
+          <span>{content.footer.owner}</span>
+          <a className="text-link" href={ROUTES.home[lang]}>
+            {content.footer.home}
+          </a>
           <a className="text-link" href="#top">
-            Top <span aria-hidden="true">↑</span>
+            {content.footer.top} <span aria-hidden="true">↑</span>
           </a>
         </footer>
       </div>

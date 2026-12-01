@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // Post-build smoke check for the static site. Usage: node scripts/verify-dist.mjs [dist-dir]
-// Checks every page route (home and /playbook): fails (exit 1) when an entry point, landmarks, anchors,
-// local assets or (home only) email markup are broken, or when anything under the dist directory is a
-// symlink or resolves outside it (Pages dereferences links).
+// Checks every page route (/, /playbook/, /uk/, /uk/playbook/): fails (exit 1) when an entry point,
+// <html lang>, canonical/hreflang/og:locale metadata, landmarks, anchors, local assets or (home routes)
+// email markup are broken, when a `<name>.html` file sits next to a `<name>/` directory without
+// index.html (GitHub Pages would redirect /name to /name/ and 404), or when anything under the dist
+// directory is a symlink or resolves outside it (Pages dereferences links).
 import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,37 +23,46 @@ if (lstatSync(dist).isSymbolicLink()) bail(`${dist} is a symlink`);
 const realDist = realpathSync(dist);
 const inside = path => path === realDist || path.startsWith(realDist + sep);
 
-// Every entry in the tree must be a real file or directory that stays inside the dist directory.
+// Every entry in the tree must be a real file or directory that stays inside the dist directory,
+// and no `<name>.html` may shadow a `<name>/` directory that has no index.html.
 let entries = 0;
 (function walk(directory) {
-  for (const name of readdirSync(directory)) {
+  const names = readdirSync(directory);
+  for (const name of names) {
     const path = join(directory, name);
     const info = lstatSync(path);
     entries += 1;
     const shown = relative(dist, path);
     if (info.isSymbolicLink()) fail(`symlink in dist: ${shown}`);
     else if (!inside(realpathSync(path))) fail(`${shown} resolves outside dist`);
-    else if (info.isDirectory()) walk(path);
-    else if (!info.isFile()) fail(`unsupported file type in dist: ${shown}`);
+    else if (info.isDirectory()) {
+      const dirIndex = join(path, 'index.html');
+      if (names.includes(`${name}.html`) && !(existsSync(dirIndex) && lstatSync(dirIndex).isFile())) {
+        fail(`${shown}.html collides with directory ${shown}/ that has no index.html file`);
+      }
+      walk(path);
+    } else if (!info.isFile()) fail(`unsupported file type in dist: ${shown}`);
   }
 })(dist);
 
-// Page routes to verify. Root must be index.html inside dist; subroutes resolve like a static host
-// (<route>/index.html, then <route>.html) and must stay inside dist.
+// Page routes to verify. The site is exported with `trailingSlash: true`, so every route must be a
+// real `<route>/index.html` inside dist (root: index.html). `alternate` is the counterpart language route.
+const SITE = 'https://deus42.github.io';
+const OG_LOCALE = { en: 'en_US', uk: 'uk_UA' };
 const pages = [
-  { route: '/', email: true },
-  { route: '/playbook', email: false },
+  { route: '/', lang: 'en', alternate: '/uk', email: true },
+  { route: '/playbook', lang: 'en', alternate: '/uk/playbook', email: false },
+  { route: '/uk', lang: 'uk', alternate: '/', email: true },
+  { route: '/uk/playbook', lang: 'uk', alternate: '/playbook', email: false },
 ];
+const withSlash = route => (route.endsWith('/') ? route : `${route}/`);
+const externalSiblingPrefixes = ['/the-getaway/'];
+const isExternalSibling = pathname => externalSiblingPrefixes.some(prefix => pathname === prefix.slice(0, -1) || pathname.startsWith(prefix));
 const resolvePage = route => {
-  if (route === '/') {
-    const index = join(dist, 'index.html');
-    return existsSync(index) && lstatSync(index).isFile() && inside(realpathSync(index)) ? index : undefined;
-  }
   const base = resolve(dist, '.' + (route.startsWith('/') ? route : '/' + route));
-  if (!base.startsWith(dist + sep)) return undefined;
-  return [join(base, 'index.html'), `${base.replace(/[\\/]$/, '')}.html`].find(
-    candidate => existsSync(candidate) && lstatSync(candidate).isFile() && inside(realpathSync(candidate)),
-  );
+  if (base !== dist && !base.startsWith(dist + sep)) return undefined;
+  const index = join(base, 'index.html');
+  return existsSync(index) && lstatSync(index).isFile() && inside(realpathSync(index)) ? index : undefined;
 };
 
 // --- Minimal, comment-aware HTML scanning -------------------------------------------------------
@@ -75,18 +86,34 @@ function parseHtml(filePath) {
     (_, open, _tag, close) => (open ? `${open}${close ?? ''}` : ''),
   );
 
-  const tags = [];
+  const rawTags = [];
   for (const match of source.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:"[^"]*"|'[^']*'|[^'">])*)>/g)) {
     const attributes = {};
     for (const attribute of match[3].matchAll(attributePattern)) {
       const name = attribute[1].toLowerCase();
       if (!(name in attributes)) attributes[name] = decode(attribute[2] ?? attribute[3] ?? attribute[4] ?? '');
     }
-    tags.push({ name: match[2].toLowerCase(), closing: match[1] === '/', attributes, start: match.index, end: match.index + match[0].length });
+    rawTags.push({ name: match[2].toLowerCase(), closing: match[1] === '/', attributes, start: match.index, end: match.index + match[0].length });
+  }
+  // Ignore inert markup inside <template>, including arbitrarily nested <template> elements.
+  const tags = [];
+  let templateDepth = 0;
+  for (const tag of rawTags) {
+    if (tag.name === 'template') {
+      if (!tag.closing) templateDepth += 1;
+      else if (templateDepth > 0) templateDepth -= 1;
+      continue;
+    }
+    if (templateDepth === 0) tags.push(tag);
   }
   const elements = tags.filter(tag => !tag.closing);
+  const headOpen = tags.find(tag => !tag.closing && tag.name === 'head');
+  const headClose = headOpen ? tags.find(tag => tag.closing && tag.name === 'head' && tag.start >= headOpen.end) : undefined;
+  const headElements = headOpen && headClose
+    ? elements.filter(tag => tag.start >= headOpen.end && tag.end <= headClose.start)
+    : [];
   const ids = new Set(elements.map(tag => tag.attributes.id).filter(Boolean));
-  const parsed = { source, tags, elements, ids };
+  const parsed = { source, tags, elements, headElements, hasHead: Boolean(headOpen && headClose), ids };
   parsedHtmlCache.set(key, parsed);
   return parsed;
 }
@@ -94,17 +121,18 @@ function parseHtml(filePath) {
 let checkedAssets = 0;
 const summaries = [];
 
-function verifyPage({ route, email }) {
+function verifyPage({ route, lang, alternate, email }) {
   const pagePath = resolvePage(route);
-  const label = route === '/' ? 'index.html' : relative(dist, pagePath ?? join(dist, route)) || route;
+  const label = relative(dist, pagePath ?? join(dist, route, 'index.html'));
   const failPage = message => fail(`${label}: ${message}`);
   if (!pagePath || statSync(pagePath).size === 0) {
-    failPage(route === '/' ? 'index.html is missing or empty' : `route ${route} has no non-empty <route>/index.html or <route>.html`);
+    failPage(`route ${route} has no non-empty ${label}`);
     return;
   }
 
-  const { source, tags, elements, ids } = parseHtml(pagePath);
+  const { source, tags, elements, headElements, hasHead, ids } = parseHtml(pagePath);
   const find = (name, predicate = () => true) => elements.filter(tag => tag.name === name && predicate(tag.attributes));
+  const findHead = (name, predicate = () => true) => headElements.filter(tag => tag.name === name && predicate(tag.attributes));
   const hasClass = (attributes, token) => (attributes.class ?? '').split(/\s+/).includes(token);
   const textAfter = tag => {
     const close = tags.find(candidate => candidate.closing && candidate.name === tag.name && candidate.start >= tag.end);
@@ -113,17 +141,37 @@ function verifyPage({ route, email }) {
 
   // Document basics and landmarks.
   if (!/^\s*<!doctype html>/i.test(source)) failPage('no doctype');
-  if (!find('html', a => a.lang?.trim()).length) failPage('<html> has no lang attribute');
-  const titleTag = find('title')[0];
+  if (!hasHead) failPage('missing <head> element');
+  const htmlLang = find('html')[0]?.attributes.lang?.trim();
+  if (htmlLang !== lang) failPage(`<html lang="${htmlLang ?? ''}"> should be lang="${lang}"`);
+  const titleTag = findHead('title')[0];
   const title = titleTag ? textAfter(titleTag) : '';
   if (!title) failPage('missing or empty <title>');
-  if (!find('meta', a => a.name?.toLowerCase() === 'description' && a.content?.trim()).length) failPage('missing meta description');
-  if (!find('meta', a => a.name?.toLowerCase() === 'viewport').length) failPage('missing viewport meta');
+  if (!findHead('meta', a => a.name?.toLowerCase() === 'description' && a.content?.trim()).length) failPage('missing meta description');
+  if (!findHead('meta', a => a.name?.toLowerCase() === 'viewport').length) failPage('missing viewport meta');
   if (!find('header').length) failPage('missing <header> landmark');
   if (!find('nav', a => a['aria-label']?.trim()).length) failPage('missing labelled <nav> landmark');
   if (!find('main', a => a.id?.trim()).length) failPage('missing <main id> landmark');
   if (!find('footer').length) failPage('missing <footer> landmark');
   if (find('h1').length !== 1) failPage('page must have exactly one <h1>');
+
+  // Language metadata: canonical, hreflang alternates, and Open Graph locales inside <head>.
+  const self = `${SITE}${withSlash(route)}`;
+  const other = `${SITE}${withSlash(alternate)}`;
+  const english = lang === 'en' ? self : other;
+  const linkHref = (rel, hreflang) =>
+    findHead('link', a => a.rel === rel && (hreflang === undefined || a.hreflang === hreflang)).map(tag => tag.attributes.href);
+  const expectOne = (what, values, expected) => {
+    if (values.length !== 1 || values[0] !== expected) failPage(`${what} is [${values.join(', ')}], expected ${expected}`);
+  };
+  expectOne('canonical', linkHref('canonical'), self);
+  expectOne('hreflang="en"', linkHref('alternate', 'en'), english);
+  expectOne('hreflang="uk"', linkHref('alternate', 'uk'), lang === 'uk' ? self : other);
+  expectOne('hreflang="x-default"', linkHref('alternate', 'x-default'), english);
+  const metaContent = property => findHead('meta', a => a.property === property).map(tag => tag.attributes.content);
+  expectOne('og:locale', metaContent('og:locale'), OG_LOCALE[lang]);
+  expectOne('og:locale:alternate', metaContent('og:locale:alternate'), OG_LOCALE[lang === 'en' ? 'uk' : 'en']);
+  expectOne('og:url', metaContent('og:url'), self);
 
   // Every internal #anchor resolves to an id in the same document.
   const anchors = new Set(find('a', a => a.href?.startsWith('#')).map(tag => tag.attributes.href.slice(1)));
@@ -132,8 +180,9 @@ function verifyPage({ route, email }) {
     else if (!ids.has(anchor)) failPage(`anchor #${anchor} has no element with that id`);
   }
 
-  // Every local href/src/srcset target resolves to a real, non-empty file inside the dist directory,
-  // and any cross-page #fragment resolves to an id in the target HTML file.
+  // Every local href/src/srcset target (resolved against the containing page URL) and every
+  // same-site absolute link to a route covered by this export resolves to a real, non-empty file
+  // inside dist, and any #fragment resolves to an id in the target HTML file.
   const references = new Set();
   for (const tag of elements) {
     for (const key of ['href', 'src']) if (key in tag.attributes) references.add(tag.attributes[key]);
@@ -142,12 +191,16 @@ function verifyPage({ route, email }) {
   let pageAssets = 0;
   for (const reference of references) {
     if (!reference.trim()) { failPage('empty href/src attribute'); continue; }
-    if (/^(?:#|[a-z][a-z0-9+.-]*:|\/\/)/i.test(reference)) continue; // anchors, mailto:, https:, data:, protocol-relative
-    const hashIndex = reference.indexOf('#');
-    const rawPath = hashIndex === -1 ? reference : reference.slice(0, hashIndex);
-    const rawFragment = hashIndex === -1 ? null : reference.slice(hashIndex + 1);
+    if (reference.startsWith('#')) continue; // same-page anchors already checked above
+    if (/^[a-z][a-z0-9+.-]*:/i.test(reference) && !/^https?:/i.test(reference)) continue; // mailto:, data:, etc.
+    const isAbsolute = /^(?:https?:)?\/\//i.test(reference);
+    let url;
+    try { url = new URL(reference, self); } catch { failPage(`unparseable reference ${reference}`); continue; }
+    if (url.origin !== SITE) continue; // external origin
     let path;
-    try { path = decodeURIComponent(rawPath.split('?')[0]); } catch { failPage(`undecodable reference ${reference}`); continue; }
+    try { path = decodeURIComponent(url.pathname); } catch { failPage(`undecodable reference ${reference}`); continue; }
+    // Separate GitHub Pages project sites under the same origin (e.g., /the-getaway/) are outside this export.
+    if (isAbsolute && isExternalSibling(path)) continue;
     const base = resolve(dist, '.' + (path.startsWith('/') ? path : '/' + path));
     if (base !== dist && !base.startsWith(dist + sep)) { failPage(`${reference} escapes the dist directory`); continue; }
     const candidates = base === dist
@@ -163,6 +216,7 @@ function verifyPage({ route, email }) {
       failPage(`local reference ${reference} resolves outside dist`);
       continue;
     }
+    const rawFragment = reference.includes('#') ? reference.slice(reference.indexOf('#') + 1) : null;
     if (rawFragment !== null) {
       let fragment;
       try { fragment = decodeURIComponent(rawFragment); } catch { failPage(`undecodable fragment in ${reference}`); continue; }
@@ -178,7 +232,7 @@ function verifyPage({ route, email }) {
   }
   checkedAssets += pageAssets;
 
-  const summary = { label, title, anchors: anchors.size, localAssets: pageAssets };
+  const summary = { label, lang: htmlLang, title, anchors: anchors.size, localAssets: pageAssets };
 
   // Email markup (home): valid mailto links with matching text, and a complete copy control.
   if (email) {
@@ -213,15 +267,17 @@ function verifyPage({ route, email }) {
 
 for (const page of pages) verifyPage(page);
 
-if (!existsSync(join(dist, '404.html'))) fail('404.html is missing');
+const notFound = join(dist, '404.html');
+if (!existsSync(notFound) || statSync(notFound).size === 0) fail('404.html is missing or empty');
+else if (!/<html\b[^>]*\blang="[a-z]+"/i.test(readFileSync(notFound, 'utf8'))) fail('404.html has no <html lang>');
 
 if (failures.length) {
   console.error(`verify-dist: FAIL (${failures.length})`);
   for (const message of failures) console.error(`  - ${message}`);
   process.exit(1);
 }
-const describe = ({ label, title, anchors, localAssets, mailto, copyBlocks }) =>
-  [`${label} title="${title}"`, `anchors=${anchors}`, `localAssets=${localAssets}`, mailto === undefined ? '' : `mailto=${mailto} copyBlocks=${copyBlocks}`]
+const describe = ({ label, lang, title, anchors, localAssets, mailto, copyBlocks }) =>
+  [`${label} lang=${lang} title="${title}"`, `anchors=${anchors}`, `localAssets=${localAssets}`, mailto === undefined ? '' : `mailto=${mailto} copyBlocks=${copyBlocks}`]
     .filter(Boolean).join(' ');
 console.log(`verify-dist: OK pages=${summaries.length} entries=${entries} localAssets=${checkedAssets}`);
 for (const summary of summaries) console.log(`  - ${describe(summary)}`);
