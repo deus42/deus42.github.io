@@ -1,22 +1,12 @@
 import type { Metadata } from 'next';
-import { PlaybookView } from '../../playbook/playbook-view';
-import { AlternateLocaleMeta, pageMetadata } from '../../site-metadata';
+import { getArticle } from '../../articles/articles-registry';
+import { MovedPage, movedMetadata } from '../../moved-page';
 
-export const metadata: Metadata = pageMetadata({
-  page: 'playbook',
-  lang: 'en',
-  title: 'Agentic Playbook — Oleksii Gapchenko',
-  description:
-    'A field manual for agentic engineering: the harness around the model, a shared second brain and skill registry, model roles, the task lifecycle, context hygiene, and operator traps.',
-  author: 'Oleksii Gapchenko',
-  type: 'article',
-});
+// Retired URL: /playbook/ moved to /articles/agentic-playbook/.
+const { route } = getArticle('agentic-playbook');
 
-export default function PlaybookPage() {
-  return (
-    <>
-      <AlternateLocaleMeta lang="en" />
-      <PlaybookView lang="en" />
-    </>
-  );
+export const metadata: Metadata = movedMetadata('en', route.en);
+
+export default function PlaybookMovedPage() {
+  return <MovedPage lang="en" route={route} ukTarget={route.uk} />;
 }

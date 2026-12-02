@@ -1,22 +1,12 @@
 import type { Metadata } from 'next';
-import { PlaybookView } from '../../../playbook/playbook-view';
-import { AlternateLocaleMeta, pageMetadata } from '../../../site-metadata';
+import { getArticle } from '../../../articles/articles-registry';
+import { MovedPage, movedMetadata } from '../../../moved-page';
 
-export const metadata: Metadata = pageMetadata({
-  page: 'playbook',
-  lang: 'uk',
-  title: 'Agentic Playbook — Олексій Гапченко',
-  description:
-    'Польовий посібник з агентної інженерії: середовище навколо моделі, спільний «другий мозок» і реєстр навичок, ролі моделей, життєвий цикл задачі, гігієна контексту й пастки оператора.',
-  author: 'Олексій Гапченко',
-  type: 'article',
-});
+// Retired URL: /uk/playbook/ moved to /uk/articles/agentic-playbook/.
+const { route } = getArticle('agentic-playbook');
 
-export default function PlaybookPage() {
-  return (
-    <>
-      <AlternateLocaleMeta lang="uk" />
-      <PlaybookView lang="uk" />
-    </>
-  );
+export const metadata: Metadata = movedMetadata('uk', route.uk);
+
+export default function PlaybookMovedPage() {
+  return <MovedPage lang="uk" route={route} />;
 }

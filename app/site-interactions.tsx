@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
-import { SiteHeader } from './site-header';
-import { useActiveSection } from './site-hooks';
 import type { Lang } from './site-metadata';
 
 const COPY_EMAIL = {
@@ -78,14 +76,6 @@ export function CopyEmail({ lang }: { lang: Lang }) {
   );
 }
 
-const HOME_SECTIONS = ['products', 'experience', 'contact'] as const;
-
-/** Homepage header: the language switch follows the section being read. */
-export function HomeHeader({ lang }: { lang: Lang }) {
-  const activeSection = useActiveSection(HOME_SECTIONS);
-  return <SiteHeader lang={lang} page="home" activeSection={activeSection} />;
-}
-
 /**
  * Old links used `?lang=uk` on the English routes. Forward them to the
  * Ukrainian route once, keeping any #fragment.
@@ -96,5 +86,27 @@ export function LegacyLangRedirect({ target }: { target: string }) {
       window.location.replace(`${target}${window.location.hash}`);
     }
   }, [target]);
+  return null;
+}
+
+/**
+ * A retired URL: forward to its new home at once, keeping the #fragment.
+ * `ukTarget`, when given, receives old `?lang=uk` links directly.
+ */
+export function MovedRedirect({
+  target,
+  ukTarget,
+}: {
+  target: string;
+  ukTarget?: string;
+}) {
+  useEffect(() => {
+    const wantsUk =
+      ukTarget !== undefined &&
+      new URLSearchParams(window.location.search).get('lang') === 'uk';
+    window.location.replace(
+      `${wantsUk ? ukTarget : target}${window.location.hash}`,
+    );
+  }, [target, ukTarget]);
   return null;
 }

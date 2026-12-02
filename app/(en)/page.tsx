@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import { HomeView } from '../home-view';
-import { AlternateLocaleMeta, pageMetadata } from '../site-metadata';
+import { AlternateLocaleMeta, pageMetadata, ROUTES } from '../site-metadata';
 
 export const metadata: Metadata = pageMetadata({
-  page: 'home',
+  route: ROUTES.home,
   lang: 'en',
-  title: 'Oleksii Gapchenko — Software Architect',
+  title: 'Oleksii Gapchenko — Solution Architect',
   description:
-    'Oleksii Gapchenko — Software Architect. Twenty years designing enterprise systems and cloud platforms, and building independent software: AllCheck, Capsula, and MoneyWave.',
+    'Oleksii Gapchenko — Solution Architect. Twenty years designing enterprise systems, cloud platforms, and building independent software: AllCheck, Capsula, MoneyWave, Routewise, and Untagged.',
   author: 'Oleksii Gapchenko',
   type: 'profile',
 });

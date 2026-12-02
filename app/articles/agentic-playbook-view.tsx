@@ -9,9 +9,8 @@ import {
   type CSSProperties,
   type ReactNode,
 } from 'react';
-import { SiteHeader } from '../site-header';
+import { SiteFooter, SiteHeader } from '../site-header';
 import { useActiveSection } from '../site-hooks';
-import { LegacyLangRedirect } from '../site-interactions';
 import { ROUTES } from '../site-metadata';
 import {
   CHAPTER_IDS,
@@ -20,7 +19,10 @@ import {
   playbookStats,
   type Block,
   type Lang,
-} from './playbook-content';
+} from './agentic-playbook-content';
+import { getArticle } from './articles-registry';
+
+const ARTICLE = getArticle('agentic-playbook');
 
 const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
@@ -133,7 +135,6 @@ function BlockView({ block }: { block: Block }) {
     case 'snapshot':
       return (
         <aside className="pb-snapshot" aria-label={block.title}>
-          <p className="pb-snapshot-tag">{block.tag}</p>
           <p className="pb-snapshot-title">{block.title}</p>
           <p className="pb-snapshot-note">{block.note}</p>
           <dl className="pb-snapshot-grid">
@@ -177,7 +178,7 @@ function BlockView({ block }: { block: Block }) {
 
 /* ---------- Page ---------- */
 
-export function PlaybookView({ lang }: { lang: Lang }) {
+export function AgenticPlaybookView({ lang }: { lang: Lang }) {
   const content = playbook[lang];
   const stats = playbookStats(content);
 
@@ -229,16 +230,16 @@ export function PlaybookView({ lang }: { lang: Lang }) {
 
   return (
     <>
-      {lang === 'en' ? (
-        <LegacyLangRedirect target={ROUTES.playbook.uk} />
-      ) : null}
       <a className="skip-link" href="#main">
         {content.skip}
       </a>
-      <SiteHeader lang={lang} page="playbook" activeSection={current} />
+      <SiteHeader lang={lang} section="articles" />
 
       <main id="main">
         <section className="pb-hero frame" id="top" aria-labelledby="pb-title">
+          <a className="back-link" href={`${ROUTES.home[lang]}#articles`}>
+            <span aria-hidden="true">←</span> {content.back}
+          </a>
           <p className="eyebrow">{content.eyebrow}</p>
           <h1 id="pb-title" lang="en">
             {content.title}
@@ -262,8 +263,10 @@ export function PlaybookView({ lang }: { lang: Lang }) {
               <dd>{content.sourcesUnit(stats.sources)}</dd>
             </div>
             <div>
-              <dt>{content.spec.revision}</dt>
-              <dd>{content.revision}</dd>
+              <dt>{content.spec.published}</dt>
+              <dd>
+                <time dateTime={ARTICLE.published}>{ARTICLE.date[lang]}</time>
+              </dd>
             </div>
           </dl>
         </section>
@@ -327,15 +330,7 @@ export function PlaybookView({ lang }: { lang: Lang }) {
       </main>
 
       <div className="closing-band">
-        <footer className="colophon frame">
-          <span>{content.footer.owner}</span>
-          <a className="text-link" href={ROUTES.home[lang]}>
-            {content.footer.home}
-          </a>
-          <a className="text-link" href="#top">
-            {content.footer.top} <span aria-hidden="true">↑</span>
-          </a>
-        </footer>
+        <SiteFooter lang={lang} route={ARTICLE.route} />
       </div>
     </>
   );

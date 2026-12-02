@@ -28,7 +28,7 @@ const inter = Inter({
 const plex = IBM_Plex_Mono({
   variable: '--font-plex',
   subsets: ['latin', 'cyrillic'],
-  weight: '400',
+  weight: ['400', '500'],
   display: 'swap',
 });
 

@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import { HomeView } from '../../home-view';
-import { AlternateLocaleMeta, pageMetadata } from '../../site-metadata';
+import { AlternateLocaleMeta, pageMetadata, ROUTES } from '../../site-metadata';
 
 export const metadata: Metadata = pageMetadata({
-  page: 'home',
+  route: ROUTES.home,
   lang: 'uk',
-  title: 'Олексій Гапченко — архітектор ПЗ',
+  title: 'Олексій Гапченко — Solution Architect',
   description:
-    'Олексій Гапченко — архітектор ПЗ. Двадцять років проєктую корпоративні системи й хмарні платформи та створюю власні продукти: AllCheck, Capsula і MoneyWave.',
+    'Олексій Гапченко — Solution Architect. Двадцять років проєктую корпоративні системи, хмарні платформи й створюю власні продукти: AllCheck, Capsula, MoneyWave, Routewise і Untagged.',
   author: 'Олексій Гапченко',
   type: 'profile',
 });

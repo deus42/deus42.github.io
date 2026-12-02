@@ -4,13 +4,25 @@ export type Lang = 'en' | 'uk';
 
 export const SITE_URL = 'https://deus42.github.io';
 
-/** Counterpart routes: every page exists once per language, with trailing slashes. */
+/** One page in both languages, as absolute paths with trailing slashes. */
+export type LocalizedRoute = Readonly<Record<Lang, string>>;
+
+/** Counterpart routes: every page exists once per language. */
 export const ROUTES = {
   home: { en: '/', uk: '/uk/' },
-  playbook: { en: '/playbook/', uk: '/uk/playbook/' },
-} as const;
+  articles: { en: '/articles/', uk: '/uk/articles/' },
+} as const satisfies Record<string, LocalizedRoute>;
 
-export type PageKey = keyof typeof ROUTES;
+/** Each article lives under the articles index in both languages. */
+export function articleRoute(slug: string): LocalizedRoute {
+  return {
+    en: `${ROUTES.articles.en}${slug}/`,
+    uk: `${ROUTES.articles.uk}${slug}/`,
+  };
+}
+
+/** The top-level site section a page belongs to (drives `aria-current`). */
+export type SiteSection = 'home' | 'articles';
 
 export const OG_LOCALE: Record<Lang, string> = { en: 'en_US', uk: 'uk_UA' };
 
@@ -24,21 +36,20 @@ export const siteViewport: Viewport = {
 };
 
 export function pageMetadata({
-  page,
+  route,
   lang,
   title,
   description,
   author,
   type,
 }: {
-  page: PageKey;
+  route: LocalizedRoute;
   lang: Lang;
   title: string;
   description: string;
   author: string;
-  type: 'profile' | 'article';
+  type: 'profile' | 'article' | 'website';
 }): Metadata {
-  const route = ROUTES[page];
   return {
     title,
     description,

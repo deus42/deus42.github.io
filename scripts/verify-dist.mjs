@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // Post-build smoke check for the static site. Usage: node scripts/verify-dist.mjs [dist-dir]
-// Checks every page route (/, /playbook/, /uk/, /uk/playbook/): fails (exit 1) when an entry point,
-// <html lang>, canonical/hreflang/og:locale metadata, landmarks, anchors, local assets or (home routes)
-// email markup are broken, when a `<name>.html` file sits next to a `<name>/` directory without
-// index.html (GitHub Pages would redirect /name to /name/ and 404), or when anything under the dist
-// directory is a symlink or resolves outside it (Pages dereferences links).
+// Checks all six content routes (/, /uk/, /articles/, /uk/articles/, /articles/agentic-playbook/,
+// /uk/articles/agentic-playbook/) and the two retired-URL redirect pages (/playbook/, /uk/playbook/):
+// fails (exit 1) when an entry point, <html lang>, canonical/hreflang/og:locale metadata, landmarks,
+// anchors, local assets, (home routes) email markup or (redirect pages) the forward target are broken,
+// when a `<name>.html` file sits next to a `<name>/` directory without index.html (GitHub Pages would
+// redirect /name to /name/ and 404), or when anything under the dist directory is a symlink or
+// resolves outside it (Pages dereferences links).
 import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -51,9 +53,16 @@ const SITE = 'https://deus42.github.io';
 const OG_LOCALE = { en: 'en_US', uk: 'uk_UA' };
 const pages = [
   { route: '/', lang: 'en', alternate: '/uk', email: true },
-  { route: '/playbook', lang: 'en', alternate: '/uk/playbook', email: false },
   { route: '/uk', lang: 'uk', alternate: '/', email: true },
-  { route: '/uk/playbook', lang: 'uk', alternate: '/playbook', email: false },
+  { route: '/articles', lang: 'en', alternate: '/uk/articles', email: false },
+  { route: '/uk/articles', lang: 'uk', alternate: '/articles', email: false },
+  { route: '/articles/agentic-playbook', lang: 'en', alternate: '/uk/articles/agentic-playbook', email: false },
+  { route: '/uk/articles/agentic-playbook', lang: 'uk', alternate: '/articles/agentic-playbook', email: false },
+];
+// Retired URLs kept as static forwards so old links never 404.
+const redirects = [
+  { route: '/playbook', lang: 'en', target: '/articles/agentic-playbook/' },
+  { route: '/uk/playbook', lang: 'uk', target: '/uk/articles/agentic-playbook/' },
 ];
 const withSlash = route => (route.endsWith('/') ? route : `${route}/`);
 const externalSiblingPrefixes = ['/the-getaway/'];
@@ -266,6 +275,34 @@ function verifyPage({ route, lang, alternate, email }) {
 }
 
 for (const page of pages) verifyPage(page);
+
+// Redirect pages: real, non-empty, not indexed, canonical to the target, with a no-script refresh and
+// a visible fallback link to a target that is itself one of the verified content pages.
+function verifyRedirect({ route, lang, target }) {
+  const pagePath = resolvePage(route);
+  const label = relative(dist, pagePath ?? join(dist, route, 'index.html'));
+  const failPage = message => fail(`${label}: ${message}`);
+  if (!pagePath || statSync(pagePath).size === 0) {
+    failPage(`redirect ${route} has no non-empty ${label}`);
+    return;
+  }
+  if (!pages.some(page => withSlash(page.route) === target)) failPage(`target ${target} is not a verified content route`);
+  const { source, elements, headElements, hasHead } = parseHtml(pagePath);
+  if (!/^\s*<!doctype html>/i.test(source)) failPage('no doctype');
+  if (!hasHead) failPage('missing <head> element');
+  const htmlLang = elements.find(tag => tag.name === 'html')?.attributes.lang?.trim();
+  if (htmlLang !== lang) failPage(`<html lang="${htmlLang ?? ''}"> should be lang="${lang}"`);
+  const canonical = headElements.filter(tag => tag.name === 'link' && tag.attributes.rel === 'canonical').map(tag => tag.attributes.href);
+  if (canonical.length !== 1 || canonical[0] !== `${SITE}${target}`) failPage(`canonical is [${canonical.join(', ')}], expected ${SITE}${target}`);
+  if (!headElements.some(tag => tag.name === 'meta' && tag.attributes.name === 'robots' && /noindex/.test(tag.attributes.content ?? ''))) failPage('missing robots noindex');
+  const refresh = elements.filter(tag => tag.name === 'meta' && tag.attributes['http-equiv']?.toLowerCase() === 'refresh');
+  if (refresh.length !== 1 || refresh[0].attributes.content !== `0;url=${target}`) failPage(`refresh meta should be exactly one "0;url=${target}"`);
+  if (!elements.some(tag => tag.name === 'a' && tag.attributes.href === target)) failPage(`no visible fallback link to ${target}`);
+  if (!resolvePage(target)) failPage(`target ${target} does not resolve to a page in dist`);
+  summaries.push({ label, lang: htmlLang, title: `→ ${target}`, anchors: 0, localAssets: 0 });
+}
+
+for (const redirect of redirects) verifyRedirect(redirect);
 
 const notFound = join(dist, '404.html');
 if (!existsSync(notFound) || statSync(notFound).size === 0) fail('404.html is missing or empty');
