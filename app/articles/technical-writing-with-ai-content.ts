@@ -247,8 +247,8 @@ const en: PlaybookContent = {
     {
       id: 'tokens-and-routes',
       index: '05',
-      nav: 'Tokens and routes',
-      title: 'Where tokens go and working routes',
+      nav: 'Tokens and models',
+      title: 'Token usage and which models to use',
       blocks: [
         {
           kind: 'figure',
@@ -281,11 +281,11 @@ const en: PlaybookContent = {
         },
         {
           kind: 'p',
-          text: 'All routes below use xhigh.',
+          text: 'All pipelines below use xhigh.',
         },
         {
           kind: 'table',
-          label: 'Recommended model routes by assignment at xhigh reasoning',
+          label: 'Recommended model pipelines by assignment at xhigh reasoning',
           head: [
             'Assignment',
             'First choice',
@@ -342,7 +342,7 @@ const en: PlaybookContent = {
           items: [
             '**Decide before drafting.** Run a structured interview and lock a short spec first, while audience, tone, and scope are still easy to change.',
             '**Separate the roles.** Draft, shape the structure, and run the final check in fresh chats. Assign critical documents to a reviewer from another model family.',
-            '**Match the route to the document.** Public prose ends with an Anti-AI check. New architecture docs can end with a technical audit, while existing ones should be audited before layout edits begin.',
+            '**Match the models to the document.** Public prose ends with an Anti-AI check. New architecture docs can end with a technical audit, while existing ones should be audited before layout edits begin.',
             '**Keep context short.** One long coordinator chat burned more tokens replaying old turns than the rewrite itself. Start a fresh chat every one or two batches and hand workers explicit file lists.',
           ],
         },
@@ -576,8 +576,8 @@ const uk: PlaybookContent = {
     {
       id: 'tokens-and-routes',
       index: '05',
-      nav: 'Токени й маршрути',
-      title: 'Де згорають токени й робочі маршрути',
+      nav: 'Токени й моделі',
+      title: 'Токени і які моделі брати',
       blocks: [
         {
           kind: 'figure',
@@ -610,11 +610,11 @@ const uk: PlaybookContent = {
         },
         {
           kind: 'p',
-          text: 'Усі маршрути нижче працюють на xhigh.',
+          text: 'Усі ланцюжки нижче працюють на xhigh.',
         },
         {
           kind: 'table',
-          label: 'Рекомендовані маршрути моделей за завданнями на рівні xhigh',
+          label: 'Рекомендовані ланцюжки моделей за завданнями на рівні xhigh',
           head: [
             'Завдання',
             'Перший вибір',
@@ -671,7 +671,7 @@ const uk: PlaybookContent = {
           items: [
             '**Визначайтеся до чернетки.** Спершу проведіть структуроване інтервʼю й зафіксуйте коротку специфікацію, поки аудиторію, тон і межі ще легко змінити.',
             '**Розділяйте ролі.** Пишіть чернетку, вибудовуйте структуру й робіть фінальну перевірку в нових чатах. Критичні документи віддавайте на ревʼю моделі з іншої родини.',
-            '**Підбирайте маршрут під документ.** Публічні тексти завершуйте Anti-AI перевіркою. Нові архітектурні документи можна завершувати технічним аудитом, а наявні варто перевіряти до змін у верстці.',
+            '**Підбирайте моделі під документ.** Публічні тексти завершуйте Anti-AI перевіркою. Нові архітектурні документи можна завершувати технічним аудитом, а наявні варто перевіряти до змін у верстці.',
             '**Тримайте контекст коротким.** Один довгий чат координатора спалив на перечитуванні попередніх ходів більше токенів, ніж саме переписування. Оновлюйте його кожні один-два пакети й давайте воркерам явний список файлів.',
           ],
         },
