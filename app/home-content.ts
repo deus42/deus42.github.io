@@ -122,11 +122,6 @@ const en: HomeContent = {
   spec: [
     { term: 'Career', value: 'Since 2006' },
     {
-      term: 'Experience',
-      value:
-        'Software Engineering, System Architecture, ML Research, and Agentic AI Development',
-    },
-    {
       term: 'GitHub',
       value: 'github.com/deus42',
       href: URLS.github,
@@ -314,11 +309,6 @@ const uk: HomeContent = {
   heroAlt: 'Бетонні гвинтові сходи з видом на Адріатичне море',
   spec: [
     { term: 'Карʼєра', value: 'З 2006 року' },
-    {
-      term: 'Досвід',
-      value:
-        'Інженерія ПЗ, системна архітектура, ML-дослідження й розробка з AI-агентами',
-    },
     {
       term: 'GitHub',
       value: 'github.com/deus42',
