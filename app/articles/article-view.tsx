@@ -109,8 +109,7 @@ function BlockView({
           tabIndex={0}
         >
           <table
-            className={`pb-table pb-table-${block.head.length}`}
-            aria-label={block.label}
+            className={`pb-table pb-table-${block.head.length}${block.variant === 'compare' ? ' pb-table-compare' : ''}`}
           >
             <thead>
               <tr>
@@ -125,7 +124,7 @@ function BlockView({
               {block.rows.map((row, rIdx) => (
                 <tr key={`${rIdx}-${row[0]}`}>
                   {row.map((cell, cIdx) =>
-                    cIdx === 0 ? (
+                    cIdx === 0 && block.variant !== 'compare' ? (
                       <th key={`${cIdx}-${cell}`} scope="row">
                         <Inline text={cell} />
                       </th>

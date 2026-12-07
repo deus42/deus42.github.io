@@ -42,7 +42,7 @@ const en: PlaybookContent = {
     {
       id: 'why-docs-get-closed',
       index: '00',
-      nav: 'Why docs get closed',
+      nav: 'The problem',
       title: 'Why some docs get read and others get closed',
       blocks: [
         {
@@ -55,6 +55,7 @@ const en: PlaybookContent = {
         },
         {
           kind: 'table',
+          variant: 'compare',
           label: 'Raw AI text compared with a readable document',
           head: ['Raw AI text', 'Readable document'],
           rows: [
@@ -80,7 +81,7 @@ const en: PlaybookContent = {
             ],
             [
               'Confident prose that hides technical gaps',
-              'Independent review by another model family',
+              'Technical claims verified by another model family',
             ],
           ],
         },
@@ -94,7 +95,7 @@ const en: PlaybookContent = {
       id: 'the-process',
       index: '01',
       nav: 'The process',
-      title: 'The process: interview, spec, and three roles',
+      title: 'The process: interview, spec, and model roles',
       blocks: [
         {
           kind: 'p',
@@ -105,9 +106,9 @@ const en: PlaybookContent = {
           items: [
             '**Deep interview.** Work through 20 to 50 structured questions in rounds, from content and audience down to details. I use Gemini 4 Neon here because it’s easy to think aloud with and compare visual A/B mockups.',
             '**Specification.** Record format, tone, structure, tables, and boundaries in a spec you can review in one sitting, since a five-bullet outline leaves decisions open. Send the approved spec to fresh, separate chats.',
-            '**Writer.** Draft to the approved spec.',
-            '**Editor.** Shape the reading order with headings, tables, and visual anchors, and cut repetition.',
-            '**Final gate.** Run an Anti-AI Roast to remove stock phrasing and literal translations while preserving voice, or a rigor audit to check technical claims.',
+            '**Writer model.** Drafts to the approved spec.',
+            '**Editor model.** Shapes the reading order with headings, tables, and visual anchors, and cuts repetition.',
+            '**Reviewer model.** Runs an Anti-AI Roast to remove stock phrasing and literal translations while preserving voice, or a rigor audit to check technical claims.',
           ],
         },
         {
@@ -124,12 +125,12 @@ const en: PlaybookContent = {
     {
       id: 'roles-and-genres',
       index: '02',
-      nav: 'Roles and genres',
-      title: 'How I tested it: roles and genres',
+      nav: 'Model roles',
+      title: 'How I tested model roles',
       blocks: [
         {
           kind: 'p',
-          text: 'I tested six OpenAI, Anthropic, and Google models across three roles at high and xhigh reasoning, starting with bilingual site and playbook copy, then a long English article and Confluence HLS and ADR work with Mermaid. Every run used a fresh chat with no history. In the article and Confluence tests, pipelines reused each writer’s frozen draft. After I stripped model names, three judge families scored outputs blind, and token counts came from local logs. Neon at xhigh scored the solo runs below (high / xhigh, Carbon high only).',
+          text: 'I tested six OpenAI, Anthropic, and Google models across three roles at high and xhigh reasoning, starting with bilingual site and playbook copy, then an English technical essay and Confluence high-level solution design (HLS) and architecture decision record (ADR) documents with Mermaid diagrams. Every run used a fresh chat with no history. In the essay and Confluence tests, pipelines reused each writer’s frozen draft. After I stripped model names, three judge families scored outputs blind, and token counts came from local logs. Neon at xhigh scored the solo runs below (high / xhigh, Carbon high only).',
         },
         {
           kind: 'table',
@@ -148,10 +149,10 @@ const en: PlaybookContent = {
         {
           kind: 'ul',
           items: [
-            'Sol and Astra wrote the strongest drafts, Gemini led on structure, and Claude led on Anti-AI review.',
+            'In those single-judge solo runs, Sol and Astra wrote the strongest drafts, Gemini scored highest on structure (see section 03 for multi-judge scoring), and Claude led on Anti-AI review.',
             'During editing and review, Sol and Astra dried out prose. Sol flagged *Де моя дисципліна досі кульгає* (“where my discipline still limps”) as “staged humility.”',
             'Opus dropped more than a point at high and broke explicit rules in the brief, while Fable’s solo Anti-AI score held steady at high with noticeably fewer output tokens.',
-            'Fable reviewing its own edit finished last, missing *розуміння документів* and *speed becomes debt*; Opus caught both.',
+            'Fable reviewing its own edit finished last, leaving in *розуміння документів* and *speed becomes debt*; switching the final pass to Opus raised the score noticeably.',
           ],
         },
         {
@@ -160,11 +161,11 @@ const en: PlaybookContent = {
         },
         {
           kind: 'p',
-          text: 'Opus → Neon → Sol led on Confluence rigor and Mermaid, yet dropped near the bottom on the article because Sol turned prose into instructions. There, Astra → Neon → Opus finished first.',
+          text: 'Opus → Neon → Sol led on Confluence rigor and Mermaid, yet dropped near the bottom on the essay because Sol turned prose into instructions. There, Astra → Neon → Opus finished first.',
         },
         {
           kind: 'p',
-          text: 'Confluence layout depended on Neon as editor: Sol stripped metadata tables and navigation, while Fable buried load baselines and mixed facts with assumptions. For new specs, use Opus → Neon → Sol for rigor, or Sol → Neon → Opus for first-screen layout and roughly a quarter fewer tokens.',
+          text: 'Confluence layout depended on Neon as editor: Sol stripped metadata tables and navigation, while Fable buried load baselines and mixed facts with assumptions. Compared with Opus → Neon → Sol, Sol → Neon → Opus traded top rigor for stronger first-screen layout and roughly a quarter fewer tokens.',
         },
       ],
     },
@@ -184,19 +185,19 @@ const en: PlaybookContent = {
         },
         {
           kind: 'p',
-          text: 'Given a frozen, Neon-edited draft that Opus had written, a fresh Opus chat still missed three defects Sol found and fixed:',
+          text: 'The test spec routed order notifications from an outbox table through a background relay into EventBridge and SQS. Given a frozen, Neon-edited draft that Opus had written, a fresh Opus chat still missed three issues Sol found and fixed:',
         },
         {
           kind: 'ul',
           items: [
-            'Acknowledging an SQS message while another worker held the claim could silently lose the event if that worker crashed.',
-            'Rollback could strand outbox rows when the relay lagged.',
-            'A Mermaid diagram treated EventBridge acceptance as guaranteed SQS delivery.',
+            'Acknowledging an SQS message while another worker held the processing lock (claim) could silently lose the event if that worker crashed.',
+            'Rollback could leave outbox rows stranded when the relay lagged.',
+            'The prose treated EventBridge accepting an event as guaranteed delivery to SQS.',
           ],
         },
         {
           kind: 'p',
-          text: 'In blind judging, Opus flagged that acknowledgment bug in its critique yet still ranked its own pipeline first.',
+          text: 'In blind judging, Opus still ranked its own pipeline first, while both Neon and Sol ranked it last.',
         },
         {
           kind: 'callout',
@@ -233,14 +234,14 @@ const en: PlaybookContent = {
         {
           kind: 'ul',
           items: [
-            '**Sol (read-only audit)** found 50 systems defects, including a cache TTL shorter than the fallback window, silently dropped out-of-order cancellation events, consent flags cached past revocation, row locks leaving active fulfillment unprotected, `iat` checks bypassed by silent refresh where `auth_time` was needed, a missing drain before cutover, and claims about nonexistent DB tables, disproved against live source code.',
-            '**Neon (layout and integration)** folded in those fixes, cut one analysis from dozens of open tables to six, and regrouped a large register by platform.',
+            '**Sol (read-only audit)** found 50 system defects, including a cache TTL shorter than the fallback window, silently dropped out-of-order cancellation events, consent flags cached past revocation, row locks leaving active order fulfillment unprotected, `iat` token checks bypassed by silent refresh where `auth_time` was needed, a missing queue drain before cutover, and claims about nonexistent DB tables, disproved against live source code.',
+            '**Neon (layout and integration)** folded in those fixes, cut one analysis from 27 tables to six, and regrouped a large register by platform.',
             '**Opus (voice and hygiene)** improved readability without drying out the prose, catching broken formatting markers, anchors inside headings, and stray AI model names in version notes.',
           ],
         },
         {
           kind: 'p',
-          text: 'Every page cleared the quality bar, with gains across all five axes, including voice (the chart shows the snapshot before the last page’s final fix). Because Neon judged both before and after, the scores reflect one family’s calibration, leaving the code-verified defects as independent evidence.',
+          text: 'Every page cleared the quality bar, with gains across all five axes, including voice (the five axis rows show the snapshot before the last page’s final fix, while the top row shows the final average). Because Neon judged both before and after and also edited every page, the after-scores likely run high given the self-bias in section 03; the code-verified defects remain the independent evidence.',
         },
       ],
     },
@@ -256,7 +257,7 @@ const en: PlaybookContent = {
         },
         {
           kind: 'p',
-          text: 'Over half the tokens went to one long-lived coordinator chat replaying earlier batches. Rewriting the pages took under a third, and the read-only audit that caught those defects used about 2%.',
+          text: 'Over half the tokens went to one long-lived coordinator chat replaying earlier batches of pages. Rewriting the pages took under a third, and the read-only audit that caught those defects used about 2%.',
         },
         {
           kind: 'p',
@@ -341,9 +342,9 @@ const en: PlaybookContent = {
           kind: 'ul',
           items: [
             '**Decide before drafting.** Run a structured interview and lock a short spec first, while audience, tone, and scope are still easy to change.',
-            '**Separate the roles.** Draft, shape the structure, and run the final check in fresh chats. Assign critical documents to a reviewer from another model family.',
+            '**Separate the roles.** Draft, shape the structure, and run the final check in separate fresh chats. Assign critical documents to a reviewer from another model family.',
             '**Match the models to the document.** Public prose ends with an Anti-AI check. New architecture docs can end with a technical audit, while existing ones should be audited before layout edits begin.',
-            '**Keep context short.** One long coordinator chat burned more tokens replaying old turns than the rewrite itself. Start a fresh chat every one or two batches and hand workers explicit file lists.',
+            '**Keep context short.** Open a fresh coordinator chat every one or two batches and hand workers an explicit list of files instead of replaying old turns.',
           ],
         },
         {
@@ -372,7 +373,7 @@ const uk: PlaybookContent = {
     {
       id: 'why-docs-get-closed',
       index: '00',
-      nav: 'Чому закривають',
+      nav: 'Проблема',
       title: 'Чому одні документи читають, а інші закривають',
       blocks: [
         {
@@ -385,6 +386,7 @@ const uk: PlaybookContent = {
         },
         {
           kind: 'table',
+          variant: 'compare',
           label: 'Порівняння сирого AI-тексту й читабельного документа',
           head: ['Сирий AI-текст', 'Читабельний документ'],
           rows: [
@@ -410,7 +412,7 @@ const uk: PlaybookContent = {
             ],
             [
               'Упевнений тон, за яким ховаються технічні прогалини',
-              'Незалежна перевірка моделлю з іншої родини',
+              'Технічні твердження перевірені моделлю з іншої родини',
             ],
           ],
         },
@@ -424,7 +426,7 @@ const uk: PlaybookContent = {
       id: 'the-process',
       index: '01',
       nav: 'Процес',
-      title: 'Процес: інтервʼю, специфікація і три ролі',
+      title: 'Процес: інтервʼю, специфікація й ролі моделей',
       blocks: [
         {
           kind: 'p',
@@ -435,9 +437,9 @@ const uk: PlaybookContent = {
           items: [
             '**Глибоке інтервʼю.** Пройдіть від 20 до 50 структурованих питань у кілька раундів, від змісту й аудиторії до деталей. Тут я беру Gemini 4 Neon, бо з ним легко думати вголос і порівнювати візуальні A/B-макети.',
             '**Специфікація.** Зафіксуйте формат, тон, структуру, таблиці й межі в специфікації, яку можна переглянути за один раз, бо план із пʼяти пунктів лишає рішення відкритими. Затверджену специфікацію передайте в нові окремі чати.',
-            '**Автор.** Пише чернетку за затвердженою специфікацією.',
-            '**Редактор.** Вибудовує порядок читання заголовками, таблицями й візуальними якорями та прибирає повтори.',
-            '**Фінальна перевірка.** Це або Anti-AI Roast, який прибирає шаблонні фрази й кальки та зберігає голос, або аудит строгості, який перевіряє технічні твердження.',
+            '**Модель-автор.** Пише чернетку за затвердженою специфікацією.',
+            '**Модель-редактор.** Вибудовує порядок читання заголовками, таблицями й візуальними якорями та прибирає повтори.',
+            '**Модель-ревʼюер.** Проводить Anti-AI Roast, щоб прибрати шаблонні фрази й кальки та зберегти голос, або аудит строгості, щоб перевірити технічні твердження.',
           ],
         },
         {
@@ -454,12 +456,12 @@ const uk: PlaybookContent = {
     {
       id: 'roles-and-genres',
       index: '02',
-      nav: 'Ролі й жанри',
-      title: 'Як я це тестував: ролі й жанри',
+      nav: 'Ролі моделей',
+      title: 'Як я тестував ролі моделей',
       blocks: [
         {
           kind: 'p',
-          text: 'Я протестував шість моделей OpenAI, Anthropic і Google у трьох ролях на рівнях міркування high і xhigh. Почав із двомовних текстів для сайту й плейбука, далі перейшов до довгої англійської статті та HLS і ADR для Confluence з Mermaid. Кожен запуск ішов у новому чаті без історії. У тестах зі статтею й Confluence ланцюжки брали ту саму заморожену чернетку кожного автора. Після того як я прибрав назви моделей, три родини суддів оцінювали результати наосліп, а кількість токенів я брав із локальних логів. Сольні запуски в таблиці нижче оцінював Neon на xhigh (high / xhigh, Carbon лише high).',
+          text: 'Я протестував шість моделей OpenAI, Anthropic і Google у трьох ролях на рівнях міркування high і xhigh. Почав із двомовних текстів для сайту й плейбука, далі перейшов до англійського технічного есе та документів Confluence формату HLS (high-level solution design) і ADR (architecture decision record) із діаграмами Mermaid. Кожен запуск ішов у новому чаті без історії. У тестах з есе й Confluence ланцюжки брали ту саму заморожену чернетку кожного автора. Після того як я прибрав назви моделей, три родини суддів оцінювали результати наосліп, а кількість токенів я брав із локальних логів. Сольні запуски в таблиці нижче оцінював Neon на xhigh (high / xhigh, Carbon лише high).',
         },
         {
           kind: 'table',
@@ -477,10 +479,10 @@ const uk: PlaybookContent = {
         {
           kind: 'ul',
           items: [
-            'Найсильніші чернетки писали Sol і Astra, у структурі лідирував Gemini, а в Anti-AI ревʼю першим був Claude.',
+            'У цих сольних запусках з одним суддею найсильніші чернетки писали Sol і Astra, найвищий бал за структуру отримав Gemini (оцінку трьох родин див. у розділі 03), а в Anti-AI ревʼю першим був Claude.',
             'Під час редагування та ревʼю Sol і Astra висушували текст. Sol позначив *Де моя дисципліна досі кульгає* як «показну скромність».',
             'На high Opus втрачав понад бал і порушував явні правила із завдання, а Fable на high утримав сольну Anti-AI оцінку й витрачав помітно менше вихідних токенів.',
-            'Fable, який перевіряв власну редактуру, фінішував останнім і пропустив фрази *розуміння документів* та *speed becomes debt*, а Opus помітив обидві.',
+            'Fable, який перевіряв власну редактуру, фінішував останнім і пропустив фрази *розуміння документів* та *speed becomes debt*; заміна фінального проходу на Opus помітно підняла оцінку.',
           ],
         },
         {
@@ -489,11 +491,11 @@ const uk: PlaybookContent = {
         },
         {
           kind: 'p',
-          text: 'Ланцюжок Opus → Neon → Sol лідирував на Confluence за строгістю й Mermaid, але в статті опинився майже в самому низу, бо Sol перетворив прозу на інструкції. Там першим фінішував Astra → Neon → Opus.',
+          text: 'Ланцюжок Opus → Neon → Sol лідирував на Confluence за строгістю й Mermaid, але в есе опинився майже в самому низу, бо Sol перетворив прозу на інструкції. Там першим фінішував Astra → Neon → Opus.',
         },
         {
           kind: 'p',
-          text: 'Верстка на Confluence залежала від Neon у ролі редактора: Sol прибирав таблиці метаданих і навігацію, а Fable ховав базові показники навантаження й змішував факти з припущеннями. Для нових специфікацій беріть Opus → Neon → Sol заради строгості або Sol → Neon → Opus заради верстки першого екрана й приблизно на чверть меншої витрати токенів.',
+          text: 'Верстка на Confluence залежала від Neon у ролі редактора: Sol прибирав таблиці метаданих і навігацію, а Fable ховав базові показники навантаження й змішував факти з припущеннями. Проти Opus → Neon → Sol варіант Sol → Neon → Opus поступився в строгості, але дав сильнішу верстку першого екрана й приблизно на чверть меншу витрату токенів.',
         },
       ],
     },
@@ -513,19 +515,19 @@ const uk: PlaybookContent = {
         },
         {
           kind: 'p',
-          text: 'Новий чат з Opus отримав заморожену чернетку, яку написав Opus і відредагував Neon, і все одно пропустив три дефекти, які знайшов і виправив Sol:',
+          text: 'Тестова специфікація передавала сповіщення про замовлення з таблиці outbox через фоновий relay у EventBridge і SQS. Новий чат з Opus отримав заморожену чернетку, яку написав Opus і відредагував Neon, і все одно пропустив три проблеми, які знайшов і виправив Sol:',
         },
         {
           kind: 'ul',
           items: [
-            'Підтвердження повідомлення SQS, поки claim тримав інший воркер, могло мовчки втратити подію, якщо той воркер падав.',
+            'Підтвердження повідомлення SQS, поки інший воркер тримав блокування обробки (claim), могло мовчки втратити подію, якщо той воркер падав.',
             'Відкат міг лишити завислі рядки outbox, коли relay відставав.',
-            'Діаграма Mermaid подавала прийняття події в EventBridge як гарантовану доставку в SQS.',
+            'Текст подавав прийняття події в EventBridge як гарантовану доставку в SQS.',
           ],
         },
         {
           kind: 'p',
-          text: 'Під час сліпого суддівства Opus відзначив цей баг із підтвердженням у своїй критиці, але все одно поставив власний ланцюжок на перше місце.',
+          text: 'Під час сліпого суддівства Opus усе одно поставив власний ланцюжок на перше місце, тоді як і Neon, і Sol поставили його останнім.',
         },
         {
           kind: 'callout',
@@ -562,14 +564,14 @@ const uk: PlaybookContent = {
         {
           kind: 'ul',
           items: [
-            '**Sol (read-only аудит)** знайшов 50 системних дефектів. Серед них: TTL кешу, коротший за вікно резервного режиму; події скасування, які мовчки відкидалися, коли приходили не по порядку; прапорці згоди, що лишалися в кеші після відкликання; row lock, який не захищав активний фулфілмент; перевірки `iat`, які обходив silent refresh там, де потрібен був `auth_time`; пропущений drain перед перемиканням; твердження про неіснуючі таблиці БД, спростовані звіркою з живим кодом.',
-            '**Neon (верстка й інтеграція)** вбудував ці виправлення, скоротив один аналіз із десятків розгорнутих таблиць до шести й перегрупував великий реєстр за платформами.',
+            '**Sol (read-only аудит)** знайшов 50 системних дефектів. Серед них: TTL кешу, коротший за вікно резервного режиму; події скасування, які мовчки відкидалися, коли приходили не по порядку; прапорці згоди, що лишалися в кеші після відкликання; блокування рядка, яке не захищало активну обробку замовлення; перевірки `iat`, які обходило тихе оновлення токена там, де потрібен був `auth_time`; пропущений злив черги перед перемиканням; твердження про неіснуючі таблиці БД, спростовані звіркою з живим кодом.',
+            '**Neon (верстка й інтеграція)** вбудував ці виправлення, скоротив один аналіз із 27 таблиць до шести й перегрупував великий реєстр за платформами.',
             '**Opus (голос і гігієна)** покращив читабельність, не висушивши текст, і виловив зламані маркери форматування, якорі всередині заголовків і випадкові назви AI-моделей у примітках до версій.',
           ],
         },
         {
           kind: 'p',
-          text: 'Кожна сторінка взяла планку якості й покращилася за всіма пʼятьма осями, зокрема за голосом (графік показує зріз до фінального виправлення останньої сторінки). Оскільки і «до», і «після» оцінював Neon, бали відображають калібрування однієї родини, тож незалежним доказом лишаються дефекти, звірені з кодом.',
+          text: 'Кожна сторінка взяла планку якості й покращилася за всіма пʼятьма осями, зокрема за голосом (пʼять рядків за осями показують зріз до фінального виправлення останньої сторінки, а верхній рядок показує фінальне середнє). Оскільки Neon не лише оцінював «до» й «після», а й сам редагував кожну сторінку, з огляду на розділ 03 оцінки «після» ймовірно завищені; незалежним доказом лишаються дефекти, звірені з кодом.',
         },
       ],
     },
@@ -585,7 +587,7 @@ const uk: PlaybookContent = {
         },
         {
           kind: 'p',
-          text: 'Понад половину токенів забрав один довгий чат координатора, який перечитував попередні пакети. На переписування сторінок пішло менше третини, а read-only аудит, що знайшов ті дефекти, використав близько 2%.',
+          text: 'Понад половину токенів забрав один довгий чат координатора, який перечитував попередні пакети сторінок. На переписування сторінок пішло менше третини, а read-only аудит, що знайшов ті дефекти, використав близько 2%.',
         },
         {
           kind: 'p',
@@ -670,9 +672,9 @@ const uk: PlaybookContent = {
           kind: 'ul',
           items: [
             '**Визначайтеся до чернетки.** Спершу проведіть структуроване інтервʼю й зафіксуйте коротку специфікацію, поки аудиторію, тон і межі ще легко змінити.',
-            '**Розділяйте ролі.** Пишіть чернетку, вибудовуйте структуру й робіть фінальну перевірку в нових чатах. Критичні документи віддавайте на ревʼю моделі з іншої родини.',
+            '**Розділяйте ролі.** Пишіть чернетку, вибудовуйте структуру й робіть фінальну перевірку в окремих нових чатах. Критичні документи віддавайте на ревʼю моделі з іншої родини.',
             '**Підбирайте моделі під документ.** Публічні тексти завершуйте Anti-AI перевіркою. Нові архітектурні документи можна завершувати технічним аудитом, а наявні варто перевіряти до змін у верстці.',
-            '**Тримайте контекст коротким.** Один довгий чат координатора спалив на перечитуванні попередніх ходів більше токенів, ніж саме переписування. Оновлюйте його кожні один-два пакети й давайте воркерам явний список файлів.',
+            '**Тримайте контекст коротким.** Відкривайте новий чат координатора кожні один-два пакети й давайте воркерам явний список файлів замість перечитування старих ходів.',
           ],
         },
         {

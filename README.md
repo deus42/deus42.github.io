@@ -21,11 +21,11 @@ node scripts/verify-dist.mjs
 # Output: dist/client
 ```
 
-`scripts/verify-dist.mjs` checks the built output for all six content routes: `<html lang>`, title, canonical, `hreflang`, `og:locale` and `og:locale:alternate` (all inside `<head>`), landmarks, same-page and cross-page `#fragment` targets, local assets (with `/the-getaway/` allowlisted as a separate same-origin site), and the email markup on both homepages. It also checks that the two redirect pages exist, are not indexed, point their canonical, `<noscript>` refresh, and fallback link at the new article URL, that `404.html` exists, and that no `<name>.html` shadows a `<name>/` directory without `index.html`. The Pages workflow runs it after every build.
+`scripts/verify-dist.mjs` checks the built output for all eight content routes: `<html lang>`, title, canonical, `hreflang`, `og:locale` and `og:locale:alternate` (all inside `<head>`), landmarks, same-page and cross-page `#fragment` targets, local assets (with `/the-getaway/` allowlisted as a separate same-origin site), and the email markup on both homepages. It also checks that the two redirect pages exist, are not indexed, point their canonical, `<noscript>` refresh, and fallback link at the new article URL, that `404.html` exists, and that no `<name>.html` shadows a `<name>/` directory without `index.html`. The Pages workflow runs it after every build.
 
 ## Routes and structure
 
-The static export has six content pages, each with its own true `<html lang>`, plus two redirect pages for retired URLs:
+The static export has eight content pages, each with its own true `<html lang>`, plus two redirect pages for retired URLs:
 
 | Route | Output | Page |
 |---|---|---|
@@ -35,6 +35,8 @@ The static export has six content pages, each with its own true `<html lang>`, p
 | `/uk/articles/` | `uk/articles/index.html` | Ukrainian Articles index (`Статті`) |
 | `/articles/agentic-playbook/` | `articles/agentic-playbook/index.html` | English Agentic Playbook |
 | `/uk/articles/agentic-playbook/` | `uk/articles/agentic-playbook/index.html` | Ukrainian Agentic Playbook |
+| `/articles/technical-writing-with-ai/` | `articles/technical-writing-with-ai/index.html` | English Technical Writing with AI |
+| `/uk/articles/technical-writing-with-ai/` | `uk/articles/technical-writing-with-ai/index.html` | Ukrainian Technical Writing with AI |
 | `/playbook/` | `playbook/index.html` | Redirect to `/articles/agentic-playbook/` (`?lang=uk` goes to the Ukrainian article) |
 | `/uk/playbook/` | `uk/playbook/index.html` | Redirect to `/uk/articles/agentic-playbook/` |
 

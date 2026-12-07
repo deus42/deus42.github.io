@@ -184,7 +184,7 @@ const FIG01_ROWS: {
     route: 'Opus → Neon → Sol',
     essay: 8.19,
     spec: 8.99,
-    rank: { en: '#1 Spec', uk: '#1 дизайн' },
+    rank: { en: '#1 Spec', uk: '#1 HLS/ADR' },
     emphasis: 'strong',
     stem: { tone: 'accent' },
     valTone: 'accent',
@@ -206,12 +206,12 @@ function Fig01({ lang }: { lang: Lang }) {
       id="fig-01-inversion"
       lang={lang}
       no={{
-        en: 'Fig. 01 · Wave 2 Blind 3-Family Mean',
-        uk: 'Рис. 01 · Хвиля 2 · Сліпе середнє трьох родин',
+        en: 'Fig. 01 · Blind 3-Family Mean · Pipelines',
+        uk: 'Рис. 01 · Сліпе середнє трьох родин · Ланцюжки',
       }}
       title={{
-        en: 'Genre inversion: technical essay vs Confluence spec',
-        uk: 'Інверсія жанру: технічне есе проти специфікації Confluence',
+        en: 'Document format flips the ranking: essay vs Confluence spec',
+        uk: 'Тип документа перевертає рейтинг: есе проти специфікації Confluence',
       }}
       legend={[
         {
@@ -231,8 +231,8 @@ function Fig01({ lang }: { lang: Lang }) {
         { left: FIG01_LINES[2], label: '9.0' },
       ]}
       note={{
-        en: 'Essay / Confluence 3-family blind mean (all xhigh). Opus → Neon → Sol leaps +0.80 from #4 on essays to #1 on architecture specs (Rigor 9.37, Mermaid 9.37).',
-        uk: 'Есе / Confluence, сліпе середнє трьох родин (усі на xhigh). Opus → Neon → Sol стрибає на +0.80: з #4 на есе до #1 на архітектурних специфікаціях (строгість 9.37, Mermaid 9.37).',
+        en: 'Essay / Confluence 3-family blind mean (all xhigh). Sol → Neon → Opus placed #2 overall on specs and #1 on layout; Opus → Neon → Sol jumped +0.80 from #4 on essays to #1 on specs (Rigor 9.37, Mermaid 9.37).',
+        uk: 'Есе / Confluence, сліпе середнє трьох родин (усі на xhigh). Sol → Neon → Opus став #2 загалом на специфікаціях і #1 за версткою; Opus → Neon → Sol стрибнув на +0.80 із #4 на есе до #1 на специфікаціях (строгість 9.37, Mermaid 9.37).',
       }}
     >
       {FIG01_ROWS.map((row) => {
@@ -345,8 +345,8 @@ function Fig02({ lang }: { lang: Lang }) {
         uk: 'Рис. 02 · Симетрична прихильність суддів до своєї родини',
       }}
       title={{
-        en: 'Each judge ranked its own family first on blind files',
-        uk: 'Кожен суддя ставив свою родину першою на сліпих файлах',
+        en: 'Neon and Opus ranked their own family first on blind files',
+        uk: 'Судді Neon і Opus ставили свою родину першою на сліпих файлах',
       }}
       legend={[
         {
@@ -370,8 +370,8 @@ function Fig02({ lang }: { lang: Lang }) {
         label: v.toFixed(1),
       }))}
       note={{
-        en: 'Top 5 rows: Wave 1 editor finalists (Sol had no family member in the pool and agreed with the 3-family mean). Bottom row: follow-up Confluence test where the writer also took the final pass (W = A). Opus ranked its own pipeline #1 while both Neon and Sol ranked it #3.',
-        uk: 'Верхні 5 рядків: фіналісти-редактори хвилі 1 (у Sol не було родичів у пулі, і він погодився із середнім трьох родин). Нижній рядок: додатковий тест на Confluence, де автор робив і фінальний прохід (W = A). Opus поставив власний пайплайн на #1, тоді як і Neon, і Sol поставили його на #3.',
+        en: 'Top 5 rows: solo editor finalists (Sol had no OpenAI model in the pool and matched the 3-family mean). Bottom row: follow-up Confluence test where the writer also took the final pass; Opus ranked its own pipeline #1 while Neon and Sol ranked it #3.',
+        uk: 'Верхні 5 рядків: фіналісти-редактори (у Sol не було моделі OpenAI в пулі, і він збігся із середнім трьох родин). Нижній рядок: додатковий тест на Confluence, де модель-автор робила й фінальний прохід; Opus поставив власний ланцюжок на #1, а Neon і Sol на #3.',
       }}
     >
       {FIG02_ROWS.map((row) => (
@@ -444,7 +444,7 @@ const FIG03_ROWS: {
     label: { en: 'No repetition (20%)', uk: 'Без повторів (20%)' },
     before: 6.59,
     after: 8.81,
-    delta: '+2.23',
+    delta: '+2.22',
   },
   {
     label: { en: 'Technical rigor (20%)', uk: 'Строгість (20%)' },
@@ -488,8 +488,8 @@ function Fig03({ lang }: { lang: Lang }) {
         gate: v === 9,
       }))}
       note={{
-        en: 'Blind Gemini 4 Neon (xhigh) scoring before and after, so one family judged both sides. The 5-axis breakdown predates the final revision (one doc 8.99 → 9.23, portfolio 9.13 → 9.15). Pre-final: Group 1 (Sol → Neon → Opus) 7.13 → 9.13 (+2.00); Group 2 (Neon → Opus) 7.27 → 9.14 (+1.87). Final range 9.05–9.28.',
-        uk: 'Сліпе оцінювання Gemini 4 Neon (xhigh) до і після, тож обидва боки судила одна родина. Розбивку за пʼятьма осями знято до фінальної редакції (один документ 8.99 → 9.23, портфель 9.13 → 9.15). До фіналу: група 1 (Sol → Neon → Opus) 7.13 → 9.13 (+2.00); група 2 (Neon → Opus) 7.27 → 9.14 (+1.87). Фінальний діапазон 9.05–9.28.',
+        en: 'Blind Gemini 4 Neon (xhigh) scoring before and after; Neon also edited every page. The 5 axis rows predate the final revision (one doc 8.99 → 9.23, mean 9.13 → 9.15). Pre-final: Group 1 7.13 → 9.13; Group 2 7.27 → 9.14. Final range 9.05–9.28.',
+        uk: 'Сліпе оцінювання Gemini 4 Neon (xhigh) до й після; Neon також редагував кожну сторінку. Пʼять рядків за осями знято до фінальної правки (один документ 8.99 → 9.23, середнє 9.13 → 9.15). До фіналу: група 1 7.13 → 9.13; група 2 7.27 → 9.14. Фінальний діапазон 9.05–9.28.',
       }}
     >
       {FIG03_ROWS.map((row) => {
@@ -547,7 +547,7 @@ const FIG04_ROWS: {
   callout?: Local;
 }[] = [
   {
-    label: { en: 'Orchestrator (38 turns)', uk: 'Координатор (38 ходів)' },
+    label: { en: 'Coordinator (38 turns)', uk: 'Координатор (38 ходів)' },
     total: 60.46,
     fresh: 5.94,
     share: '57.2%',
@@ -605,7 +605,7 @@ function Fig04({ lang }: { lang: Lang }) {
         uk: 'Рис. 04 · Аудит токенів · Польовий рефакторинг 16 документів (40 тредів)',
       }}
       title={{
-        en: 'One 38-turn orchestrator used 57% of all tokens',
+        en: 'One 38-turn coordinator used 57% of all tokens',
         uk: 'Один координатор на 38 ходів забрав 57% усіх токенів',
       }}
       legend={[
@@ -631,8 +631,8 @@ function Fig04({ lang }: { lang: Lang }) {
         label: `${v}M`,
       }))}
       note={{
-        en: 'All-in: 105.77M total (12.70M non-cached). Core 3-stage rewrite across all 16 documents: 31.05M total, 2.37M non-cached (~148k non-cached per page). Working estimate with parent-thread rollover: roughly 45–50M at the same 9.0 threshold.',
-        uk: 'Увесь запуск: 105.77M токенів (12.70M некешованих). Основне переписування у три етапи на всіх 16 документах: 31.05M, із них 2.37M некешованих (~148k некешованих на сторінку). Робоча оцінка з перезапуском батьківського треду: приблизно 45–50M за того самого порогу 9.0.',
+        en: 'All-in: 105.77M total (12.70M non-cached). Three-stage rewrite across 16 docs: 31.05M total, 2.37M non-cached (~148k per page). Estimate with coordinator chat rollover: roughly 45–50M at the same 9.0 bar. Sol’s non-cached slice is widened slightly for visibility.',
+        uk: 'Увесь запуск: 105.77M токенів (12.70M некешованих). Три етапи переписування 16 документів: 31.05M, із них 2.37M некешованих (~148k на сторінку). Оцінка з перезапуском чату координатора: приблизно 45–50M за того самого порогу 9.0. Некешований сегмент Sol трохи розширено для видимості.',
       }}
     >
       {FIG04_ROWS.map((row) => {

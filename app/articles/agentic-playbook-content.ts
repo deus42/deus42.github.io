@@ -13,7 +13,13 @@ export type Block =
   | { kind: 'p'; text: string }
   | { kind: 'ul'; items: string[] }
   | { kind: 'ol'; items: string[] }
-  | { kind: 'table'; label: string; head: string[]; rows: string[][] }
+  | {
+      kind: 'table';
+      label: string;
+      head: string[];
+      rows: string[][];
+      variant?: 'compare';
+    }
   | { kind: 'callout'; label: string; text: string }
   | { kind: 'figure'; id: BenchmarkFigureId }
   | {

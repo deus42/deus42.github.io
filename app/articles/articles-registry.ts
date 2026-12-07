@@ -38,12 +38,12 @@ export const ARTICLES: readonly ArticleEntry[] = [
       uk: playbookStats(technicalWritingWithAiArticle.uk).minutes,
     },
     excerpt: {
-      en: 'Why most AI-generated work docs get closed on sight, and the workflow that fixes them: structured interviews before drafting, separate model roles, and blind cross-family checks.',
-      uk: 'Чому більшість AI-документів у командах закривають за кілька секунд, і який процес це виправляє: глибинне інтервʼю до чернетки, розділені ролі моделей і сліпа перевірка.',
+      en: 'Why raw AI work docs get closed within seconds, and the workflow that fixes them: a structured interview before drafting, separate model roles, and cross-family review.',
+      uk: 'Чому сирі AI-документи в командах закривають за кілька секунд, і який процес це виправляє: глибоке інтервʼю до чернетки, розділені ролі моделей і перевірка іншою родиною.',
     },
     description: {
-      en: 'A practical workflow for AI-assisted work docs and articles: deep interviews before drafting, separate writer, editor, and review model roles, and blind cross-family benchmarks.',
-      uk: 'Практичний процес роботи з AI-документами і статтями: глибинне інтервʼю до чернетки, розділені ролі автора, редактора й ревʼюера та сліпе оцінювання кількох родин моделей.',
+      en: 'A practical workflow for AI-assisted technical docs and essays: a deep interview before drafting, separate writer, editor, and reviewer model roles, and blind cross-family benchmark data.',
+      uk: 'Практичний процес роботи з AI-документами й есе: глибоке інтервʼю до чернетки, розділені ролі моделей автора, редактора й ревʼюера та дані сліпого бенчмарку.',
     },
   },
   {
