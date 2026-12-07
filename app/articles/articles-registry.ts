@@ -3,6 +3,7 @@
 
 import { articleRoute, type Lang, type LocalizedRoute } from '../site-metadata';
 import { playbook, playbookStats } from './agentic-playbook-content';
+import { technicalWritingWithAiArticle } from './technical-writing-with-ai-content';
 
 export type ArticleEntry = {
   slug: string;
@@ -22,6 +23,30 @@ export type ArticleEntry = {
 
 export const ARTICLES: readonly ArticleEntry[] = [
   {
+    slug: 'technical-writing-with-ai',
+    number: '02',
+    published: '2026-12',
+    route: articleRoute('technical-writing-with-ai'),
+    title: {
+      en: 'Technical Writing with AI',
+      uk: 'Technical Writing with AI',
+    },
+    titleLang: 'en',
+    date: { en: 'December 2026', uk: 'Грудень 2026' },
+    minutes: {
+      en: playbookStats(technicalWritingWithAiArticle.en).minutes,
+      uk: playbookStats(technicalWritingWithAiArticle.uk).minutes,
+    },
+    excerpt: {
+      en: 'Why most AI-generated work docs get closed on sight, and the workflow that fixes them: structured interviews before drafting, separate model roles, and blind cross-family checks.',
+      uk: 'Чому більшість AI-документів у командах закривають за кілька секунд, і який процес це виправляє: глибинне інтервʼю до чернетки, розділені ролі моделей і сліпа перевірка.',
+    },
+    description: {
+      en: 'A practical workflow for AI-assisted work docs and articles: deep interviews before drafting, separate writer, editor, and review model roles, and blind cross-family benchmarks.',
+      uk: 'Практичний процес роботи з AI-документами і статтями: глибинне інтервʼю до чернетки, розділені ролі автора, редактора й ревʼюера та сліпе оцінювання кількох родин моделей.',
+    },
+  },
+  {
     slug: 'agentic-playbook',
     number: '01',
     published: '2026-12',
@@ -34,12 +59,12 @@ export const ARTICLES: readonly ArticleEntry[] = [
       uk: playbookStats(playbook.uk).minutes,
     },
     excerpt: {
-      en: 'Why my best weeks with agents came from the environment around the model rather than new releases: shared memory, one skill registry, model roles, verification, and the habits I still have to police.',
-      uk: 'Чому мої найкращі тижні з агентами давали не нові релізи, а середовище навколо моделі: спільна памʼять, єдиний реєстр навичок, ролі моделей, перевірка й звички, які доводиться тримати на контролі.',
+      en: 'What actually changed how I work with coding agents: shared project memory, one skill registry, separate code review, and repeatable checks.',
+      uk: 'Що справді змінило роботу з агентами: спільна памʼять проєктів, єдиний реєстр навичок, окреме ревʼю коду й перевірки, які можна повторити.',
     },
     description: {
-      en: 'An essay on agentic engineering from daily practice: the environment around the model, a shared second brain and skill registry, model roles, how work runs, context discipline, and personal habits.',
-      uk: 'Есе про агентну інженерію з щоденної практики: середовище навколо моделі, спільний «другий мозок» і реєстр навичок, ролі моделей, як іде робота, дисципліна контексту й особисті звички.',
+      en: 'Practical notes on working with coding agents: shared project memory, one skill registry, model roles, independent review, and repeatable checks.',
+      uk: 'Практичні нотатки про роботу з AI-агентами: спільна памʼять проєктів, єдиний реєстр навичок, ролі моделей, незалежне ревʼю й повторювані перевірки.',
     },
   },
 ];

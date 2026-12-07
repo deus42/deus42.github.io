@@ -214,13 +214,7 @@ export function HomeView({ lang }: { lang: Lang }) {
           </div>
           <div className="chapter-body">
             <div className="prose">
-              <p>
-                {experience.intro.before}
-                <a className="text-link" href={experience.intro.linkHref}>
-                  {experience.intro.linkLabel}
-                </a>
-                {experience.intro.after}
-              </p>
+              <p>{experience.intro}</p>
             </div>
             <section
               className="layers-plate"
@@ -246,7 +240,7 @@ export function HomeView({ lang }: { lang: Lang }) {
               </ol>
             </section>
             <p className="stack">
-              .NET · TypeScript · React · Python · Swift · Azure · AWS
+              AWS · Azure · .NET · Java · TypeScript · React · Python · ML
             </p>
           </div>
         </section>

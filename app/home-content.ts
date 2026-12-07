@@ -59,12 +59,7 @@ export type HomeContent = {
   };
   experience: {
     label: string;
-    intro: {
-      before: string;
-      linkLabel: string;
-      linkHref: string;
-      after: string;
-    };
+    intro: string;
     layersLabel: string;
     layersHeader: [string, string];
     layers: SystemLayer[];
@@ -123,10 +118,14 @@ const en: HomeContent = {
     { text: 'independent software', em: true },
     { text: '.' },
   ],
-  heroAlt:
-    'Conceptual architectural study of a cast-concrete spiral staircase overlooking the Adriatic sea',
+  heroAlt: 'Cast-concrete spiral staircase overlooking the Adriatic sea',
   spec: [
     { term: 'Career', value: 'Since 2006' },
+    {
+      term: 'Experience',
+      value:
+        'Software Engineering, System Architecture, ML Research, and Agentic AI Development',
+    },
     {
       term: 'GitHub',
       value: 'github.com/deus42',
@@ -145,11 +144,11 @@ const en: HomeContent = {
       status: 'Open beta',
       tone: 'open',
       category: 'Media Tracker',
-      text: 'Track, rate, and organize films, series, games, and books in one place, with personal lists, a watch journal, and semantic search.',
-      spec: ['Films, TV, games, books', 'Lists, journal', 'Semantic search'],
+      text: 'Keep lists of films, series, games, and books, rate them, log what you watched, and search by describing what you want to find.',
+      spec: ['Lists and watch log', 'Semantic search', 'Web app'],
       image: {
         ...IMAGES.allcheck,
-        alt: 'Conceptual editorial still life: a stack of cloth-bound books beside a dark film reel and a smoked glass prism on travertine',
+        alt: 'Cloth-bound books beside a dark film reel and a smoked glass prism on travertine',
       },
       href: URLS.allcheck,
       ariaLabel: 'AllCheck (allcheck.app)',
@@ -163,11 +162,11 @@ const en: HomeContent = {
         status: 'Private beta',
         tone: 'private',
         category: 'Personal Style',
-        text: 'Build a capsule wardrobe where every piece works together, and preview outfits privately on your own photos.',
-        spec: ['Virtual try-on', 'Capsule outfits', 'AGPL-3.0'],
+        text: 'Put together outfits from the clothes you own and preview them on your own photos.',
+        spec: ['Virtual try-on', 'Capsule wardrobe', 'AGPL-3.0'],
         image: {
           ...IMAGES.capsula,
-          alt: 'Conceptual editorial still life: a folded charcoal jacket, an ivory linen shirt, and a camel knit arranged on a travertine bench',
+          alt: 'Folded charcoal jacket, ivory linen shirt, and camel knit on a travertine bench',
         },
         href: URLS.capsula,
         ariaLabel: 'Capsula (capsula.fit)',
@@ -178,36 +177,36 @@ const en: HomeContent = {
         },
       },
       {
-        id: 'moneywave',
+        id: 'routewise',
         index: '03',
+        name: 'Routewise',
+        status: 'Prototype',
+        tone: 'private',
+        category: 'Trip Planning',
+        text: 'Compare total door-to-door time and cost for flying, taking the train, or driving across Europe, including travel to and from nearby airports.',
+        spec: ['Time and cost', 'Nearby airports', 'Air, rail, car'],
+        image: {
+          ...IMAGES.routewise,
+          alt: 'Carved travertine low-relief map of Europe with route arcs',
+        },
+        href: URLS.routewiseGithub,
+        ariaLabel: 'Routewise on GitHub',
+      },
+      {
+        id: 'moneywave',
+        index: '04',
         name: 'MoneyWave',
         status: 'Open source',
         tone: 'source',
         category: 'Personal Finance',
-        text: 'Private, local-first personal finance app that turns bank statements into an encrypted database and clear spending reports.',
-        spec: ['SQLCipher', 'Local-first', 'Multi-bank', 'MIT'],
+        text: 'Import statements from multiple banks and see where your money goes. Your data stays encrypted locally on your device.',
+        spec: ['SQLCipher', 'Spending reports', 'MIT'],
         image: {
           ...IMAGES.moneywave,
-          alt: 'Conceptual editorial still life: graduated blocks in black, brass, and deep green beside a knurled cylinder on travertine',
+          alt: 'Graduated black, brass, and green blocks beside a metal cylinder on travertine',
         },
         href: URLS.moneywaveGithub,
         ariaLabel: 'MoneyWave on GitHub',
-      },
-      {
-        id: 'routewise',
-        index: '04',
-        name: 'Routewise',
-        status: 'Prototype',
-        tone: 'private',
-        category: 'Travel Economics',
-        text: 'Honest door-to-door European trip comparison: stacks nearby airports, hidden transfers, direct drive, and train side by side.',
-        spec: ['Door-to-door', '.NET 9 · React', 'Leaflet'],
-        image: {
-          ...IMAGES.routewise,
-          alt: 'Conceptual editorial still life: a carved travertine low-relief map of Europe on pale alabaster with a deep-pine dashed flight arc from the Adriatic to northern France and hair-thin brass alternative route curves',
-        },
-        href: URLS.routewiseGithub,
-        ariaLabel: 'Routewise on GitHub',
       },
       {
         id: 'untagged',
@@ -216,11 +215,11 @@ const en: HomeContent = {
         status: 'Playable demo',
         tone: 'private',
         category: 'Noir Stealth RPG',
-        text: 'Isometric noir stealth RPG about someone with an erased registry record breaking a city surveillance network from the inside.',
-        spec: ['Isometric 2D', 'Playable slice', 'EN / UA'],
+        text: 'Your name has been erased from the city registry. Break into the surveillance network and take it down from the inside.',
+        spec: ['Isometric 2D', 'Browser demo', 'EN / UA'],
         image: {
           ...IMAGES.untagged,
-          alt: 'Conceptual architectural maquette on a carved travertine plinth: cast-concrete Tokyo mid-rises, matte basalt blocks, smoked deep-pine glass towers, and a brushed-brass elevated expressway in raking light',
+          alt: 'Architectural scale maquette of Tokyo with an elevated brass expressway',
         },
         href: URLS.untagged,
         ariaLabel: 'Play the Untagged demo',
@@ -249,35 +248,30 @@ const en: HomeContent = {
   },
   experience: {
     label: 'Experience',
-    intro: {
-      before:
-        'Good architecture starts with the product, not a slide deck. Working directly with business and product teams, I unpack real user flows, constraints, and edge cases, then carry the solution end to end into production. That same discipline drives both enterprise modernization and my own software built with ',
-      linkLabel: 'Agentic\u00a0Workflows',
-      linkHref: '/articles/agentic-playbook/',
-      after: '.',
-    },
-    layersLabel: 'How systems are built across four architectural layers',
-    layersHeader: ['How systems are built', 'Product ↓ Production'],
+    intro:
+      'Designing and shipping large-scale systems alongside the teams who run and support them.',
+    layersLabel: 'Four areas of experience',
+    layersHeader: ['Area', 'In practice'],
     layers: [
       {
         index: '01',
-        title: 'Product and Business',
-        text: 'Deep discovery with stakeholders, real user workflows, attention to UX detail, and cutting scope down to what actually matters.',
+        title: 'Code and Products',
+        text: 'Building backend services, data pipelines, distributed systems, and web interfaces across multiple stacks, alongside independent software.',
       },
       {
         index: '02',
-        title: 'System Architecture',
-        text: 'Domain boundaries, data ownership, failure modes, and pragmatic tradeoffs across cloud platforms and legacy estates.',
+        title: 'Architecture and Cloud',
+        text: 'Modernizing more than 50 enterprise applications, moving systems to the cloud without downtime, setting up SSO and access controls, integrations, and tuning performance and cloud spend.',
       },
       {
         index: '03',
-        title: 'API and Integration Contracts',
-        text: 'Explicit service interfaces, schemas, federated SSO and access boundaries, and clean integration seams between teams.',
+        title: 'Teams and Delivery',
+        text: 'Working with business, product, and up to eight engineering teams on complex launches: resolving cross-team dependencies, aligning on decisions, and mentoring engineers.',
       },
       {
         index: '04',
-        title: 'End-to-End Delivery',
-        text: 'Hands-on implementation, live migrations without downtime, cost and performance tuning, and independent verification before release.',
+        title: 'ML, R&D, and AI',
+        text: 'Pre-LLM machine learning work: document understanding, NLP, model evaluation, and research prototypes, now extended into daily software development with AI agents.',
       },
     ],
   },
@@ -289,7 +283,7 @@ const en: HomeContent = {
   contact: {
     label: 'Contact',
     title: 'Get in touch',
-    line: 'For architecture consulting, technical leadership, or a conversation about software and AI.',
+    line: 'For architecture consulting or a conversation about software and AI.',
     profilesLabel: 'Profiles',
     links: [
       {
@@ -317,10 +311,14 @@ const uk: HomeContent = {
     { text: 'власні продукти', em: true },
     { text: '.' },
   ],
-  heroAlt:
-    'Концептуальний архітектурний етюд: бетонні гвинтові сходи з видом на Адріатичне море',
+  heroAlt: 'Бетонні гвинтові сходи з видом на Адріатичне море',
   spec: [
-    { term: 'Досвід', value: 'З 2006 року' },
+    { term: 'Карʼєра', value: 'З 2006 року' },
+    {
+      term: 'Досвід',
+      value:
+        'Інженерія ПЗ, системна архітектура, ML-дослідження й розробка з AI-агентами',
+    },
     {
       term: 'GitHub',
       value: 'github.com/deus42',
@@ -339,15 +337,11 @@ const uk: HomeContent = {
       status: 'Відкрита бета',
       tone: 'open',
       category: 'Медіа-трекер',
-      text: 'Відстежуйте, оцінюйте й упорядковуйте фільми, серіали, ігри та книжки в одному місці: з особистими списками, журналом переглядів і семантичним пошуком.',
-      spec: [
-        'Фільми, серіали, ігри, книжки',
-        'Списки, журнал',
-        'Семантичний пошук',
-      ],
+      text: 'Ведіть списки фільмів, серіалів, ігор і книжок, ставте оцінки, фіксуйте переглянуте й шукайте за описом того, що хочете знайти.',
+      spec: ['Списки й журнал', 'Семантичний пошук', 'Вебзастосунок'],
       image: {
         ...IMAGES.allcheck,
-        alt: 'Концептуальний редакційний натюрморт: стос книжок у тканинних палітурках поруч із темною кінобобіною та димчастою скляною призмою на травертині',
+        alt: 'Стос книжок у тканинних палітурках поруч із кінобобіною та скляною призмою на травертині',
       },
       href: URLS.allcheck,
       ariaLabel: 'AllCheck (allcheck.app)',
@@ -361,11 +355,11 @@ const uk: HomeContent = {
         status: 'Закрита бета',
         tone: 'private',
         category: 'Персональний стиль',
-        text: 'Збирайте капсульний гардероб, де кожна річ поєднується з рештою, і приватно приміряйте образи на власних фото.',
-        spec: ['Віртуальна примірка', 'Капсульні образи', 'AGPL-3.0'],
+        text: 'Збирайте образи з речей у своєму гардеробі й приміряйте їх на власних фото.',
+        spec: ['Віртуальна примірка', 'Капсульний гардероб', 'AGPL-3.0'],
         image: {
           ...IMAGES.capsula,
-          alt: 'Концептуальний редакційний натюрморт: складений графітовий піджак, лляна сорочка кольору слонової кістки й трикотаж кольору кемел на травертиновій лаві',
+          alt: 'Складений темний піджак, світла лляна сорочка й трикотажний светр на травертиновій лаві',
         },
         href: URLS.capsula,
         ariaLabel: 'Capsula (capsula.fit)',
@@ -376,36 +370,36 @@ const uk: HomeContent = {
         },
       },
       {
-        id: 'moneywave',
+        id: 'routewise',
         index: '03',
+        name: 'Routewise',
+        status: 'Прототип',
+        tone: 'private',
+        category: 'Планування поїздок',
+        text: 'Порівнює повний час і вартість поїздки Європою літаком, потягом чи авто — з урахуванням дороги до сусідніх аеропортів і назад.',
+        spec: ['Час і вартість', 'Сусідні аеропорти', 'Літак, потяг, авто'],
+        image: {
+          ...IMAGES.routewise,
+          alt: 'Різьблена рельєфна мапа Європи з травертину з дугами маршрутів',
+        },
+        href: URLS.routewiseGithub,
+        ariaLabel: 'Routewise на GitHub',
+      },
+      {
+        id: 'moneywave',
+        index: '04',
         name: 'MoneyWave',
         status: 'Відкритий код',
         tone: 'source',
         category: 'Особисті фінанси',
-        text: 'Приватний локальний застосунок для особистих фінансів: перетворює банківські виписки на зашифровану базу даних і зрозумілі звіти про витрати.',
-        spec: ['SQLCipher', 'Local-first', 'Кілька банків', 'MIT'],
+        text: 'Зводить виписки з кількох банків і показує, куди йдуть гроші. Дані зберігаються зашифрованими локально на вашому пристрої.',
+        spec: ['SQLCipher', 'Звіти витрат', 'MIT'],
         image: {
           ...IMAGES.moneywave,
-          alt: 'Концептуальний редакційний натюрморт: ступінчасті бруски чорного, латунного й темно-зеленого кольору поруч із рифленим циліндром на травертині',
+          alt: 'Ступінчасті чорні, латунні й темно-зелені бруски поруч із металевим циліндром на травертині',
         },
         href: URLS.moneywaveGithub,
         ariaLabel: 'MoneyWave на GitHub',
-      },
-      {
-        id: 'routewise',
-        index: '04',
-        name: 'Routewise',
-        status: 'Прототип',
-        tone: 'private',
-        category: 'Економіка поїздок',
-        text: 'Чесне порівняння поїздок від дверей до дверей у Європі: сусідні аеропорти, приховані трансфери, авто й поїзд поруч.',
-        spec: ['Від дверей до дверей', '.NET 9 · React', 'Leaflet'],
-        image: {
-          ...IMAGES.routewise,
-          alt: 'Концептуальний редакційний натюрморт: різьблена барельєфна мапа Європи з травертину на світлому алебастрі з темно-зеленою пунктирною дугою перельоту з Адріатики до півночі Франції та тонкими латунними кривими альтернативних маршрутів',
-        },
-        href: URLS.routewiseGithub,
-        ariaLabel: 'Routewise на GitHub',
       },
       {
         id: 'untagged',
@@ -413,12 +407,12 @@ const uk: HomeContent = {
         name: 'Untagged',
         status: 'Ігрове демо',
         tone: 'private',
-        category: 'Нуарний стелс-трилер',
-        text: 'Ізометричний нуарний стелс-трилер про людину зі стертим записом у реєстрі, яка ламає міську систему стеження зсередини.',
-        spec: ['Ізометрія 2D', 'Ігровий слайс', 'EN / UA'],
+        category: 'Нуарна стелс-RPG',
+        text: 'Ваше імʼя стерли з міського реєстру. Проберіться в систему міського стеження й виведіть її з ладу зсередини.',
+        spec: ['Ізометрія 2D', 'Демо в браузері', 'EN / UA'],
         image: {
           ...IMAGES.untagged,
-          alt: 'Концептуальний архітектурний макет на травертиновій плиті: бетонна міська забудова Токіо, темні базальтові вежі, димчасто-зелені скляні хмарочоси та латунна естакада у косому світлі',
+          alt: 'Архітектурний макет Токіо з піднятою латунною естакадою',
         },
         href: URLS.untagged,
         ariaLabel: 'Грати в демо Untagged',
@@ -447,35 +441,30 @@ const uk: HomeContent = {
   },
   experience: {
     label: 'Досвід',
-    intro: {
-      before:
-        'Хороша архітектура починається з продукту, а не зі слайдів. Працюючи напряму з бізнесом і продуктом, я розбираю реальні сценарії користувачів, обмеження й крайові випадки, а далі проводжу рішення наскрізно до продакшну. Та сама дисципліна працює і в корпоративній модернізації, і у власних продуктах, побудованих через ',
-      linkLabel: 'Agentic\u00a0Workflows',
-      linkHref: '/uk/articles/agentic-playbook/',
-      after: '.',
-    },
-    layersLabel: 'Як будуються системи крізь чотири архітектурні шари',
-    layersHeader: ['Як будуються системи', 'Продукт ↓ Продакшн'],
+    intro:
+      'Проєктування й запуск великих систем разом із командами, які їх підтримують.',
+    layersLabel: 'Чотири напрями досвіду',
+    layersHeader: ['Напрям', 'На практиці'],
     layers: [
       {
         index: '01',
-        title: 'Продукт і бізнес',
-        text: 'Глибоке дослідження зі стейкхолдерами, реальні сценарії користувачів, увага до деталей UX і відсікання зайвого.',
+        title: 'Код і продукти',
+        text: 'Розробка бекенд-сервісів, даних, розподілених систем і вебінтерфейсів на кількох стеках, а також власні продукти.',
       },
       {
         index: '02',
-        title: 'Технічний дизайн систем',
-        text: 'Межі доменів, володіння даними, сценарії відмов і прагматичні компроміси між хмарними платформами та легасі.',
+        title: 'Архітектура й хмара',
+        text: 'Оновлення понад 50 корпоративних застосунків, перенесення систем у хмару без простою, SSO й права доступу, інтеграції, оптимізація швидкодії та витрат на хмару.',
       },
       {
         index: '03',
-        title: 'API-контракти й інтеграції',
-        text: 'Чіткі інтерфейси сервісів, схеми даних, федеративний SSO й межі доступу та прозорі стики між командами.',
+        title: 'Команди й запуски',
+        text: 'Спільні запуски з бізнесом, продуктом і до восьми інженерних команд: узгодження складних залежностей, технічні рішення й менторство.',
       },
       {
         index: '04',
-        title: 'Наскрізне впровадження',
-        text: 'Участь у реалізації, живі міграції без простою, оптимізація вартості й швидкодії та незалежна перевірка перед релізом.',
+        title: 'ML, R&D та AI',
+        text: 'Прикладний ML ще до епохи LLM: розпізнавання документів, обробка тексту, оцінка моделей і дослідницькі прототипи — сьогодні це продовжується в щоденній роботі з AI-агентами.',
       },
     ],
   },
@@ -487,7 +476,7 @@ const uk: HomeContent = {
   contact: {
     label: 'Контакти',
     title: 'Звʼязатися',
-    line: 'Для консультацій з архітектури, технічного лідерства чи розмови про розробку й AI.',
+    line: 'Для консультацій з архітектури або розмови про розробку й AI.',
     profilesLabel: 'Профілі',
     links: [
       {

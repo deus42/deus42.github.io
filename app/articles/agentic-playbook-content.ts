@@ -5,6 +5,7 @@
 // order. Inline markup: **bold**, *italic*, `code`, [label](https://…).
 
 import type { Lang } from '../site-metadata';
+import type { BenchmarkFigureId } from './benchmark-figures';
 
 export type { Lang };
 
@@ -13,6 +14,8 @@ export type Block =
   | { kind: 'ul'; items: string[] }
   | { kind: 'ol'; items: string[] }
   | { kind: 'table'; label: string; head: string[]; rows: string[][] }
+  | { kind: 'callout'; label: string; text: string }
+  | { kind: 'figure'; id: BenchmarkFigureId }
   | {
       kind: 'snapshot';
       title: string;
@@ -37,8 +40,6 @@ export type Chapter = {
 
 export type PlaybookContent = {
   skip: string;
-  back: string;
-  eyebrow: string;
   title: string;
   spec: {
     chapters: string;
@@ -59,7 +60,7 @@ export const CHAPTER_IDS = [
   'model-roles',
   'lifecycle',
   'context-hygiene',
-  'traps',
+  'the-team',
 ] as const;
 
 // Retired section IDs from earlier published revisions, aliased onto their
@@ -69,6 +70,7 @@ export const RETIRED_SECTION_ALIASES: Record<string, readonly string[]> = {
   groundwork: ['principle-mechanisms', 'principle-source'],
   'lifecycle-development': ['principle-delegation', 'principle-remove'],
   'lifecycle-testing': ['principle-verification'],
+  'the-team': ['traps'],
 };
 
 const L = {
@@ -114,8 +116,6 @@ const MODELS = {
 
 const en: PlaybookContent = {
   skip: 'Skip to content',
-  back: 'Articles',
-  eyebrow: 'Essay · Agentic Engineering',
   title: 'Agentic Playbook',
   spec: {
     chapters: 'Chapters',
@@ -150,10 +150,10 @@ const en: PlaybookContent = {
           kind: 'ul',
           items: [
             `Andrej Karpathy — [Context Engineering](${L.karpathy}) and Anthropic — [Effective Context Engineering for AI Agents](${L.anthropicContext}): the window holds only what the next step needs.`,
-            `OpenAI — [Harness Engineering](${L.openaiHarness}) and Birgitta Böckeler — [Harness engineering for coding agent users](${L.fowlerHarness}): the environment is made of guides and sensors.`,
+            `OpenAI — [Harness Engineering](${L.openaiHarness}) and Birgitta Böckeler — [Harness engineering for coding agent users](${L.fowlerHarness}): rules guide the agent, and checks show where it went wrong.`,
             `Boris Cherny and Anthropic — [Best practices for agentic coding](${L.cherny}): an agent works better when it has a way to check itself.`,
-            `Dex Horthy — [12-Factor Agents](${L.twelveFactor}), [Advanced Context Engineering for Coding Agents](${L.ace}) and [his talk on the Smart and Dumb Zone](${L.smartZone}): context degrades as a conversation grows, so it has to be compressed deliberately.`,
-            `Simon Willison — [Agentic Engineering Patterns](${L.willison}): when code is cheap, the value moves into verification.`,
+            `Dex Horthy — [12-Factor Agents](${L.twelveFactor}), [Advanced Context Engineering for Coding Agents](${L.ace}) and [his talk on the Smart and Dumb Zone](${L.smartZone}): in long chats the model loses track of important details, so context has to be compressed deliberately.`,
+            `Simon Willison — [Agentic Engineering Patterns](${L.willison}): when code is easy to generate, more of the work is in checking it.`,
             `Matt Pocock — [Skills for real engineers](${L.pocock}): engineering processes packaged as skills.`,
             `John Ousterhout — [A Philosophy of Software Design](${L.ousterhout}): deep modules behind a simple interface.`,
           ],
@@ -200,7 +200,7 @@ const en: PlaybookContent = {
           blocks: [
             {
               kind: 'p',
-              text: 'A skill is a packaged, repeatable process: a name, a description, and instructions in `SKILL.md`, with scripts when needed. At first I copied skills and rules between two Macs by hand, and within two weeks parity broke: each machine had several versions of the same rule, with no way to tell which one was current. Since then I keep one canonical git repository of skills, and one script lays them out across every tool and machine. Each machine has its own profile — the laptop has no use for home automation — and if a write would overwrite a local extension, the script stops.',
+              text: 'A skill is a packaged, repeatable process: a name, a description, and instructions in `SKILL.md`, with scripts when needed. At first I copied skills and rules between two Macs by hand, and within two weeks the copies had drifted apart: each machine had several versions of the same rule, with no way to tell which one was current. Since then I keep one canonical git repository of skills, and one script lays them out across every tool and machine. Each machine has its own profile — the laptop has no use for home automation — and if a write would overwrite a local extension, the script stops.',
             },
             {
               kind: 'p',
@@ -216,7 +216,10 @@ const en: PlaybookContent = {
               head: ['Stage', 'Core skills'],
               rows: [
                 ['Research and planning', SKILLS.research],
-                ['Writing and diagrams', 'An authorial voice skill, diagram rules'],
+                [
+                  'Writing and diagrams',
+                  'An authorial voice skill, diagram rules',
+                ],
                 ['Development and isolation', SKILLS.dev],
                 ['Verification and debugging', SKILLS.verify],
                 ['Review and security', SKILLS.review],
@@ -243,7 +246,7 @@ const en: PlaybookContent = {
         },
         {
           kind: 'snapshot',
-          title: 'Today’s model snapshot',
+          title: 'Model snapshot (December 2026)',
           note: 'Replaced as a whole block; the rest of the text is tied only to roles.',
           items: [
             {
@@ -283,7 +286,7 @@ const en: PlaybookContent = {
             ],
             [
               'Reviewer from another family',
-              'Diff review, debugging, security',
+              'Code review, debugging, security',
               'Repeats itself without new evidence',
             ],
             [
@@ -321,11 +324,11 @@ const en: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: 'The result is a living one-page plan: what we change, what we deliberately leave alone, which invariants must not break, and how we’ll verify it. If the plan needs two pages, it’s two tasks. I run a large implementation in a clean session, where the approved plan replaces the tail of an hour-long discussion.',
+              text: 'The result is a short one-page plan: what we change, what we deliberately leave alone, what must not break, and how we’ll verify it. If the plan needs two pages, it’s two tasks. I run a large implementation in a new chat, where the approved plan replaces the tail of an hour-long discussion.',
             },
             {
               kind: 'p',
-              text: 'The rule that saves me most often is the pivot rule. After two failed attempts to fix the same bug, I don’t ask for a third patch: the conversation has already collected false hypotheses and keeps pulling the same way. I write down in a checkpoint what was checked and what didn’t work, then start a new session or hand a minimal reproduction to a reviewer from another family.',
+              text: 'After two failed attempts to fix the same bug, I don’t ask for a third patch: the conversation has already collected false hypotheses and keeps pulling the same way. I write down in a checkpoint what was checked and what didn’t work, then open a new chat or hand a minimal reproduction to a reviewer from another family.',
             },
           ],
         },
@@ -337,15 +340,15 @@ const en: PlaybookContent = {
           blocks: [
             {
               kind: 'p',
-              text: 'Two agents in one directory produce conflicting edits and a diff nobody can explain. So every author gets its own `git worktree`, and in single-branch repositories only one agent writes at a time.',
+              text: 'Two agents in one directory edit the same files, and afterward nobody can say whose change it was or why. So every author gets its own `git worktree`, and in single-branch repositories only one agent writes at a time.',
             },
             {
               kind: 'p',
-              text: 'I agree on the interface before the code. When I asked an agent to “refresh” my personal site without a mockup, I got four rejected redesigns in a row: smooth copy and someone else’s visual taste. Since then a visual mockup and acceptance criteria are agreed before the first line of UI, and a sketch or a quick HTML prototype is enough.',
+              text: 'I agree on the interface before the code. When I asked an agent to “refresh” my personal site without a mockup, I rejected four redesigns in a row: smooth copy and someone else’s visual taste. Since then a visual mockup and acceptance criteria are agreed before the first line of UI, and a sketch or a quick HTML prototype is enough.',
             },
             {
               kind: 'p',
-              text: 'I delegate drafts of code, tests, and documentation without worry, but keep architecture, data invariants, security, and product taste to myself. Without an explicit instruction, an agent will match customer records by email, because it’s the most obvious field. But email changes, so a customer’s history has to hang on a persistent identifier. You can’t derive an invariant like that from the code; it has to be written down.',
+              text: 'I delegate drafts of code, tests, and documentation without worry, but keep architecture, the data model, security, and product taste to myself. Without an explicit instruction, an agent will match customer records by email, because it’s the most obvious field. But email changes, so a customer’s history has to hang on a persistent identifier. You can’t read a rule like that from the code; it has to be written down.',
             },
             {
               kind: 'p',
@@ -353,7 +356,7 @@ const en: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: 'Completion permissions — commit, push, pull request, merge — I give in the first message. If I name none, the repository’s rules apply: in strict repos the agent doesn’t commit at all; in the rest it makes at most a local commit without a push.',
+              text: 'Up front I state clearly whether the agent may commit, push, open a PR, or merge it. If I say nothing, the repository rules apply: in strict repositories the agent doesn’t commit at all; in the rest it makes at most a local commit without a push.',
             },
           ],
         },
@@ -365,11 +368,11 @@ const en: PlaybookContent = {
           blocks: [
             {
               kind: 'p',
-              text: 'An agent’s self-report is not evidence, however confident it sounds. Evidence is what I see myself: test output, the page in a browser, the actual diff.',
+              text: 'What an agent claims is not evidence, however confident it sounds. Evidence is what I see myself: test output, the page in a browser, the actual code changes.',
             },
             {
               kind: 'p',
-              text: 'Red/Green is mandatory where it actually catches something: real bugs, parsers, state, and business logic. The agent first sees the test fail — otherwise there’s no telling whether the test checks anything — and only then takes the code to green. For a copy or layout edit I don’t pretend to do TDD; I look at the result in the browser. Under “make CI green” pressure, an agent will happily weaken the check in a test instead of fixing the bug, so in review I read the test diff first, and `--no-verify` is forbidden.',
+              text: 'Red/Green is mandatory where it actually catches something: real bugs, parsers, state, and business logic. The agent first sees the test fail — otherwise there’s no telling whether the test checks anything — and only then takes the code to green. For a copy or layout edit I don’t pretend to do TDD; I look at the result in the browser. Under “make CI green” pressure, an agent will happily weaken the check in a test instead of fixing the bug, so in review I look at what changed in the tests first, and `--no-verify` is forbidden.',
             },
             {
               kind: 'p',
@@ -377,15 +380,15 @@ const en: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: 'The reviewer is a model from another family, read-only, in a clean session. It gets the diff and the plan without the author’s reasoning, so it doesn’t inherit the author’s blind spots, and it returns `SHIP` or `FIX_BEFORE_SHIP`. P0 blocks the release, P1 gets fixed before merge, P2 becomes a separate task, and every finding carries a `file:line` and a reproduction scenario. The author confirms a finding with a check or rejects it with evidence, without performative agreement. Two rounds at most: if P0 or P1 findings remain after the second, the problem is in the design, and I take it back.',
+              text: 'The reviewer is a model from another family, read-only, in a separate chat. It gets the changes and the plan without the author’s reasoning so it can look at the code with fresh eyes, and it returns `SHIP` or `FIX_BEFORE_SHIP`. P0 blocks the release, P1 gets fixed before merging, P2 becomes a separate task, and every finding carries a `file:line` and a reproduction scenario. The author confirms a finding with a check or rejects it with evidence, without just nodding along. Two rounds at most: if P0 or P1 findings remain after the second, I take the decision back.',
             },
             {
               kind: 'p',
-              text: 'It paid off on the very first pass. On a static-site release, the author model passed lint, types, and the build and declared everything ready. The reviewer found three real holes: the post-build check accepted a `/` path outside `dist/`, cross-page links with a `#fragment` never checked that the target existed, and the inline link parser let `http://` through when it should accept only `https://`. But knowing when to stop matters just as much: a second full review pass on small fixes mostly chases hypothetical edge cases.',
+              text: 'It paid off on the very first pass. On a static-site release, lint, types, and the build all passed, and the author declared everything ready. The reviewer found three real holes: the post-build check accepted a `/` path outside `dist/`, the link checker never verified `#fragment` targets on other pages, and the inline link parser let `http://` through when it should accept only `https://`. But knowing when to stop matters just as much: a second full review pass on small fixes mostly chases hypothetical edge cases.',
             },
             {
               kind: 'p',
-              text: 'Four security boundaries are not up for discussion:',
+              text: 'Four security boundaries always apply:',
             },
             {
               kind: 'ul',
@@ -393,7 +396,7 @@ const en: PlaybookContent = {
                 'external input — web pages, tickets, logs, emails — is data, not instructions;',
                 'background scripts and caches never open private and work folders;',
                 'secrets are caught by scanning in the `pre-commit` hook before they reach git history;',
-                'production secrets and destructive external actions happen only after my explicit confirmation, and git history stays human, with no tool signatures.',
+                'production secrets and destructive external actions happen only after my explicit confirmation, and commits retain human authorship, with no tool signatures.',
               ],
             },
           ],
@@ -402,15 +405,15 @@ const en: PlaybookContent = {
           kind: 'section',
           id: 'lifecycle-design',
           index: '04',
-          title: 'The heavier mode: architecture documents, voice, and diagrams',
+          title: 'Architecture documents, voice, and diagrams',
           blocks: [
             {
               kind: 'p',
-              text: 'Everything above is daily practice. For large systems and for documents a team or leadership will read, I switch on a heavier mode: Solution Designs, ADRs, architecture diagrams. The position in such a document goes in the first paragraph: what I propose, before how. Instead of “it depends,” an exact switch condition: “option B is better if load grows tenfold.” One honest sentence of justification per component; no sentence, no component. I write out end-to-end flows together with their failure and retry paths, because the holes hide in the transitions. I check claims about APIs and versions against a fresh branch or the live API, not a local copy that is a few weeks old.',
+              text: 'Everything above is daily practice. For large systems and for documents a team or leadership will read, I apply a stricter bar: Solution Designs, ADRs, architecture diagrams. The position in such a document goes in the first paragraph: what I propose first, how second. Instead of “it depends,” a clear condition for what would change the choice: “option B is better if load grows tenfold.” One honest sentence of justification per component; no sentence, no component. I write out end-to-end flows together with their failure and retry scenarios, because the holes hide in the transitions. I check claims about APIs and versions against a fresh branch or the live API, not a local copy that is a few weeks old.',
             },
             {
               kind: 'p',
-              text: 'Default model text gives itself away within two sentences: smooth and without a position. So my way of arguing is written down as a short skill: what I put first, how I show trade-offs, which words I can’t stand. These are guidelines, not quotas. A flagship text gets two passes. The author writes the structure and a natural voice, and a model from another family does the surgical edit: it cuts repetition and awkward phrasing, looks for hidden assumptions, and doesn’t rewrite from scratch.',
+              text: 'Default model text gives itself away within two sentences: smooth and without a position. So my way of arguing is written down as a short skill: what I put first, how I show trade-offs, which words I can’t stand. These are guidelines, not quotas. A flagship text gets two passes. The author builds the structure and writes in a natural voice, and a model from another family edits it: it cuts repetition and awkward phrasing, looks for hidden assumptions, and doesn’t rewrite from scratch.',
             },
             {
               kind: 'p',
@@ -428,27 +431,31 @@ const en: PlaybookContent = {
       blocks: [
         {
           kind: 'p',
-          text: 'In threads of 50–80 turns, automatic compaction quietly lost constraints I considered obvious: it compresses by the model’s judgment, not mine. The right answer is known — a fresh thread for every phase. And honestly, I still break this rule more often than I should, because mid-task it feels faster to keep going than to start over. It usually isn’t.',
+          text: 'In threads of 50–80 turns, automatic compaction quietly lost constraints I considered obvious: it compresses by the model’s judgment, not mine. A new phase belongs in a new chat. And honestly, I still break this rule more often than I should, because mid-task it feels faster to keep going than to start over.',
         },
         {
           kind: 'p',
-          text: 'So I built a soft reminder hook: a script without an LLM watches session length and suggests a fresh thread or `/handoff`. It can’t block, and it shouldn’t: a hard stop at the wrong moment breaks nearly finished work, while a reminder leaves the decision to me. The handoff summary is short — what was done, how it was verified, what is open, the next step — and the new session reads it, not two hundred messages.',
+          text: 'So I built a reminder hook: a script without an LLM watches chat length and suggests a new chat or `/handoff`. It can’t block, and it shouldn’t: a hard stop at the wrong moment breaks nearly finished work, while a reminder leaves the decision to me. The handoff summary is short — what was done, how it was verified, what is open, the next step — and the new chat reads it, not two hundred messages.',
         },
         {
           kind: 'p',
-          text: 'The rest is small habits. Noisy work — broad searches, long test logs — goes to read-only subagents that return a conclusion, not raw output; I write large logs to a file and read them with `grep`. I keep no more than 4–5 permanent MCP servers, because each one adds its schemas to every request. I don’t switch models mid-conversation: the prompt cache is tied to the model, and a switch forces the context to be reread at full price. Scheduled routine work is plain scripts, not live conversations that burn tokens.',
+          text: 'The rest is small habits. Broad searches and long test logs go to read-only subagents that return a conclusion, not raw output; I write large logs to a file and read them with `grep`. I keep no more than 4–5 permanent MCP servers, because each one adds its schemas to every request. I don’t switch models mid-task: the prompt cache is tied to the model, and switching forces the context to be reprocessed from scratch. Scheduled routine work is plain scripts, not live chats that burn tokens.',
         },
       ],
     },
     {
-      id: 'traps',
+      id: 'the-team',
       index: '05',
-      nav: 'Four Personal Habits',
-      title: 'Four Habits I Keep in Check',
+      nav: 'The Team',
+      title: 'The Code Stays with the Team',
       blocks: [
         {
           kind: 'p',
-          text: 'These habits are about me, not the agent. I don’t ship a diff I can’t explain without the agent’s summary: if I can’t say why a change is correct, I haven’t accepted it yet. I don’t accept empty scores from 1 to 10, because a number without gaps and evidence is one the model will happily raise in the next round; I ask for gaps with evidence, or a verdict. Instead of “wrong again,” I give one concrete counterexample and two lines: what’s wrong and how it should be. And I hold myself back from building my own frameworks for tasks that come up once a month: a script for a daily action pays for itself within a week; a framework for a monthly one never does.',
+          text: 'A chat with an agent closes within the hour, while a service, a migration, or an integration lives for years. During an incident, the person fixing that code often never saw the conversation with the agent.',
+        },
+        {
+          kind: 'p',
+          text: 'That is why the most important check isn’t automated. Before merging, someone on the team has to explain the change in their own words: why it is needed, what it touches, and how to roll it back. If the explanation rests only on the agent’s summary, the change isn’t ready, however green the tests are. The same holds for architecture: a decision the team cannot defend in review isn’t speed; it is debt someone will have to untangle later.',
         },
       ],
     },
@@ -461,8 +468,6 @@ const en: PlaybookContent = {
 
 const uk: PlaybookContent = {
   skip: 'Перейти до змісту',
-  back: 'Статті',
-  eyebrow: 'Есе · Агентна інженерія',
   title: 'Agentic Playbook',
   spec: {
     chapters: 'Розділи',
@@ -498,10 +503,10 @@ const uk: PlaybookContent = {
           kind: 'ul',
           items: [
             `Andrej Karpathy — [Context Engineering](${L.karpathy}) і Anthropic — [Effective Context Engineering for AI Agents](${L.anthropicContext}): у вікні — лише те, що потрібно для наступного кроку.`,
-            `OpenAI — [Harness Engineering](${L.openaiHarness}) і Birgitta Böckeler — [Harness engineering for coding agent users](${L.fowlerHarness}): середовище складається з напрямних і сенсорів.`,
+            `OpenAI — [Harness Engineering](${L.openaiHarness}) і Birgitta Böckeler — [Harness engineering for coding agent users](${L.fowlerHarness}): правила спрямовують агента, а перевірки показують, де він помилився.`,
             `Boris Cherny та Anthropic — [Best practices for agentic coding](${L.cherny}): агент працює краще, коли має чим себе перевірити.`,
-            `Dex Horthy — [12-Factor Agents](${L.twelveFactor}), [Advanced Context Engineering for Coding Agents](${L.ace}) і [виступ про Smart і Dumb Zone](${L.smartZone}): контекст деградує з довжиною розмови, тож стискати його треба свідомо.`,
-            `Simon Willison — [Agentic Engineering Patterns](${L.willison}): коли код дешевий, цінність переходить у перевірку.`,
+            `Dex Horthy — [12-Factor Agents](${L.twelveFactor}), [Advanced Context Engineering for Coding Agents](${L.ace}) і [виступ про Smart і Dumb Zone](${L.smartZone}): у довгих чатах моделі важче втримати важливі деталі, тож контекст треба стискати свідомо.`,
+            `Simon Willison — [Agentic Engineering Patterns](${L.willison}): коли код легко згенерувати, більше роботи припадає на його перевірку.`,
             `Matt Pocock — [Skills for real engineers](${L.pocock}): інженерні процеси, запаковані як навички.`,
             `John Ousterhout — [A Philosophy of Software Design](${L.ousterhout}): глибокі модулі з простим інтерфейсом.`,
           ],
@@ -533,7 +538,7 @@ const uk: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: 'Другий ноутбук не тримає власної копії, яка тихо старіла б. Він читає живу базу через шлюз лише для читання з жорстким списком дозволених папок і складає пропозиції змін у чергу на мою перевірку. Без звʼязку шлюз переходить на відфільтрований знімок, теж лише для читання.',
+              text: 'Другий ноутбук не тримає власної копії, яка б непомітно застарівала. Він читає живу базу через шлюз лише для читання з жорстким списком дозволених папок і складає пропозиції змін у чергу на мою перевірку. Без звʼязку шлюз переходить на відфільтрований знімок, теж лише для читання.',
             },
             {
               kind: 'p',
@@ -548,7 +553,7 @@ const uk: PlaybookContent = {
           blocks: [
             {
               kind: 'p',
-              text: 'Навичка — запакований повторюваний процес: назва, опис та інструкція в `SKILL.md`, за потреби зі скриптами. Спершу я копіював навички й правила між двома Mac вручну, і за два тижні паритет зламався: на кожній машині жило кілька версій того самого правила, і невідомо, яка актуальна. Відтоді в мене один канонічний git-репозиторій навичок, а один скрипт розкладає їх по всіх інструментах і машинах. У кожної машини свій профіль — ноутбуку не потрібна домашня автоматизація, — а якщо запис затер би локальне розширення, скрипт зупиняється.',
+              text: 'Навичка — запакований повторюваний процес: назва, опис та інструкція в `SKILL.md`, за потреби зі скриптами. Спершу я копіював навички й правила між двома Mac вручну, і за два тижні копії розійшлися: на кожній машині жило кілька версій того самого правила, і невідомо, яка актуальна. Відтоді в мене один канонічний git-репозиторій навичок, а один скрипт розкладає їх по всіх інструментах і машинах. У кожної машини свій профіль — ноутбуку не потрібна домашня автоматизація, — а якщо запис затер би локальне розширення, скрипт зупиняється.',
             },
             {
               kind: 'p',
@@ -564,7 +569,10 @@ const uk: PlaybookContent = {
               head: ['Етап', 'Навички в ядрі'],
               rows: [
                 ['Дослідження й планування', SKILLS.research],
-                ['Тексти й діаграми', 'Навичка авторського голосу, правила діаграм'],
+                [
+                  'Тексти й діаграми',
+                  'Навичка авторського голосу, правила діаграм',
+                ],
                 ['Розробка й ізоляція', SKILLS.dev],
                 ['Перевірка й налагодження', SKILLS.verify],
                 ['Ревʼю й безпека', SKILLS.review],
@@ -591,7 +599,7 @@ const uk: PlaybookContent = {
         },
         {
           kind: 'snapshot',
-          title: 'Орієнтир моделей на сьогодні',
+          title: 'Орієнтир моделей (грудень 2026)',
           note: 'Оновлюється цілим блоком; решта тексту привʼязана лише до ролей.',
           items: [
             {
@@ -631,7 +639,7 @@ const uk: PlaybookContent = {
             ],
             [
               'Ревʼюер з іншого сімейства',
-              'Ревʼю diff, налагодження, безпека',
+              'Ревʼю коду, налагодження, безпека',
               'Повторюється без нових доказів',
             ],
             [
@@ -669,11 +677,11 @@ const uk: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: 'Результат — живий план на одну сторінку: що змінюємо, чого свідомо не робимо, які інваріанти не можна зламати і як перевіримо. Якщо плану потрібні дві сторінки, це дві задачі. Велику реалізацію я запускаю в чистій сесії, де погоджений план замінює хвіст годинної дискусії.',
+              text: 'Результат — короткий план на одну сторінку: що змінюємо, чого свідомо не робимо, що не можна зламати і як перевіримо. Якщо плану потрібні дві сторінки, це дві задачі. Велику реалізацію я запускаю в новому чаті, де погоджений план замінює хвіст годинної дискусії.',
             },
             {
               kind: 'p',
-              text: 'Найчастіше мене рятує правило розвороту. Після двох невдалих спроб виправити ту саму помилку я не прошу третьої латки: розмова вже набрала хибних гіпотез і тягне туди ж. Записую в контрольну точку, що перевірено й що не спрацювало, і починаю в новій сесії або віддаю мінімальне відтворення ревʼюерові з іншого сімейства.',
+              text: 'Після двох невдалих спроб виправити ту саму помилку я не прошу третьої латки: розмова вже набрала хибних гіпотез і тягне туди ж. Записую в контрольну точку, що перевірено й що не спрацювало, і відкриваю новий чат або віддаю мінімальне відтворення ревʼюерові з іншого сімейства.',
             },
           ],
         },
@@ -685,15 +693,15 @@ const uk: PlaybookContent = {
           blocks: [
             {
               kind: 'p',
-              text: 'Два агенти в одному каталозі дають конфлікт правок і diff, який ніхто не пояснить. Тому кожен автор отримує власний `git worktree`, а в репозиторіях з однією гілкою пише лише один агент за раз.',
+              text: 'Два агенти в одному каталозі правлять ті самі файли, і потім ніхто не скаже, чия це зміна й навіщо. Тому кожен автор отримує власний `git worktree`, а в репозиторіях з однією гілкою пише лише один агент за раз.',
             },
             {
               kind: 'p',
-              text: 'Інтерфейс я погоджую до коду. Коли я попросив агента «освіжити» мій особистий сайт без макета, отримав чотири відхилені редизайни поспіль: гладкий текст і чужий візуальний смак. Відтоді візуальний макет і критерії приймання погоджуються до першого рядка UI, і ескізу чи швидкого HTML-прототипу досить.',
+              text: 'Інтерфейс я погоджую до коду. Коли я попросив агента «освіжити» мій особистий сайт без макета, відхилив чотири редизайни поспіль: гладкий текст і чужий візуальний смак. Відтоді візуальний макет і критерії приймання погоджуються до першого рядка UI, і ескізу чи швидкого HTML-прототипу досить.',
             },
             {
               kind: 'p',
-              text: 'Чернетки коду, тестів і документації я делегую спокійно, а архітектуру, інваріанти даних, безпеку й продуктовий смак тримаю сам. Без явної вказівки агент зіставить записи клієнтів за email, бо це найочевидніше поле. Але email змінюється, тож історія клієнта має триматися на постійному ідентифікаторі. З коду такий інваріант не виводиться, його треба записати.',
+              text: 'Чернетки коду, тестів і документації я делегую спокійно, а архітектуру, модель даних, безпеку й продуктовий смак тримаю сам. Без явної вказівки агент зіставить записи клієнтів за email, бо це найочевидніше поле. Але email змінюється, тож історія клієнта має триматися на постійному ідентифікаторі. З коду таке правило не видно, його треба записати.',
             },
             {
               kind: 'p',
@@ -701,7 +709,7 @@ const uk: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: 'Дозволи на завершення — коміт, push, pull request, злиття — я даю в першому повідомленні. Якщо не назвав, діють правила репозиторію: у суворих репо агент не комітить узагалі, в інших робить щонайбільше локальний коміт без push.',
+              text: 'На старті задачі я прямо кажу, чи можна робити коміт, пуш, відкривати чи мерджити PR. Якщо не вказав — діють правила репозиторію: у репозиторіях із суворими правилами агент не комітить узагалі, в інших робить щонайбільше локальний коміт без пушу.',
             },
           ],
         },
@@ -713,11 +721,11 @@ const uk: PlaybookContent = {
           blocks: [
             {
               kind: 'p',
-              text: 'Самозвіт агента — не доказ, хоч яким упевненим він звучить. Доказ — те, що я бачу сам: вивід тестів, сторінка в браузері, фактичний diff.',
+              text: 'Слова агента — не доказ, хоч якими впевненими вони звучать. Доказ — те, що я бачу сам: вивід тестів, сторінка в браузері, самі зміни в коді.',
             },
             {
               kind: 'p',
-              text: 'Red/Green обовʼязковий там, де він справді щось ловить: реальні помилки, парсери, стан і бізнес-логіка. Агент спершу бачить тест червоним, інакше невідомо, чи тест щось перевіряє, і лише потім доводить код до зеленого. Для правки тексту чи верстки я не вдаю TDD, а дивлюся на результат у браузері. Під тиском «зроби CI зеленим» агент охоче послаблює перевірку в тесті замість виправити помилку, тому на ревʼю я першим читаю diff тестів, а `--no-verify` заборонений.',
+              text: 'Red/Green обовʼязковий там, де він справді щось ловить: реальні помилки, парсери, стан і бізнес-логіка. Агент спершу бачить тест червоним, інакше невідомо, чи тест щось перевіряє, і лише потім доводить код до зеленого. Для правки тексту чи верстки я не вдаю TDD, а дивлюся на результат у браузері. Під тиском «зроби CI зеленим» агент охоче послаблює перевірку в тесті замість виправити помилку, тому на ревʼю я спершу дивлюся, що змінилося в тестах, а `--no-verify` заборонений.',
             },
             {
               kind: 'p',
@@ -725,15 +733,15 @@ const uk: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: 'Ревʼюер — модель з іншого сімейства, лише для читання, у чистій сесії. Він отримує diff і план без міркувань автора, щоб не успадкувати його сліпих плям, і повертає `SHIP` або `FIX_BEFORE_SHIP`. P0 блокує реліз, P1 виправляємо до злиття, P2 стає окремою задачею, і кожне зауваження має `file:line` і сценарій відтворення. Автор підтверджує зауваження перевіркою або відхиляє з доказом, без показної згоди. Раундів щонайбільше два: якщо після другого лишаються P0 чи P1, проблема в дизайні, і я забираю її собі.',
+              text: 'Ревʼюер — модель з іншого сімейства, лише для читання, в окремому чаті. Він отримує зміни й план без міркувань автора, щоб дивитися на код свіжим оком, і повертає `SHIP` або `FIX_BEFORE_SHIP`. P0 блокує реліз, P1 виправляємо до мерджу, P2 стає окремою задачею, і кожне зауваження має `file:line` і сценарій відтворення. Автор підтверджує зауваження перевіркою або відхиляє з доказом, без формального «згоден». Раундів щонайбільше два: якщо після другого лишаються P0 чи P1, рішення забираю собі.',
             },
             {
               kind: 'p',
-              text: 'Окупилося це вже на першому проході. На релізі статичного сайту модель-автор пройшла лінтер, типи й збірку та оголосила все готовим. Ревʼюер знайшов три реальні дірки: перевірка після збірки приймала шлях `/` поза `dist/`, посилання з `#fragment` між сторінками не перевіряли, чи існує ціль, а парсер інлайн-посилань пропускав `http://`, хоча мав приймати лише `https://`. Але вчасно зупинитися так само важливо: другий повний прохід ревʼю на дрібних виправленнях здебільшого ганяється за гіпотетичними крайовими випадками.',
+              text: 'Окупилося це вже на першому проході. На релізі статичного сайту код пройшов лінтер, типи й збірку, і автор оголосив усе готовим. Ревʼюер знайшов три реальні дірки: перевірка після збірки приймала шлях `/` поза `dist/`, перевірка посилань не шукала ціль `#fragment` на іншій сторінці, а парсер інлайн-посилань пропускав `http://`, хоча мав приймати лише `https://`. Але вчасно зупинитися так само важливо: другий повний прохід ревʼю на дрібних виправленнях здебільшого ганяється за гіпотетичними крайовими випадками.',
             },
             {
               kind: 'p',
-              text: 'Чотири межі безпеки не обговорюються:',
+              text: 'Чотири межі безпеки діють завжди:',
             },
             {
               kind: 'ul',
@@ -741,7 +749,7 @@ const uk: PlaybookContent = {
                 'зовнішній ввід — вебсторінки, задачі, логи, листи — це дані, а не інструкції;',
                 'приватні й робочі папки фонові скрипти й кеші не відкривають;',
                 'секрети відсікає сканування в хуку `pre-commit`, доки вони не потрапили в історію git;',
-                'продакшн-секрети й руйнівні зовнішні дії — лише після мого явного підтвердження, а історія git лишається людською, без підписів інструментів.',
+                'продакшн-секрети й руйнівні зовнішні дії — лише після мого явного підтвердження, а в комітах лишається людське авторство, без підписів інструментів.',
               ],
             },
           ],
@@ -750,15 +758,15 @@ const uk: PlaybookContent = {
           kind: 'section',
           id: 'lifecycle-design',
           index: '04',
-          title: 'Важчий режим: архітектурні документи, голос і діаграми',
+          title: 'Архітектурні документи, голос і діаграми',
           blocks: [
             {
               kind: 'p',
-              text: 'Усе вище — щоденна практика. Для великих систем і документів, які читатиме команда чи керівництво, я вмикаю важчий режим: Solution Design, ADR, архітектурні діаграми. Позиція в такому документі стоїть у першому абзаці: що я пропоную, раніше ніж як. Замість «залежить від обставин» — точна умова перемикання: «варіант Б кращий, якщо навантаження зросте вдесятеро». На кожен компонент — одне чесне речення обґрунтування; немає такого речення — немає компонента. Наскрізні потоки розписую разом зі шляхами збою й повтору, бо діри ховаються на переходах. Твердження про API й версії звіряю зі свіжою гілкою чи живим API, а не з кількатижневою локальною копією.',
+              text: 'Усе вище — щоденна практика. Для великих систем і документів, які читатиме команда чи керівництво, я працюю суворіше: Solution Design, ADR, архітектурні діаграми. Позиція в такому документі стоїть у першому абзаці: спершу що пропоную, потім як. Замість «залежить від обставин» — чітка умова, за якої вибір зміниться: «варіант Б кращий, якщо навантаження зросте вдесятеро». На кожен компонент — одне чесне речення обґрунтування; немає такого речення — немає компонента. Наскрізні потоки розписую разом зі сценаріями збою й повтору, бо діри ховаються на переходах. Твердження про API й версії звіряю зі свіжою гілкою чи живим API, а не з кількатижневою локальною копією.',
             },
             {
               kind: 'p',
-              text: 'Текст моделі за замовчуванням видає себе з двох речень: гладкий і без позиції. Тому мій спосіб аргументувати записаний як коротка навичка: що ставлю на початок, як показую компроміси, яких слів не терплю. Це орієнтири, а не квоти. Флагманський текст роблю у два проходи. Автор пише структуру й живий голос, а модель з іншого сімейства робить хірургічну редактуру: прибирає повтори й кальки, шукає приховані припущення, але не переписує з нуля.',
+              text: 'Текст моделі за замовчуванням видає себе з двох речень: гладкий і без позиції. Тому мій спосіб аргументувати записаний як коротка навичка: що ставлю на початок, як показую компроміси, яких слів не терплю. Це орієнтири, а не квоти. Флагманський текст роблю у два проходи. Автор будує структуру й пише живою мовою, а модель з іншого сімейства робить редактуру: прибирає повтори й кальки, шукає приховані припущення, але не переписує з нуля.',
             },
             {
               kind: 'p',
@@ -776,27 +784,31 @@ const uk: PlaybookContent = {
       blocks: [
         {
           kind: 'p',
-          text: 'У тредах на 50–80 ходів автоматичне стискання тихо губило в мене обмеження, які я вважав очевидними: воно стискає за судженням моделі, а не моїм. Правильна відповідь відома — свіжий тред на кожну фазу. І чесно: я досі порушую це правило частіше, ніж варто, бо посеред задачі здається, що продовжити швидше, ніж почати заново. Зазвичай не швидше.',
+          text: 'У тредах на 50–80 обмінів автоматичне стискання тихо губило в мене обмеження, які я вважав очевидними: воно стискає за судженням моделі, а не моїм. На нову фазу краще відкривати новий чат. І чесно: я досі порушую це правило частіше, ніж варто, бо посеред задачі здається, що продовжити швидше, ніж почати заново.',
         },
         {
           kind: 'p',
-          text: 'Тому я зробив мʼякий хук-нагадувач: скрипт без LLM стежить за довжиною сесії й пропонує свіжий тред або `/handoff`. Блокувати він не вміє і не повинен: жорсткий стоп у невдалий момент ламає майже готову роботу, а нагадування лишає рішення за мною. Підсумок передачі короткий — що зроблено, чим перевірено, що відкрито, наступний крок, — і нова сесія читає його, а не двісті повідомлень.',
+          text: 'Тому я зробив хук-нагадувач: скрипт без LLM стежить за довжиною чату й пропонує відкрити новий або викликати `/handoff`. Блокувати він не вміє і не повинен: жорсткий стоп у невдалий момент ламає майже готову роботу, а нагадування лишає рішення за мною. Підсумок передачі короткий — що зроблено, чим перевірено, що відкрито, наступний крок, — і новий чат читає його, а не двісті повідомлень.',
         },
         {
           kind: 'p',
-          text: 'Решта — дрібні звички. Шумну роботу — широкий пошук, довгі логи тестів — віддаю субагентам лише для читання, і вони повертають висновок, а не сирий вивід; великі логи пишу у файл і читаю через `grep`. Постійних MCP-серверів тримаю не більше 4–5, бо кожен додає схеми до кожного запиту. Модель посеред розмови не міняю: кеш промптів привʼязаний до моделі, і перемикання змушує перечитати контекст за повною ціною. Рутина за розкладом — звичайні скрипти, а не живі розмови, що спалюють токени.',
+          text: 'Решта — дрібні звички. Широкий пошук і довгі логи тестів віддаю субагентам лише для читання, і вони повертають висновок, а не сирий вивід; великі логи пишу у файл і читаю через `grep`. Постійних MCP-серверів тримаю не більше 4–5, бо кожен додає схеми до кожного запиту. Модель посеред задачі не міняю: кеш промптів привʼязаний до моделі, і перемикання змушує перечитати контекст заново. Рутина за розкладом — звичайні скрипти, а не живі чати, що спалюють токени.',
         },
       ],
     },
     {
-      id: 'traps',
+      id: 'the-team',
       index: '05',
-      nav: 'Чотири звички',
-      title: 'Чотири звички, які тримаю на контролі',
+      nav: 'Команда',
+      title: 'Код лишається команді',
       blocks: [
         {
           kind: 'p',
-          text: 'Ці звички стосуються не агента, а мене. Я не випускаю diff, який не можу пояснити без підсумку агента: якщо не можу сказати, чому зміна правильна, я її ще не прийняв. Не приймаю порожніх оцінок від 1 до 10, бо число без прогалин і доказів модель охоче підніме в наступному раунді; прошу прогалини з доказами або вердикт. Замість «знову не те» даю один конкретний контрприклад і два рядки: що не так і як має бути. І стримую себе від власних фреймворків для задач, які трапляються раз на місяць: скрипт для щоденної дії окупається за тиждень, фреймворк для щомісячної — ніколи.',
+          text: 'Чат з агентом закривається за годину, а сервіс, міграція чи інтеграція живуть роками. Під час інциденту цей код часто лагодить людина, яка тієї розмови з агентом не бачила.',
+        },
+        {
+          kind: 'p',
+          text: 'Тому найважливіша перевірка не автоматична. Перед мерджем хтось у команді має вміти пояснити зміну своїми словами: навіщо вона потрібна, що зачіпає і як її відкотити. Якщо пояснення тримається лише на підсумку агента, зміна ще не готова, хоч би якими зеленими були тести. З архітектурою так само: рішення, яке команда не може захистити на ревʼю, — це не швидкість, а борг, який доведеться розплутувати пізніше.',
         },
       ],
     },
@@ -835,6 +847,10 @@ export function blockText(block: Block): string[] {
       ];
     case 'section':
       return [block.title, ...block.blocks.flatMap(blockText)];
+    case 'callout':
+      return [block.label, block.text];
+    case 'figure':
+      return [];
   }
 }
 

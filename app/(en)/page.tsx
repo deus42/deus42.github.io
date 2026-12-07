@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMetadata({
   lang: 'en',
   title: 'Oleksii Gapchenko — Solution Architect',
   description:
-    'Oleksii Gapchenko — Solution Architect. Twenty years designing enterprise systems, cloud platforms, and building independent software: AllCheck, Capsula, MoneyWave, Routewise, and Untagged.',
+    'Oleksii Gapchenko — Solution Architect. Software projects and notes on system architecture, ML research, and working with AI agents.',
   author: 'Oleksii Gapchenko',
   type: 'profile',
 });

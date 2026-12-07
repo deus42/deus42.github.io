@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMetadata({
   lang: 'uk',
   title: 'Олексій Гапченко — Solution Architect',
   description:
-    'Олексій Гапченко — Solution Architect. Двадцять років проєктую корпоративні системи, хмарні платформи й створюю власні продукти: AllCheck, Capsula, MoneyWave, Routewise і Untagged.',
+    'Олексій Гапченко — Solution Architect. Проєкти та нотатки про системну архітектуру, ML-дослідження й роботу з AI-агентами.',
   author: 'Олексій Гапченко',
   type: 'profile',
 });
