@@ -210,7 +210,7 @@ const en: PlaybookContent = {
                 [
                   'Canonical knowledge',
                   'Decisions, preferences, project state',
-                  'Full files, with a source and date for verified edits',
+                  'Read in full; verified edits carry a source and date',
                 ],
                 [
                   'Active tasks',
@@ -226,7 +226,7 @@ const en: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: 'My second Mac reads approved folders through a read-only gateway and queues proposed edits for review. Offline, the gateway falls back to a filtered read-only snapshot.',
+              text: 'My second Mac reads approved folders through a read-only gateway and queues proposed edits for review. When it can’t reach the gateway, it falls back to a filtered read-only snapshot.',
             },
             {
               kind: 'p',
@@ -271,7 +271,7 @@ const en: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: `Before writing a new skill I check my registry and [skills.sh](${L.skillsSh}), then [obra/superpowers](${L.superpowers}), [mattpocock/skills](${L.pocock}), and [vercel-labs/agent-browser](${L.agentBrowser}). I read outside skills for prompt injection first, because my agent will treat their contents as instructions.`,
+              text: `Before writing a new skill I check my registry and [skills.sh](${L.skillsSh}), then [obra/superpowers](${L.superpowers}), [vercel-labs/agent-browser](${L.agentBrowser}), and Matt Pocock’s collection. I read outside skills for prompt injection first, because my agent will treat their contents as instructions.`,
             },
           ],
         },
@@ -290,19 +290,19 @@ const en: PlaybookContent = {
         {
           kind: 'snapshot',
           title: 'Model snapshot (December 2026)',
-          note: 'Replaced as a whole block; the rest of the text uses roles only.',
+          note: 'The rest of the article uses role names, so when I switch models I update only this list.',
           items: [
             {
-              role: 'Strategy, interviews, UI critique, and editorial structure',
+              role: 'Strategist',
               model: MODELS.strategist,
             },
             {
-              role: 'Complex code and UI implementation',
+              role: 'Lead builder',
               model: MODELS.builder,
             },
-            { role: 'Routine work', model: MODELS.daily },
+            { role: 'Everyday model', model: MODELS.daily },
             {
-              role: 'Independent review, deep debugging, and technical audits',
+              role: 'Reviewer from another family',
               model: MODELS.reviewer,
             },
           ],
@@ -341,7 +341,7 @@ const en: PlaybookContent = {
         },
         {
           kind: 'p',
-          text: 'When my strategist spots two documents that disagree about a retry, I give the reviewer the narrower question of what the code actually does. For architecture and visual decisions I go straight to a flagship, which often saves me a rewrite.',
+          text: 'When my strategist spots two documents that disagree about a retry, I give the reviewer the narrower question of what the code actually does. For architecture and visual decisions I skip the everyday model, which often saves me a rewrite.',
         },
       ],
     },
@@ -372,7 +372,7 @@ const en: PlaybookContent = {
             {
               kind: 'callout',
               label: 'Rule',
-              text: 'After two failed fixes for the same bug, record what you tested. Start a fresh chat or send a minimal reproduction to another model family.',
+              text: 'Settle the brief while a sketch or a paragraph is still cheap to change.',
             },
           ],
         },
@@ -414,20 +414,24 @@ const en: PlaybookContent = {
         },
         {
           kind: 'p',
-          text: 'The model that wrote the code tends to defend its choices. For a substantial change I give the diff to a reviewer from a different model family in a fresh, read-only chat. The author’s reasoning stays in the old chat. On this site, that reviewer found three real holes in the link and build checks after lint, types, and the build had all passed. The agent fixes straightforward findings on its own. I get involved when a trade-off is still in dispute or the fix calls for an architecture decision.',
+          text: 'The model that wrote the code tends to defend its choices. For a substantial change I send only the diff to a reviewer from a different model family in a fresh, read-only chat. On this site, everything was green when that reviewer found three gaps in the link and build checks. A link to another page passed even when the section it pointed to didn’t exist.',
         },
         {
           kind: 'p',
-          text: 'A DOM check can tell me a button is there. It can’t tell me the toolbar is crowded, and by now the awkward spacing and extra controls look familiar to the model that put them there. A different model gets only screenshots of the rendered page: desktop in dark and light themes, and mobile at 390 pixels wide. Anything it scores below 9/10 goes back before I ever open the browser. “Looks fine” doesn’t count.',
+          text: 'The agent fixes straightforward findings on its own. I step in when a trade-off is still in dispute or a fix would change the architecture.',
         },
         {
           kind: 'p',
-          text: 'On a major feature or refactor, I sit down with the strategist for a short adversarial pass using my `grill-me-review` skill. It walks the actual diff with me and presses me on edge cases, trade-offs, and rollback paths, one branch at a time. “If we roll back halfway through this migration, can the old code still read what we’ve written?” I stay on that branch until I can show the safeguard or name the missing work.',
+          text: 'A DOM check can tell me a button is there. It can’t tell me the toolbar is crowded, and by now the awkward spacing and extra controls look familiar to the model that put them there. A model from another family gets only screenshots of the rendered page: desktop in dark and light themes, and mobile at 390 pixels wide. Anything it scores below 9/10 goes back before I ever open the browser. “Looks fine” doesn’t count.',
+        },
+        {
+          kind: 'p',
+          text: 'On a major feature or refactor, I sit down for a short adversarial pass using my `grill-me-review` skill. The strategist walks the actual diff with me and presses me on edge cases, trade-offs, and rollback paths, one branch at a time. “If we roll back halfway through this migration, can the old code still read what we’ve written?” I stay on that branch until I can show the safeguard or name the missing work.',
         },
         {
           kind: 'callout',
           label: 'Rule',
-          text: 'Let the agent run the automated checks first. Give critical code and UI to a different model family for review.',
+          text: 'After two failed fixes for the same bug, record what you tested. Start a fresh chat or send a minimal reproduction to another model family.',
         },
         {
           kind: 'p',
@@ -466,18 +470,18 @@ const en: PlaybookContent = {
               text: 'So a hook now suggests a fresh chat or `/handoff` without interrupting nearly finished work, and I carry over the current state, the open questions, and the next step.',
             },
             {
-              kind: 'callout',
-              label: 'Rule',
-              text: 'Start each distinct phase in a fresh chat with a short checkpoint.',
-            },
-            {
               kind: 'ul',
               items: [
                 'I hand broad searches and long test runs to read-only agents and ask for conclusions.',
-                'Agents save large outputs to disk and use `grep` to find the lines they need, so raw logs stay out of the chat.',
+                'I have agents save large outputs to disk and `grep` for the lines they need, so raw logs stay out of the chat.',
                 'I keep only four or five permanent MCP servers, because their tool descriptions ride along on every turn.',
                 'I stay with one model per chat to preserve the prompt cache.',
               ],
+            },
+            {
+              kind: 'callout',
+              label: 'Rule',
+              text: 'Start each distinct phase in a fresh chat with a short checkpoint.',
             },
           ],
         },
@@ -522,15 +526,6 @@ const en: PlaybookContent = {
           text: 'Before a change goes in, someone on the team should be able to explain in their own words why it exists, what it touches, and how to roll it back. If the agent’s summary is the only explanation we have, the change isn’t ready. We ask the same of architecture decisions in review.',
         },
         {
-          kind: 'ul',
-          items: [
-            '**Build the environment** that the next model can inherit.',
-            '**Settle the brief** while a sketch or a paragraph is still cheap to change.',
-            '**Check the work independently** with scripts, screenshots, and a reviewer from another family.',
-            '**Merge only what the team can explain** and roll back without the chat.',
-          ],
-        },
-        {
           kind: 'section',
           id: 'whats-next',
           title: 'What didn’t work, and what’s next',
@@ -541,47 +536,50 @@ const en: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: 'I’m still experimenting, especially where I find myself passing the same instructions from one chat to the next. I’m trying deterministic loops and execution graphs that record where a job is, what the agent can do on its own, and where it has to pause for me. I’m also trying short contracts in each repo and background sweeps for stale code and docs. In small trials of software factories and orchestration frameworks, a run starts with an issue and stops at an open PR. Whatever holds up in real work goes into the main playbook.',
+              text: 'After I’ve walked an agent through the same task a few times, I write the steps, loops, and branches into a small workflow file in the repo. In the runs I’m testing, the agent starts from an issue and stops at an open PR for me to review. I keep the workflows I still reach for in daily work and delete the rest.',
             },
           ],
         },
         {
-          kind: 'p',
-          text: 'Sources and influences:',
-        },
-        {
-          kind: 'table',
-          label: 'Sources and influences',
-          head: ['Source', 'Core idea'],
-          rows: [
-            [
-              `Andrej Karpathy, [Context Engineering](${L.karpathy}), and Anthropic, [Effective Context Engineering for AI Agents](${L.anthropicContext})`,
-              'The next step determines which context belongs.',
-            ],
-            [
-              `OpenAI, [Harness Engineering](${L.openaiHarness}), and Birgitta Böckeler, [Harness engineering for coding agent users](${L.fowlerHarness})`,
-              'Rules steer an agent. Checks reveal where it slipped.',
-            ],
-            [
-              `Boris Cherny and Anthropic, [Best practices for agentic coding](${L.cherny})`,
-              'Agents can verify their work during implementation.',
-            ],
-            [
-              `Dex Horthy, [12-Factor Agents](${L.twelveFactor}), [Advanced Context Engineering for Coding Agents](${L.ace}), [Smart and Dumb Zone talk](${L.smartZone})`,
-              'Long conversations lose details. A deliberate reset helps.',
-            ],
-            [
-              `Simon Willison, [Agentic Engineering Patterns](${L.willison})`,
-              'Cheap code generation puts more weight on verification.',
-            ],
-            [
-              `Matt Pocock, [Skills for real engineers](${L.pocock})`,
-              'Skills can carry a repeatable engineering practice.',
-            ],
-            [
-              `John Ousterhout, [A Philosophy of Software Design](${L.ousterhout})`,
-              'Shallow layers add complexity instead of hiding it.',
-            ],
+          kind: 'section',
+          id: 'sources',
+          title: 'Sources and influences',
+          blocks: [
+            {
+              kind: 'table',
+              label: 'Sources and influences',
+              head: ['Source', 'Core idea'],
+              rows: [
+                [
+                  `Andrej Karpathy, [Context Engineering](${L.karpathy}), and Anthropic, [Effective Context Engineering for AI Agents](${L.anthropicContext})`,
+                  'The next step determines which context belongs.',
+                ],
+                [
+                  `OpenAI, [Harness Engineering](${L.openaiHarness}), and Birgitta Böckeler, [Harness engineering for coding agent users](${L.fowlerHarness})`,
+                  'Rules steer an agent. Checks reveal where it slipped.',
+                ],
+                [
+                  `Boris Cherny and Anthropic, [Best practices for agentic coding](${L.cherny})`,
+                  'Agents can verify their work during implementation.',
+                ],
+                [
+                  `Dex Horthy, [12-Factor Agents](${L.twelveFactor}), [Advanced Context Engineering for Coding Agents](${L.ace}), [Smart and Dumb Zone talk](${L.smartZone})`,
+                  'Long conversations lose details. A deliberate reset helps.',
+                ],
+                [
+                  `Simon Willison, [Agentic Engineering Patterns](${L.willison})`,
+                  'Cheap code generation puts more weight on verification.',
+                ],
+                [
+                  `Matt Pocock, [Skills for real engineers](${L.pocock})`,
+                  'Skills can carry a repeatable engineering practice.',
+                ],
+                [
+                  `John Ousterhout, [A Philosophy of Software Design](${L.ousterhout})`,
+                  'Shallow layers add complexity instead of hiding it.',
+                ],
+              ],
+            },
           ],
         },
       ],
@@ -594,7 +592,7 @@ const en: PlaybookContent = {
 /* -------------------------------------------------------------------------- */
 
 const uk: PlaybookContent = {
-  skip: 'Перейти до змісту',
+  skip: 'Перейти до тексту',
   title: 'Agentic Playbook',
   spec: {
     chapters: 'Розділи',
@@ -616,7 +614,7 @@ const uk: PlaybookContent = {
       blocks: [
         {
           kind: 'p',
-          text: 'Кожні кілька місяців виходить модель, яка нібито все змінює. Я перестав ганятися за релізами, коли помітив, що найпродуктивнішими в мене виходили ті тижні, в які я доробляв щось довкола моделі: спосіб, яким агент згадує, де ми зупинилися; перевірку, яка не вірить йому на слово, що все вдалося; правило, яке нарешті переїхало з текстового файлу в хук.',
+          text: 'Кожні кілька місяців виходить модель, яка нібито все змінює. Я перестав ганятися за релізами, коли помітив, що найпродуктивнішими в мене виходили ті тижні, у які я доробляв щось довкола моделі: спосіб, яким агент згадує, де ми зупинилися; перевірку, яка не вірить йому на слово, що все вдалося; правило, яке нарешті переїхало з текстового файлу в хук.',
         },
         {
           kind: 'p',
@@ -681,7 +679,7 @@ const uk: PlaybookContent = {
                 [
                   'Канонічні знання',
                   'Рішення, вподобання, стан проєктів',
-                  'Файли цілком; перевірені правки з джерелом і датою',
+                  'Читаються цілком; перевірені правки мають джерело й дату',
                 ],
                 [
                   'Активні завдання',
@@ -697,7 +695,7 @@ const uk: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: 'Мій другий Mac читає папки з білого списку через шлюз лише для читання, а запропоновані правки ставить у чергу на ревʼю. Коли звʼязку немає, шлюз перемикається на відфільтрований знімок, теж лише для читання.',
+              text: 'Мій другий Mac бачить папки з білого списку через шлюз лише для читання, а запропоновані правки ставить у чергу на ревʼю. Коли до шлюзу не достукатися, Mac перемикається на відфільтрований знімок, теж лише для читання.',
             },
             {
               kind: 'p',
@@ -742,7 +740,7 @@ const uk: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: `Перш ніж писати нову навичку, я перевіряю свій реєстр і [skills.sh](${L.skillsSh}), потім [obra/superpowers](${L.superpowers}), [mattpocock/skills](${L.pocock}) та [vercel-labs/agent-browser](${L.agentBrowser}). Чужі навички я спершу вичитую на prompt injection, бо мій агент сприйме їхній вміст як інструкції.`,
+              text: `Перш ніж писати нову навичку, я перевіряю свій реєстр і [skills.sh](${L.skillsSh}), потім [obra/superpowers](${L.superpowers}), [vercel-labs/agent-browser](${L.agentBrowser}) та добірку Matt Pocock. Чужі навички я спершу вичитую на prompt injection, бо мій агент сприйме їхній вміст як інструкції.`,
             },
           ],
         },
@@ -761,19 +759,19 @@ const uk: PlaybookContent = {
         {
           kind: 'snapshot',
           title: 'Зріз моделей (грудень 2026)',
-          note: 'Замінюється цілим блоком; решта тексту говорить лише про ролі.',
+          note: 'Далі в статті я користуюся назвами ролей, тож оновлюю лише цей список, коли міняю моделі.',
           items: [
             {
-              role: 'Стратегія, інтервʼю, критика UI та структура текстів',
+              role: 'Стратег',
               model: MODELS.strategist,
             },
             {
-              role: 'Складний код і реалізація UI',
+              role: 'Основний виконавець',
               model: MODELS.builder,
             },
-            { role: 'Рутинна робота', model: MODELS.daily },
+            { role: 'Щоденна модель', model: MODELS.daily },
             {
-              role: 'Незалежне ревʼю, глибоке налагодження і технічні аудити',
+              role: 'Ревʼюер з іншої родини',
               model: MODELS.reviewer,
             },
           ],
@@ -812,7 +810,7 @@ const uk: PlaybookContent = {
         },
         {
           kind: 'p',
-          text: 'Коли мій стратег помічає, що два документи по-різному описують повторну спробу, я ставлю ревʼюеру вужче питання: що насправді робить код. З архітектурними й візуальними рішеннями я одразу йду до флагманської моделі, і це часто рятує мене від переписування.',
+          text: 'Коли мій стратег помічає, що два документи по-різному описують повторну спробу, я ставлю ревʼюеру вужче питання: що насправді робить код. Архітектурні й візуальні рішення я щоденній моделі не віддаю, і це часто рятує мене від переписування.',
         },
       ],
     },
@@ -843,7 +841,7 @@ const uk: PlaybookContent = {
             {
               kind: 'callout',
               label: 'Правило',
-              text: 'Після двох невдалих виправлень того самого бага запиши, що вже перевірено. Відкрий новий чат або віддай моделі з іншої родини мінімальний приклад для відтворення.',
+              text: 'Узгоджуй завдання, поки ескіз чи абзац ще дешево змінити.',
             },
           ],
         },
@@ -859,7 +857,7 @@ const uk: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: 'Якось я попросив агента «освіжити» мій особистий сайт без макета і відхилив чотири редизайни поспіль: у кожному гладенький текст і чужий візуальний смак. Тепер я спершу затверджую ескіз або HTML-прототип і критерії приймання, і лише потім хтось береться за код UI.',
+              text: 'Якось я попросив агента «освіжити» мій особистий сайт без макета і відхилив чотири редизайни поспіль: у кожному гладенький текст і чужий візуальний смак. Тепер я затверджую ескіз або HTML-прототип і критерії приймання, і лише потім хтось береться за код UI.',
             },
             {
               kind: 'p',
@@ -881,24 +879,28 @@ const uk: PlaybookContent = {
       blocks: [
         {
           kind: 'p',
-          text: 'Увесь цикл перевірки я віддаю агентові. Він запускає лінтер, перевірку типів і тести, а потім збирає проєкт. Якщо щось із цього падає, завдання не закривається і агент працює далі. Хуки не дають йому пропускати перевірки, а правила репозиторію забороняють послаблювати тест лише заради зеленого CI.',
+          text: 'Увесь цикл перевірки я віддаю агентові. Він запускає лінтер, перевірку типів і тести, а потім збирає проєкт. Якщо щось із цього падає, завдання не закривається й агент працює далі. Хуки не дають йому пропускати перевірки, а правила репозиторію забороняють послаблювати тест лише заради зеленого CI.',
         },
         {
           kind: 'p',
-          text: 'Модель, яка написала код, схильна захищати свої рішення. Коли зміна суттєва, я віддаю diff ревʼюеру з іншої родини моделей у новому чаті з доступом лише для читання. Міркування автора лишаються в старому чаті. На цьому сайті такий ревʼюер знайшов три справжні діри в перевірках посилань і збірки вже після того, як лінтер, типи і збірка пройшли без помилок. Прості зауваження агент закриває сам. Я підключаюся, коли компроміс досі спірний або виправлення потребує архітектурного рішення.',
+          text: 'Модель, яка написала код, схильна захищати свої рішення. Коли зміна суттєва, я надсилаю тільки diff ревʼюеру з іншої родини моделей у новому чаті з доступом лише для читання. На цьому сайті все вже було зеленим, коли такий ревʼюер знайшов три прогалини в перевірках посилань і збірки. Посилання на іншу сторінку проходило, навіть коли розділу, на який воно вело, там не було.',
         },
         {
           kind: 'p',
-          text: 'Перевірка DOM скаже мені, що кнопка на місці. Вона не скаже, що на панелі інструментів тісно, а незграбні відступи й зайві елементи керування вже звичні для моделі, яка їх туди поставила. Інша модель отримує лише скриншоти готової сторінки: десктоп у темній і світлій темах та мобільний екран завширшки 390 пікселів. Усе, що вона оцінила нижче 9/10, повертається на доробку ще до того, як я відкрию браузер. «З вигляду нормально» не рахується.',
+          text: 'Прості зауваження агент закриває сам. Я підключаюся, коли компроміс досі спірний або виправлення змінило б архітектуру.',
         },
         {
           kind: 'p',
-          text: 'Для великої фічі чи рефакторингу я сідаю зі стратегом на короткий прискіпливий прохід за своєю навичкою `grill-me-review`. Він розбирає зі мною реальний diff і допитує про граничні випадки, компроміси та шляхи відкату, гілку за гілкою. «Якщо ми відкотимося посеред цієї міграції, чи старий код ще зможе прочитати те, що ми записали?» Я лишаюся на цій гілці, доки не покажу запобіжник або не назву роботу, якої бракує.',
+          text: 'Перевірка DOM скаже мені, що кнопка на місці. Вона не скаже, що на панелі інструментів тісно, а незграбні відступи й зайві елементи керування вже звичні для моделі, яка їх туди поставила. Модель з іншої родини отримує лише скриншоти готової сторінки: десктоп у темній і світлій темах та мобільний екран завширшки 390 пікселів. Усе, що вона оцінила нижче 9/10, повертається на доробку ще до того, як я відкрию браузер. «З вигляду нормально» не рахується.',
+        },
+        {
+          kind: 'p',
+          text: 'Для великої фічі чи рефакторингу я запускаю свою навичку `grill-me-review` і сідаю за короткий прискіпливий розбір. Стратег проходить зі мною реальний diff і допитує про граничні випадки, компроміси та шляхи відкату, гілку за гілкою. «Якщо ми відкотимося посеред цієї міграції, чи старий код ще зможе прочитати те, що ми записали?» Я лишаюся на цій гілці, доки не покажу запобіжник або не назву роботу, якої бракує.',
         },
         {
           kind: 'callout',
           label: 'Правило',
-          text: 'Спершу дай агентові прогнати автоматичні перевірки. Критичний код і UI віддавай на ревʼю моделі з іншої родини.',
+          text: 'Після двох невдалих виправлень того самого бага запиши, що вже перевірено. Відкрий новий чат або віддай моделі з іншої родини мінімальний приклад для відтворення.',
         },
         {
           kind: 'p',
@@ -919,7 +921,7 @@ const uk: PlaybookContent = {
     {
       id: 'context-hygiene',
       index: '05',
-      nav: 'Контекст і доки',
+      nav: 'Контекст і документи',
       title: 'Контекст, документи і дисципліна',
       blocks: [
         {
@@ -937,18 +939,18 @@ const uk: PlaybookContent = {
               text: 'Тому тепер хук пропонує новий чат або `/handoff`, не перебиваючи майже завершену роботу, а я переношу поточний стан, відкриті питання і наступний крок.',
             },
             {
-              kind: 'callout',
-              label: 'Правило',
-              text: 'Кожен окремий етап починай у новому чаті з короткої контрольної точки.',
-            },
-            {
               kind: 'ul',
               items: [
-                'Широкий пошук і довгі прогони тестів віддаю агентам із доступом лише на читання і прошу в них висновки.',
-                'Великий вивід агенти зберігають на диску і шукають потрібні рядки через `grep`, тож сирі логи в чат не потрапляють.',
+                'Широкий пошук і довгі прогони тестів віддаю агентам із доступом лише для читання й прошу в них висновки.',
+                'Великий вивід кажу агентам зберігати на диску й шукати потрібні рядки через `grep`, тож сирі логи в чат не потрапляють.',
                 'Постійних MCP-серверів тримаю лише чотири-пʼять, бо описи їхніх інструментів їдуть із кожним ходом.',
                 'В одному чаті лишаюся з однією моделлю, щоб зберегти кеш промптів.',
               ],
+            },
+            {
+              kind: 'callout',
+              label: 'Правило',
+              text: 'Кожен окремий етап починай у новому чаті з короткої контрольної точки.',
             },
           ],
         },
@@ -968,7 +970,7 @@ const uk: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: 'Якщо систему не вдається чесно намалювати, я її ще не розумію. Діаграми тримаю як код поруч із документом, позначаю власників і межі довіри та ніколи не змішую топологію інфраструктури з бізнес-потоком. Іконка балансувальника поруч із кроком «клієнт підтверджує оплату» не відповідає на жодне питання. Кожне зображення відкриваю в повному розмірі, бо мініатюра ховає накладання й обрізані підписи.',
+              text: 'Якщо систему не вдається чесно намалювати, я її ще не розумію. Діаграми тримаю як код поруч із документом, позначаю власників і межі довіри та ніколи не змішую топологію інфраструктури з бізнес-потоком. Іконка балансувальника біля кроку «клієнт підтверджує оплату» не відповідає на жодне питання. Кожне зображення відкриваю в повному розмірі, бо мініатюра ховає накладання й обрізані підписи.',
             },
             {
               kind: 'p',
@@ -990,16 +992,7 @@ const uk: PlaybookContent = {
         },
         {
           kind: 'p',
-          text: 'Перед мерджем зміни хтось із команди має вміти пояснити своїми словами, навіщо вона потрібна, що зачіпає і як її відкотити. Якщо, крім підсумку від агента, іншого пояснення в нас немає, зміна не готова. До архітектурних рішень на ревʼю в нас та сама вимога.',
-        },
-        {
-          kind: 'ul',
-          items: [
-            '**Будуй середовище**, яке зможе успадкувати наступна модель.',
-            '**Узгоджуй завдання**, поки ескіз чи абзац ще дешево змінити.',
-            '**Перевіряй роботу незалежно**: скриптами, скриншотами й ревʼюером з іншої родини.',
-            '**Мерджи лише те, що команда може пояснити** й відкотити без чату.',
-          ],
+          text: 'Перед мерджем хтось із команди має вміти своїми словами пояснити, навіщо потрібна ця зміна, що вона зачіпає і як її відкотити. Якщо, крім підсумку від агента, іншого пояснення немає, зміна не готова. До архітектурних рішень на ревʼю ми ставимо ту саму вимогу.',
         },
         {
           kind: 'section',
@@ -1008,51 +1001,54 @@ const uk: PlaybookContent = {
           blocks: [
             {
               kind: 'p',
-              text: 'Кілька місяців я тримав власний рій постійних агентів під назвою Futurama. У Hermes, Zoidberg і Bender були фонові демони, завдання за розкладом і окремі шари памʼяті. Усе це працювало, але підтримка забирала в мене більше часу, ніж воно заощаджувало. Більшу частину я розібрав і повернувся до значно простішого середовища. Про те, що з Futurama пішло не так, напишу окрему статтю.',
+              text: 'Кілька місяців я тримав власний рій постійних агентів під назвою Futurama. У Hermes, Zoidberg і Bender були фонові демони, завдання за розкладом і окремі шари памʼяті. Усе це працювало, але забирало в мене на підтримку більше часу, ніж заощаджувало. Більшу частину я розібрав і повернувся до значно простішого середовища. Про те, що з Futurama пішло не так, напишу окрему статтю.',
             },
             {
               kind: 'p',
-              text: 'Я досі експериментую, особливо там, де ловлю себе на тому, що переношу ті самі інструкції з чату в чат. Пробую детерміновані цикли й графи виконання, які записують, на якому кроці завдання, що агент може робити сам і де має зупинитися й дочекатися мене. Ще пробую короткі контракти в кожному репозиторії та фонові обходи, які шукають застарілий код і документацію. У невеликих пробах software factories і фреймворків оркестрації прогін починається з issue і зупиняється на відкритому PR. Усе, що витримує реальну роботу, потрапляє в основний плейбук.',
+              text: 'Коли я кілька разів пройду з агентом те саме завдання, записую кроки, цикли й розгалуження в невеликий workflow-файл у репозиторії. У запусках, які я зараз тестую, агент починає з issue і зупиняється на відкритому PR, який чекає на моє ревʼю. Лишаю ті workflow, якими досі користуюся в щоденній роботі, а решту видаляю.',
             },
           ],
         },
         {
-          kind: 'p',
-          text: 'Джерела і впливи:',
-        },
-        {
-          kind: 'table',
-          label: 'Джерела і впливи',
-          head: ['Джерело', 'Головна думка'],
-          rows: [
-            [
-              `Andrej Karpathy, [Context Engineering](${L.karpathy}), і Anthropic, [Effective Context Engineering for AI Agents](${L.anthropicContext})`,
-              'Який контекст потрібен, визначає наступний крок.',
-            ],
-            [
-              `OpenAI, [Harness Engineering](${L.openaiHarness}), і Birgitta Böckeler, [Harness engineering for coding agent users](${L.fowlerHarness})`,
-              'Правила спрямовують агента. Перевірки показують, де він схибив.',
-            ],
-            [
-              `Boris Cherny та Anthropic, [Best practices for agentic coding](${L.cherny})`,
-              'Агенти можуть перевіряти свою роботу ще під час реалізації.',
-            ],
-            [
-              `Dex Horthy, [12-Factor Agents](${L.twelveFactor}), [Advanced Context Engineering for Coding Agents](${L.ace}), [доповідь Smart and Dumb Zone](${L.smartZone})`,
-              'Довгі розмови гублять деталі. Свідомий перезапуск допомагає.',
-            ],
-            [
-              `Simon Willison, [Agentic Engineering Patterns](${L.willison})`,
-              'Коли код генерувати дешево, більше ваги лягає на перевірку.',
-            ],
-            [
-              `Matt Pocock, [Skills for real engineers](${L.pocock})`,
-              'У навичку можна вкласти повторювану інженерну практику.',
-            ],
-            [
-              `John Ousterhout, [A Philosophy of Software Design](${L.ousterhout})`,
-              'Мілкі шари додають складності, а не ховають її.',
-            ],
+          kind: 'section',
+          id: 'sources',
+          title: 'Джерела і впливи',
+          blocks: [
+            {
+              kind: 'table',
+              label: 'Джерела і впливи',
+              head: ['Джерело', 'Головна думка'],
+              rows: [
+                [
+                  `Andrej Karpathy, [Context Engineering](${L.karpathy}), і Anthropic, [Effective Context Engineering for AI Agents](${L.anthropicContext})`,
+                  'Який контекст потрібен, визначає наступний крок.',
+                ],
+                [
+                  `OpenAI, [Harness Engineering](${L.openaiHarness}), і Birgitta Böckeler, [Harness engineering for coding agent users](${L.fowlerHarness})`,
+                  'Правила спрямовують агента. Перевірки показують, де він схибив.',
+                ],
+                [
+                  `Boris Cherny та Anthropic, [Best practices for agentic coding](${L.cherny})`,
+                  'Агенти можуть перевіряти свою роботу ще під час реалізації.',
+                ],
+                [
+                  `Dex Horthy, [12-Factor Agents](${L.twelveFactor}), [Advanced Context Engineering for Coding Agents](${L.ace}), [доповідь Smart and Dumb Zone](${L.smartZone})`,
+                  'Довгі розмови гублять деталі. Свідомий перезапуск допомагає.',
+                ],
+                [
+                  `Simon Willison, [Agentic Engineering Patterns](${L.willison})`,
+                  'Коли код генерувати дешево, більше ваги лягає на перевірку.',
+                ],
+                [
+                  `Matt Pocock, [Skills for real engineers](${L.pocock})`,
+                  'У навичку можна вкласти повторювану інженерну практику.',
+                ],
+                [
+                  `John Ousterhout, [A Philosophy of Software Design](${L.ousterhout})`,
+                  'Мілкі шари додають складності, а не ховають її.',
+                ],
+              ],
+            },
           ],
         },
       ],

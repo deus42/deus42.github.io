@@ -60,11 +60,11 @@ export const ARTICLES: readonly ArticleEntry[] = [
     },
     excerpt: {
       en: 'What makes coding agents reliable in daily work: layered Markdown memory, one skill registry, interviews before code, screenshot UI gates, and cross-family review.',
-      uk: 'Що робить AI-агентів надійними в щоденній роботі: шарова памʼять у Markdown, єдиний реєстр навичок, інтервʼю до коду, контроль UI за скриншотами й ревʼю іншою родиною.',
+      uk: 'Що робить AI-агентів для розробки надійними в щоденній роботі: шарова памʼять у Markdown, єдиний реєстр навичок, інтервʼю до коду, контроль UI за скриншотами й ревʼю іншою родиною.',
     },
     description: {
       en: 'Practical notes on the environment around coding agents: layered Markdown memory, a single skill registry, model roles, deep interviews, screenshot UI critique, cross-family review, and context hygiene.',
-      uk: 'Практичні нотатки про середовище навколо AI-агентів: шарова памʼять у Markdown, єдиний реєстр навичок, ролі моделей, глибоке інтервʼю, критика UI за скриншотами, ревʼю іншою родиною й гігієна контексту.',
+      uk: 'Практичні нотатки про середовище навколо AI-агентів для розробки: шарова памʼять у Markdown, єдиний реєстр навичок, ролі моделей, глибоке інтервʼю, критика UI за скриншотами, ревʼю іншою родиною й гігієна контексту.',
     },
   },
 ];
