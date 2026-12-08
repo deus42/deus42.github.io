@@ -210,7 +210,7 @@ const en: PlaybookContent = {
                 [
                   'Canonical knowledge',
                   'Decisions, preferences, project state',
-                  'Read in full; verified edits carry a source and date',
+                  'Read in full; verified edits need a source and date',
                 ],
                 [
                   'Active tasks',
@@ -271,7 +271,7 @@ const en: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: `Before writing a new skill I check my registry and [skills.sh](${L.skillsSh}), then [obra/superpowers](${L.superpowers}), [vercel-labs/agent-browser](${L.agentBrowser}), and Matt Pocock’s collection. I read outside skills for prompt injection first, because my agent will treat their contents as instructions.`,
+              text: `Before writing a new skill I check my registry and [skills.sh](${L.skillsSh}), then [obra/superpowers](${L.superpowers}), Matt Pocock’s collection, and [vercel-labs/agent-browser](${L.agentBrowser}). I read outside skills for prompt injection first, because my agent will treat their contents as instructions.`,
             },
           ],
         },
@@ -290,7 +290,7 @@ const en: PlaybookContent = {
         {
           kind: 'snapshot',
           title: 'Model snapshot (December 2026)',
-          note: 'The rest of the article uses role names, so when I switch models I update only this list.',
+          note: 'When the lineup changes, I update only this list. The rest of the playbook sticks to role names.',
           items: [
             {
               role: 'Strategist',
@@ -414,11 +414,11 @@ const en: PlaybookContent = {
         },
         {
           kind: 'p',
-          text: 'The model that wrote the code tends to defend its choices. For a substantial change I send only the diff to a reviewer from a different model family in a fresh, read-only chat. On this site, everything was green when that reviewer found three gaps in the link and build checks. A link to another page passed even when the section it pointed to didn’t exist.',
+          text: 'The model that wrote the code tends to defend its choices. For a substantial change I hand just the diff to the reviewer from another family in a fresh, read-only chat. On this site, the loop was all green when that reviewer found three real holes in the link and build checks. One let through a link to a missing section on another page.',
         },
         {
           kind: 'p',
-          text: 'The agent fixes straightforward findings on its own. I step in when a trade-off is still in dispute or a fix would change the architecture.',
+          text: 'The agent fixes straightforward findings on its own. I step in when a trade-off is still in dispute or the fix would change the architecture.',
         },
         {
           kind: 'p',
@@ -426,7 +426,7 @@ const en: PlaybookContent = {
         },
         {
           kind: 'p',
-          text: 'On a major feature or refactor, I sit down for a short adversarial pass using my `grill-me-review` skill. The strategist walks the actual diff with me and presses me on edge cases, trade-offs, and rollback paths, one branch at a time. “If we roll back halfway through this migration, can the old code still read what we’ve written?” I stay on that branch until I can show the safeguard or name the missing work.',
+          text: 'On a major feature or refactor, I sit down with the strategist for a short adversarial pass. Using my `grill-me-review` skill, it walks through the actual diff and presses me on edge cases, trade-offs, and rollback paths, one branch at a time. “If we roll back halfway through this migration, can the old code still read what we’ve written?” I stay on that branch until I can show the safeguard or name the missing work.',
         },
         {
           kind: 'callout',
@@ -536,7 +536,7 @@ const en: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: 'After I’ve walked an agent through the same task a few times, I write the steps, loops, and branches into a small workflow file in the repo. In the runs I’m testing, the agent starts from an issue and stops at an open PR for me to review. I keep the workflows I still reach for in daily work and delete the rest.',
+              text: 'Now I’m testing small workflow files in the repo for multi-step tasks I’d otherwise steer by hand. The file spells out the loops and branches. A run starts from an issue and stops at an open PR for me to review. I keep the workflows I still reach for in daily work and delete the rest.',
             },
           ],
         },
@@ -679,7 +679,7 @@ const uk: PlaybookContent = {
                 [
                   'Канонічні знання',
                   'Рішення, вподобання, стан проєктів',
-                  'Читаються цілком; перевірені правки мають джерело й дату',
+                  'Читаються цілком; перевірені правки потребують джерела й дати',
                 ],
                 [
                   'Активні завдання',
@@ -695,7 +695,7 @@ const uk: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: 'Мій другий Mac бачить папки з білого списку через шлюз лише для читання, а запропоновані правки ставить у чергу на ревʼю. Коли до шлюзу не достукатися, Mac перемикається на відфільтрований знімок, теж лише для читання.',
+              text: 'Мій другий Mac читає папки з білого списку через шлюз лише для читання, а запропоновані правки ставить у чергу на ревʼю. Коли шлюз недоступний, Mac перемикається на відфільтрований знімок, теж лише для читання.',
             },
             {
               kind: 'p',
@@ -740,7 +740,7 @@ const uk: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: `Перш ніж писати нову навичку, я перевіряю свій реєстр і [skills.sh](${L.skillsSh}), потім [obra/superpowers](${L.superpowers}), [vercel-labs/agent-browser](${L.agentBrowser}) та добірку Matt Pocock. Чужі навички я спершу вичитую на prompt injection, бо мій агент сприйме їхній вміст як інструкції.`,
+              text: `Перш ніж писати нову навичку, я перевіряю свій реєстр і [skills.sh](${L.skillsSh}), потім [obra/superpowers](${L.superpowers}), добірку Matt Pocock та [vercel-labs/agent-browser](${L.agentBrowser}). Чужі навички я спершу вичитую на prompt injection, бо мій агент сприйме їхній вміст як інструкції.`,
             },
           ],
         },
@@ -759,7 +759,7 @@ const uk: PlaybookContent = {
         {
           kind: 'snapshot',
           title: 'Зріз моделей (грудень 2026)',
-          note: 'Далі в статті я користуюся назвами ролей, тож оновлюю лише цей список, коли міняю моделі.',
+          note: 'Коли склад моделей змінюється, я оновлюю лише цей список. Решта плейбука тримається назв ролей.',
           items: [
             {
               role: 'Стратег',
@@ -810,7 +810,7 @@ const uk: PlaybookContent = {
         },
         {
           kind: 'p',
-          text: 'Коли мій стратег помічає, що два документи по-різному описують повторну спробу, я ставлю ревʼюеру вужче питання: що насправді робить код. Архітектурні й візуальні рішення я щоденній моделі не віддаю, і це часто рятує мене від переписування.',
+          text: 'Коли мій стратег помічає, що два документи по-різному описують повторну спробу, я ставлю ревʼюеру вужче питання: що насправді робить код. Для архітектурних і візуальних рішень я оминаю щоденну модель, і це часто рятує мене від переписування.',
         },
       ],
     },
@@ -883,7 +883,7 @@ const uk: PlaybookContent = {
         },
         {
           kind: 'p',
-          text: 'Модель, яка написала код, схильна захищати свої рішення. Коли зміна суттєва, я надсилаю тільки diff ревʼюеру з іншої родини моделей у новому чаті з доступом лише для читання. На цьому сайті все вже було зеленим, коли такий ревʼюер знайшов три прогалини в перевірках посилань і збірки. Посилання на іншу сторінку проходило, навіть коли розділу, на який воно вело, там не було.',
+          text: 'Модель, яка написала код, схильна захищати свої рішення. Коли зміна суттєва, я віддаю тільки diff ревʼюеру з іншої родини в новому чаті з доступом лише для читання. На цьому сайті весь цикл був зелений, коли такий ревʼюер знайшов три справжні діри в перевірках посилань і збірки. Одна пропускала посилання на розділ, якого на іншій сторінці немає.',
         },
         {
           kind: 'p',
@@ -895,7 +895,7 @@ const uk: PlaybookContent = {
         },
         {
           kind: 'p',
-          text: 'Для великої фічі чи рефакторингу я запускаю свою навичку `grill-me-review` і сідаю за короткий прискіпливий розбір. Стратег проходить зі мною реальний diff і допитує про граничні випадки, компроміси та шляхи відкату, гілку за гілкою. «Якщо ми відкотимося посеред цієї міграції, чи старий код ще зможе прочитати те, що ми записали?» Я лишаюся на цій гілці, доки не покажу запобіжник або не назву роботу, якої бракує.',
+          text: 'Для великої фічі чи рефакторингу я сідаю зі стратегом на короткий прискіпливий розбір. Стратег працює за моєю навичкою `grill-me-review`: проходить реальний diff і допитує мене про граничні випадки, компроміси та шляхи відкату, гілку за гілкою. «Якщо ми відкотимося посеред цієї міграції, чи старий код ще зможе прочитати те, що ми записали?» Я лишаюся на цій гілці, доки не покажу запобіжник або не назву роботу, якої бракує.',
         },
         {
           kind: 'callout',
@@ -942,7 +942,7 @@ const uk: PlaybookContent = {
               kind: 'ul',
               items: [
                 'Широкий пошук і довгі прогони тестів віддаю агентам із доступом лише для читання й прошу в них висновки.',
-                'Великий вивід кажу агентам зберігати на диску й шукати потрібні рядки через `grep`, тож сирі логи в чат не потрапляють.',
+                'Агентам кажу зберігати великий вивід на диску й шукати потрібні рядки через `grep`, тож сирі логи в чат не потрапляють.',
                 'Постійних MCP-серверів тримаю лише чотири-пʼять, бо описи їхніх інструментів їдуть із кожним ходом.',
                 'В одному чаті лишаюся з однією моделлю, щоб зберегти кеш промптів.',
               ],
@@ -992,7 +992,7 @@ const uk: PlaybookContent = {
         },
         {
           kind: 'p',
-          text: 'Перед мерджем хтось із команди має вміти своїми словами пояснити, навіщо потрібна ця зміна, що вона зачіпає і як її відкотити. Якщо, крім підсумку від агента, іншого пояснення немає, зміна не готова. До архітектурних рішень на ревʼю ми ставимо ту саму вимогу.',
+          text: 'Перед мерджем хтось із команди має вміти своїми словами пояснити, навіщо потрібна ця зміна, що вона зачіпає і як її відкотити. Якщо, крім підсумку від агента, іншого пояснення в нас немає, зміна не готова. До архітектурних рішень на ревʼю ми ставимо ту саму вимогу.',
         },
         {
           kind: 'section',
@@ -1005,7 +1005,7 @@ const uk: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: 'Коли я кілька разів пройду з агентом те саме завдання, записую кроки, цикли й розгалуження в невеликий workflow-файл у репозиторії. У запусках, які я зараз тестую, агент починає з issue і зупиняється на відкритому PR, який чекає на моє ревʼю. Лишаю ті workflow, якими досі користуюся в щоденній роботі, а решту видаляю.',
+              text: 'Зараз я випробовую невеликі workflow-файли в репозиторії для багатокрокових завдань, які інакше вів би вручну. У файлі розписано цикли й розгалуження. Прогін починається з issue і зупиняється на відкритому PR, який чекає на моє ревʼю. Лишаю ті workflow, якими досі користуюся в щоденній роботі, а решту видаляю.',
             },
           ],
         },
