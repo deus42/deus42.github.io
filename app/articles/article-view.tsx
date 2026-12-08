@@ -30,7 +30,7 @@ const AI_DISCLOSURE: Record<Lang, string> = {
 /* ---------- Inline markup: **bold**, *italic*, `code`, [label](url) ---------- */
 
 const INLINE =
-  /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https:\/\/[^)\s]+\)|\*[^*\s][^*]*\*)/g;
+  /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\((?:https:\/\/[^)\s]+|\/(?!\/)[^)\s]+)\)|\*[^*\s][^*]*\*)/g;
 
 function Inline({ text }: { text: string }) {
   const nodes: ReactNode[] = [];
@@ -50,12 +50,14 @@ function Inline({ text }: { text: string }) {
       );
     } else if (token.startsWith('[')) {
       const split = token.indexOf('](');
+      const href = token.slice(split + 2, -1);
+      const isExternal = href.startsWith('https://');
       nodes.push(
         <a
           key={key}
           className="text-link"
-          href={token.slice(split + 2, -1)}
-          {...external}
+          href={href}
+          {...(isExternal ? external : {})}
         >
           {token.slice(1, split)}
         </a>,

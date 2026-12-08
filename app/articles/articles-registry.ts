@@ -59,12 +59,12 @@ export const ARTICLES: readonly ArticleEntry[] = [
       uk: playbookStats(playbook.uk).minutes,
     },
     excerpt: {
-      en: 'What actually changed how I work with coding agents: shared project memory, one skill registry, separate code review, and repeatable checks.',
-      uk: 'Що справді змінило роботу з агентами: спільна памʼять проєктів, єдиний реєстр навичок, окреме ревʼю коду й перевірки, які можна повторити.',
+      en: 'What makes coding agents reliable in daily work: layered Markdown memory, one skill registry, interviews before code, screenshot UI gates, and cross-family review.',
+      uk: 'Що робить AI-агентів надійними в щоденній роботі: шарова памʼять у Markdown, єдиний реєстр навичок, інтервʼю до коду, контроль UI за скриншотами й ревʼю іншою родиною.',
     },
     description: {
-      en: 'Practical notes on working with coding agents: shared project memory, one skill registry, model roles, independent review, and repeatable checks.',
-      uk: 'Практичні нотатки про роботу з AI-агентами: спільна памʼять проєктів, єдиний реєстр навичок, ролі моделей, незалежне ревʼю й повторювані перевірки.',
+      en: 'Practical notes on the environment around coding agents: layered Markdown memory, a single skill registry, model roles, deep interviews, screenshot UI critique, cross-family review, and context hygiene.',
+      uk: 'Практичні нотатки про середовище навколо AI-агентів: шарова памʼять у Markdown, єдиний реєстр навичок, ролі моделей, глибоке інтервʼю, критика UI за скриншотами, ревʼю іншою родиною й гігієна контексту.',
     },
   },
 ];
