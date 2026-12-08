@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Post-build smoke check for the static site. Usage: node scripts/verify-dist.mjs [dist-dir]
-// Checks all eight content routes (/, /uk/, /articles/, /uk/articles/, /articles/agentic-playbook/,
-// /uk/articles/agentic-playbook/, /articles/technical-writing-with-ai/,
-// /uk/articles/technical-writing-with-ai/) and the two retired-URL redirect pages (/playbook/, /uk/playbook/):
+// Checks all ten content routes (/, /uk/, /articles/, /uk/articles/, /articles/building-allcheck/,
+// /uk/articles/building-allcheck/, /articles/agentic-playbook/, /uk/articles/agentic-playbook/,
+// /articles/technical-writing-with-ai/, /uk/articles/technical-writing-with-ai/) and the two retired-URL redirect pages (/playbook/, /uk/playbook/):
 // fails (exit 1) when an entry point, <html lang>, canonical/hreflang/og:locale metadata, landmarks,
 // anchors, local assets, (home routes) email markup or (redirect pages) the forward target are broken,
 // when a `<name>.html` file sits next to a `<name>/` directory without index.html (GitHub Pages would
@@ -70,6 +70,18 @@ const pages = [
   { route: '/uk', lang: 'uk', alternate: '/', email: true },
   { route: '/articles', lang: 'en', alternate: '/uk/articles', email: false },
   { route: '/uk/articles', lang: 'uk', alternate: '/articles', email: false },
+  {
+    route: '/articles/building-allcheck',
+    lang: 'en',
+    alternate: '/uk/articles/building-allcheck',
+    email: false,
+  },
+  {
+    route: '/uk/articles/building-allcheck',
+    lang: 'uk',
+    alternate: '/articles/building-allcheck',
+    email: false,
+  },
   {
     route: '/articles/agentic-playbook',
     lang: 'en',

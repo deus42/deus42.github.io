@@ -11,12 +11,13 @@ import {
 } from 'react';
 import { SiteFooter, SiteHeader } from '../site-header';
 import { useActiveSection } from '../site-hooks';
+import type { Lang } from './agentic-playbook-content';
+import { AllcheckFigure, isAllcheckFigureId } from './allcheck-figures';
 import {
-  playbookStats,
-  type Block,
-  type Lang,
-  type PlaybookContent,
-} from './agentic-playbook-content';
+  articleStats,
+  type ArticleBlock,
+  type ArticleContent,
+} from './article-content-types';
 import type { ArticleEntry } from './articles-registry';
 import { BenchmarkFigure } from './benchmark-figures';
 
@@ -78,7 +79,7 @@ function BlockView({
   lang,
   retiredAliases,
 }: {
-  block: Block;
+  block: ArticleBlock;
   lang: Lang;
   retiredAliases: Record<string, readonly string[]>;
 }) {
@@ -198,7 +199,11 @@ function BlockView({
         </aside>
       );
     case 'figure':
-      return <BenchmarkFigure id={block.id} lang={lang} />;
+      return isAllcheckFigureId(block.id) ? (
+        <AllcheckFigure id={block.id} lang={lang} />
+      ) : (
+        <BenchmarkFigure id={block.id} lang={lang} />
+      );
   }
 }
 
@@ -207,7 +212,7 @@ function BlockView({
 export type ArticleViewProps = {
   lang: Lang;
   article: ArticleEntry;
-  content: PlaybookContent;
+  content: ArticleContent;
   chapterIds: readonly string[];
   retiredAliases?: Record<string, readonly string[]>;
   thirdSpec?: { label: string; value: string };
@@ -221,7 +226,7 @@ export function ArticleView({
   retiredAliases = {},
   thirdSpec,
 }: ArticleViewProps) {
-  const stats = playbookStats(content);
+  const stats = articleStats(content);
 
   // The chapter being read; undefined while the hero is on screen.
   const current = useActiveSection(chapterIds);

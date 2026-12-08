@@ -3,6 +3,8 @@
 
 import { articleRoute, type Lang, type LocalizedRoute } from '../site-metadata';
 import { playbook, playbookStats } from './agentic-playbook-content';
+import { articleStats } from './article-content-types';
+import { buildingAllcheckArticle } from './building-allcheck-content';
 import { technicalWritingWithAiArticle } from './technical-writing-with-ai-content';
 
 export type ArticleEntry = {
@@ -22,6 +24,29 @@ export type ArticleEntry = {
 };
 
 export const ARTICLES: readonly ArticleEntry[] = [
+  {
+    slug: 'building-allcheck',
+    number: '03',
+    published: '2026-12',
+    route: articleRoute('building-allcheck'),
+    title: {
+      en: 'Building and Running AllCheck',
+      uk: 'Як я будую й тримаю AllCheck',
+    },
+    date: { en: 'December 2026', uk: 'Грудень 2026' },
+    minutes: {
+      en: articleStats(buildingAllcheckArticle.en).minutes,
+      uk: articleStats(buildingAllcheckArticle.uk).minutes,
+    },
+    excerpt: {
+      en: 'I wanted one library for films, series, books, and games. Seven months in, the people I most want to hear from are the ones who brought their history over and never came back.',
+      uk: 'Я хотів одну бібліотеку для фільмів, серіалів, книжок та ігор. Минуло сім місяців, і найбільше мені хочеться почути тих, хто переніс у неї свою історію й більше не повернувся.',
+    },
+    description: {
+      en: 'How I built AllCheck, run its catalog on a small VPS, and use six agents to help with production. What imports and return visits tell me about the open beta.',
+      uk: 'Як я зробив AllCheck, як тримаю його каталог на малому VPS і як шість агентів допомагають мені з продом. Що імпорти й повторні візити кажуть мені про відкриту бету.',
+    },
+  },
   {
     slug: 'technical-writing-with-ai',
     number: '02',
