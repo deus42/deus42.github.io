@@ -208,6 +208,10 @@ const en: PlaybookContent = {
           kind: 'p',
           text: 'For Ukrainian editing, the three-family average favored Fable over Neon, and without a word list, Neon silently replaced *мердж* with *злиття* and *ревʼю* with *огляд*.',
         },
+        {
+          kind: 'p',
+          text: 'After the Agentic Playbook cleared the writing pipeline, Neon, the pipeline’s coordinator, treated a chapter revision and a new subsection as “quick edits.” It had ranked last in solo drafting, yet it added roughly a quarter of the article with no separate writer and no cross-family Anti-AI check. Limit the coordinator’s direct edits to typos or one or two factual sentences. Run section rewrites, new subsections, and additions longer than a paragraph back through the cross-family pipeline. For bilingual documents, finalize English first, then adapt the edits into Ukrainian and check both versions for parity.',
+        },
       ],
     },
     {
@@ -537,6 +541,10 @@ const uk: PlaybookContent = {
         {
           kind: 'p',
           text: 'В українській редактурі Fable випередив Neon за середньою оцінкою трьох родин, а без списку слів Neon мовчки замінив *мердж* на *злиття* і *ревʼю* на *огляд*.',
+        },
+        {
+          kind: 'p',
+          text: 'Після того як Agentic Playbook пройшов конвеєр письма, Neon, координатор цього конвеєра, сприйняв переробку розділу й новий підрозділ як «швидкі правки». У сольних чернетках він посів останнє місце, і все одно додав приблизно чверть статті без окремого автора й без перевірки Anti-AI моделлю з іншої родини. Прямі правки координатора обмежуйте одруківками або одним-двома фактичними реченнями. Переписані розділи, нові підрозділи й доповнення, довші за абзац, повертайте в конвеєр із моделями різних родин. У двомовних документах спершу доводьте до кінця англійську версію, потім адаптуйте правки українською й звіряйте обидві версії між собою.',
         },
       ],
     },

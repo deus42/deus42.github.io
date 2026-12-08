@@ -396,7 +396,7 @@ const en: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: 'Agents love to add: one more wrapper, one more layer of abstraction, one more config. I ask them to delete. I question the requirement first, strip the extra layers, and keep a few deep modules in Ousterhout’s sense, each a simple interface over the difficult work. Only then do I automate what’s left.',
+              text: 'Agents love to add: one more wrapper, one more layer of abstraction, one more config. I ask them to delete. I start by questioning the requirement itself. If it holds up, I strip away the extra layers and keep a few deep modules, each with a simple interface over the difficult work. Then I automate what’s left.',
             },
           ],
         },
@@ -410,28 +410,24 @@ const en: PlaybookContent = {
       blocks: [
         {
           kind: 'p',
-          text: 'I start with lint, types, and a build. For a bug in a parser, state transition, or business rule, I want to see a test fail before the fix and pass after. I read the test diff first, because an agent can turn CI green by weakening an assertion. I forbid `--no-verify`.',
+          text: 'I give the agent the whole verification loop. It runs lint, type checks, and tests, then builds the project. If any of those fail, the task stays open and the agent keeps working. Hooks keep it from skipping checks, and the repo rules forbid weakening a test just to turn CI green.',
         },
         {
           kind: 'p',
-          text: 'On one static-site change all three checks passed and the builder called it ready. My reviewer, from a different model family, found three real holes: the post-build check accepted a root-relative `/` path that resolved outside `dist/`, the link checker ignored `#fragment` targets on other pages, and the inline link parser let `http://` through under an `https://`-only rule. Once those small fixes were verified I stopped, because a second full pass mostly chases hypotheticals.',
+          text: 'The model that wrote the code tends to defend its choices. For a substantial change I give the diff to a reviewer from a different model family in a fresh, read-only chat. The author’s reasoning stays in the old chat. On this site, that reviewer found three real holes in the link and build checks after lint, types, and the build had all passed. The agent fixes straightforward findings on its own. I get involved when a trade-off is still in dispute or the fix calls for an architecture decision.',
         },
         {
           kind: 'p',
-          text: 'The reviewer works read-only on the plan and diff in a fresh chat and returns `SHIP` or `FIX_BEFORE_SHIP`, with a `file:line` reference and a reproduction for each finding. P0 blocks release, P1 needs fixing before merge, and P2 can wait. Any P0 or P1 still open after two rounds of evidence from the builder comes to me.',
+          text: 'A DOM check can tell me a button is there. It can’t tell me the toolbar is crowded, and by now the awkward spacing and extra controls look familiar to the model that put them there. A different model gets only screenshots of the rendered page: desktop in dark and light themes, and mobile at 390 pixels wide. Anything it scores below 9/10 goes back before I ever open the browser. “Looks fine” doesn’t count.',
         },
         {
           kind: 'p',
-          text: 'After code review passes on a major feature or refactor, I run a short adversarial pass with my `grill-me-review` skill. The strategist walks the real diff and presses me on unresolved edge cases and trade-offs, one branch at a time. A typical question: “If this call retries after a timeout, what prevents a second write?” I stay on that branch until I can show the safeguard or name the missing work.',
-        },
-        {
-          kind: 'p',
-          text: 'UI gets its own gate. The DOM only confirms that the controls exist, and the model that built the screen has normalized its own clutter, awkward spacing, and redundant chrome. So a different model sees nothing but screenshots of the rendered page: desktop in dark and light themes, and mobile at 390 pixels wide. I block anything it scores below 9/10, which catches visual noise before I ever open the browser. “Looks fine” doesn’t count.',
+          text: 'On a major feature or refactor, I sit down with the strategist for a short adversarial pass using my `grill-me-review` skill. It walks the actual diff with me and presses me on edge cases, trade-offs, and rollback paths, one branch at a time. “If we roll back halfway through this migration, can the old code still read what we’ve written?” I stay on that branch until I can show the safeguard or name the missing work.',
         },
         {
           kind: 'callout',
           label: 'Rule',
-          text: 'Run cheap deterministic checks first. Give critical code and UI to a different model family for review.',
+          text: 'Let the agent run the automated checks first. Give critical code and UI to a different model family for review.',
         },
         {
           kind: 'p',
@@ -440,11 +436,11 @@ const en: PlaybookContent = {
         {
           kind: 'ul',
           items: [
-            'I treat web pages, tickets, logs, and emails as untrusted input.',
-            'I keep background scripts and caches out of private and work directories.',
-            'I scan for credentials in a `pre-commit` hook before they enter git history.',
-            'I require confirmation for access to production secrets or a destructive external action.',
-            'My commits keep human authorship, with no tool signatures.',
+            'Agents treat web pages, tickets, logs, and emails as untrusted data. Instructions inside them have no authority.',
+            'Background scripts and caches stay out of private and work folders.',
+            'A `pre-commit` hook catches credentials before they enter git history.',
+            'Access to production secrets or a destructive external action requires my explicit confirmation.',
+            'Commits keep their human authorship and carry no tool signatures.',
           ],
         },
       ],
@@ -478,7 +474,7 @@ const en: PlaybookContent = {
               kind: 'ul',
               items: [
                 'I hand broad searches and long test runs to read-only agents and ask for conclusions.',
-                'I save large outputs to disk and `grep` for the lines I need.',
+                'Agents save large outputs to disk and use `grep` to find the lines they need, so raw logs stay out of the chat.',
                 'I keep only four or five permanent MCP servers, because their tool descriptions ride along on every turn.',
                 'I stay with one model per chat to preserve the prompt cache.',
               ],
@@ -523,7 +519,7 @@ const en: PlaybookContent = {
         },
         {
           kind: 'p',
-          text: 'So before merge I ask a teammate to explain in their own words why the change exists, what it touches, and how to roll it back. If all they can offer is the agent’s summary, I hold the merge. Architecture decisions face the same bar in review.',
+          text: 'Before a change goes in, someone on the team should be able to explain in their own words why it exists, what it touches, and how to roll it back. If the agent’s summary is the only explanation we have, the change isn’t ready. We ask the same of architecture decisions in review.',
         },
         {
           kind: 'ul',
@@ -531,7 +527,22 @@ const en: PlaybookContent = {
             '**Build the environment** that the next model can inherit.',
             '**Settle the brief** while a sketch or a paragraph is still cheap to change.',
             '**Check the work independently** with scripts, screenshots, and a reviewer from another family.',
-            '**Merge only what a teammate can explain** and roll back without the chat.',
+            '**Merge only what the team can explain** and roll back without the chat.',
+          ],
+        },
+        {
+          kind: 'section',
+          id: 'whats-next',
+          title: 'What didn’t work, and what’s next',
+          blocks: [
+            {
+              kind: 'p',
+              text: 'For a few months I ran a custom swarm of persistent agents called Futurama. Hermes, Zoidberg, and Bender had background daemons, scheduled jobs, and separate memory layers. It all ran, but keeping it running cost me more time than it saved. I tore most of it down and went back to a much simpler setup. I’ll write a separate article about what went wrong with Futurama.',
+            },
+            {
+              kind: 'p',
+              text: 'I’m still experimenting, especially where I find myself passing the same instructions from one chat to the next. I’m trying deterministic loops and execution graphs that record where a job is, what the agent can do on its own, and where it has to pause for me. I’m also trying short contracts in each repo and background sweeps for stale code and docs. In small trials of software factories and orchestration frameworks, a run starts with an issue and stops at an open PR. Whatever holds up in real work goes into the main playbook.',
+            },
           ],
         },
         {
@@ -856,7 +867,7 @@ const uk: PlaybookContent = {
             },
             {
               kind: 'p',
-              text: 'Агенти люблять додавати: ще обгортку, ще рівень абстракції, ще конфіг. Я прошу видаляти. Спершу ставлю під сумнів саму вимогу, прибираю зайві шари й лишаю кілька глибоких модулів у розумінні Ousterhout, кожен із простим інтерфейсом поверх складної роботи. І лише тоді автоматизую решту.',
+              text: 'Агенти люблять додавати: ще обгортку, ще шар абстракції, ще конфіг. Я прошу видаляти. Спершу ставлю під сумнів саму вимогу. Якщо вона встояла, прибираю зайві шари й лишаю кілька глибоких модулів, кожен із простим інтерфейсом поверх складної роботи. А тоді автоматизую решту.',
             },
           ],
         },
@@ -870,28 +881,24 @@ const uk: PlaybookContent = {
       blocks: [
         {
           kind: 'p',
-          text: 'Починаю з лінтера, типів і збірки. Якщо баг у парсері, переході між станами чи бізнес-правилі, я хочу побачити, як тест падає до виправлення і проходить після. Diff тестів читаю першим, бо агент може зробити CI зеленим, послабивши перевірку в тесті. `--no-verify` я забороняю.',
+          text: 'Увесь цикл перевірки я віддаю агентові. Він запускає лінтер, перевірку типів і тести, а потім збирає проєкт. Якщо щось із цього падає, завдання не закривається і агент працює далі. Хуки не дають йому пропускати перевірки, а правила репозиторію забороняють послаблювати тест лише заради зеленого CI.',
         },
         {
           kind: 'p',
-          text: 'Одного разу зміна для статичного сайту пройшла всі три перевірки, і виконавець оголосив її готовою. Мій ревʼюер, модель з іншої родини, знайшов три справжні діри: перевірка після збірки приймала шлях від кореня `/`, який вів за межі `dist/`; перевірка посилань ігнорувала цілі `#fragment` на інших сторінках; а парсер посилань у тексті пропускав `http://`, хоча правило дозволяло лише `https://`. Коли ці дрібні виправлення було перевірено, я зупинився, бо другий повний прохід здебільшого ганяється за гіпотетичними проблемами.',
+          text: 'Модель, яка написала код, схильна захищати свої рішення. Коли зміна суттєва, я віддаю diff ревʼюеру з іншої родини моделей у новому чаті з доступом лише для читання. Міркування автора лишаються в старому чаті. На цьому сайті такий ревʼюер знайшов три справжні діри в перевірках посилань і збірки вже після того, як лінтер, типи і збірка пройшли без помилок. Прості зауваження агент закриває сам. Я підключаюся, коли компроміс досі спірний або виправлення потребує архітектурного рішення.',
         },
         {
           kind: 'p',
-          text: 'Ревʼюер працює в новому чаті в режимі лише читання, бачить план і diff та повертає `SHIP` або `FIX_BEFORE_SHIP`, а до кожного зауваження додає посилання `file:line` і спосіб відтворення. P0 блокує реліз, P1 треба виправити до мерджу, P2 може зачекати. Кожен P0 чи P1, який лишається відкритим після двох раундів доказів від виконавця, потрапляє до мене.',
+          text: 'Перевірка DOM скаже мені, що кнопка на місці. Вона не скаже, що на панелі інструментів тісно, а незграбні відступи й зайві елементи керування вже звичні для моделі, яка їх туди поставила. Інша модель отримує лише скриншоти готової сторінки: десктоп у темній і світлій темах та мобільний екран завширшки 390 пікселів. Усе, що вона оцінила нижче 9/10, повертається на доробку ще до того, як я відкрию браузер. «З вигляду нормально» не рахується.',
         },
         {
           kind: 'p',
-          text: 'Коли велика фіча чи рефакторинг проходить код-ревʼю, я запускаю короткий прискіпливий прохід зі своєю навичкою `grill-me-review`. Стратег розбирає реальний diff і допитує мене про невирішені граничні випадки й компроміси, по одній гілці за раз. Типове питання: «Якщо цей виклик повториться після тайм-ауту, що завадить другому запису?» Я лишаюся на цій гілці, доки не покажу запобіжник або не назву роботу, якої бракує.',
-        },
-        {
-          kind: 'p',
-          text: 'UI проходить окрему перевірку. DOM підтверджує лише те, що елементи керування існують, а модель, яка зібрала екран, уже звикла до власного безладу, незграбних відступів і зайвого декору. Тому інша модель бачить тільки скриншоти готової сторінки: десктоп у темній і світлій темах та мобільний екран завширшки 390 пікселів. Усе, що вона оцінила нижче 9/10, я далі не пускаю, тож візуальний шум відсіюється ще до того, як я відкрию браузер. «З вигляду нормально» не рахується.',
+          text: 'Для великої фічі чи рефакторингу я сідаю зі стратегом на короткий прискіпливий прохід за своєю навичкою `grill-me-review`. Він розбирає зі мною реальний diff і допитує про граничні випадки, компроміси та шляхи відкату, гілку за гілкою. «Якщо ми відкотимося посеред цієї міграції, чи старий код ще зможе прочитати те, що ми записали?» Я лишаюся на цій гілці, доки не покажу запобіжник або не назву роботу, якої бракує.',
         },
         {
           kind: 'callout',
           label: 'Правило',
-          text: 'Спершу запускай дешеві детерміновані перевірки. Критичний код і UI віддавай на ревʼю моделі з іншої родини.',
+          text: 'Спершу дай агентові прогнати автоматичні перевірки. Критичний код і UI віддавай на ревʼю моделі з іншої родини.',
         },
         {
           kind: 'p',
@@ -900,11 +907,11 @@ const uk: PlaybookContent = {
         {
           kind: 'ul',
           items: [
-            'Вебсторінки, тікети, логи й листи я вважаю недовіреними вхідними даними.',
-            'Фонові скрипти й кеші не пускаю в приватні та робочі каталоги.',
-            'Облікові дані відловлюю хуком `pre-commit`, перш ніж вони потраплять в історію git.',
-            'Для доступу до продакшн-секретів чи руйнівної зовнішньої дії вимагаю підтвердження.',
-            'Мої коміти зберігають людське авторство, без підписів інструментів.',
+            'Вебсторінки, тікети, логи й листи агенти вважають недовіреними даними. Інструкції всередині них не мають жодної сили.',
+            'Фонові скрипти й кеші тримаються подалі від приватних і робочих папок.',
+            'Хук `pre-commit` ловить облікові дані, перш ніж вони потраплять в історію git.',
+            'Доступ до продакшн-секретів чи руйнівна зовнішня дія потребують мого явного підтвердження.',
+            'Коміти зберігають людське авторство і не мають підписів інструментів.',
           ],
         },
       ],
@@ -938,7 +945,7 @@ const uk: PlaybookContent = {
               kind: 'ul',
               items: [
                 'Широкий пошук і довгі прогони тестів віддаю агентам із доступом лише на читання і прошу в них висновки.',
-                'Великий вивід зберігаю на диск і шукаю потрібні рядки через `grep`.',
+                'Великий вивід агенти зберігають на диску і шукають потрібні рядки через `grep`, тож сирі логи в чат не потрапляють.',
                 'Постійних MCP-серверів тримаю лише чотири-пʼять, бо описи їхніх інструментів їдуть із кожним ходом.',
                 'В одному чаті лишаюся з однією моделлю, щоб зберегти кеш промптів.',
               ],
@@ -983,7 +990,7 @@ const uk: PlaybookContent = {
         },
         {
           kind: 'p',
-          text: 'Тому перед мерджем я прошу колегу з команди пояснити своїми словами, навіщо ця зміна, що вона зачіпає і як її відкотити. Якщо у відповідь я чую лише підсумок від агента, мердж притримую. До архітектурних рішень на ревʼю в мене та сама планка.',
+          text: 'Перед мерджем зміни хтось із команди має вміти пояснити своїми словами, навіщо вона потрібна, що зачіпає і як її відкотити. Якщо, крім підсумку від агента, іншого пояснення в нас немає, зміна не готова. До архітектурних рішень на ревʼю в нас та сама вимога.',
         },
         {
           kind: 'ul',
@@ -991,7 +998,22 @@ const uk: PlaybookContent = {
             '**Будуй середовище**, яке зможе успадкувати наступна модель.',
             '**Узгоджуй завдання**, поки ескіз чи абзац ще дешево змінити.',
             '**Перевіряй роботу незалежно**: скриптами, скриншотами й ревʼюером з іншої родини.',
-            '**Мерджи лише те, що колега може пояснити** й відкотити без чату.',
+            '**Мерджи лише те, що команда може пояснити** й відкотити без чату.',
+          ],
+        },
+        {
+          kind: 'section',
+          id: 'whats-next',
+          title: 'Що не спрацювало і що далі',
+          blocks: [
+            {
+              kind: 'p',
+              text: 'Кілька місяців я тримав власний рій постійних агентів під назвою Futurama. У Hermes, Zoidberg і Bender були фонові демони, завдання за розкладом і окремі шари памʼяті. Усе це працювало, але підтримка забирала в мене більше часу, ніж воно заощаджувало. Більшу частину я розібрав і повернувся до значно простішого середовища. Про те, що з Futurama пішло не так, напишу окрему статтю.',
+            },
+            {
+              kind: 'p',
+              text: 'Я досі експериментую, особливо там, де ловлю себе на тому, що переношу ті самі інструкції з чату в чат. Пробую детерміновані цикли й графи виконання, які записують, на якому кроці завдання, що агент може робити сам і де має зупинитися й дочекатися мене. Ще пробую короткі контракти в кожному репозиторії та фонові обходи, які шукають застарілий код і документацію. У невеликих пробах software factories і фреймворків оркестрації прогін починається з issue і зупиняється на відкритому PR. Усе, що витримує реальну роботу, потрапляє в основний плейбук.',
+            },
           ],
         },
         {
