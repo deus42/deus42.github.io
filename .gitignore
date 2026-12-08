@@ -43,3 +43,7 @@ output/
 .playwright-cli/
 
 *.tsbuildinfo
+
+# Machine-local agent files (portable contract: .agents/project.yaml)
+.agents/project.override.yaml
+**/.hermes-skill-sync.json
