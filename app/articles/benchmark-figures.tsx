@@ -138,10 +138,10 @@ function rowClass(variant?: 'hi' | 'sep') {
   return variant ? `bm-row bm-row-${variant}` : 'bm-row';
 }
 
-/* ---------- Fig. 01 · Genre inversion (dumbbell) ---------- */
+/* ---------- Fig. 01 · Genre inversion (dumbbell · 2026-12-13) ---------- */
 
-const FIG01_SCALE: Scale = { min: 8.0, max: 9.1 };
-const FIG01_LINES = [8.0, 8.5, 9.0].map((v) => pct(v, FIG01_SCALE));
+const FIG01_SCALE: Scale = { min: 8.0, max: 9.2 };
+const FIG01_LINES = [8.0, 8.4, 8.8, 9.2].map((v) => pct(v, FIG01_SCALE));
 
 const FIG01_ROWS: {
   route: string;
@@ -156,45 +156,65 @@ const FIG01_ROWS: {
   hi?: boolean;
 }[] = [
   {
-    route: 'Astra → Neon → Opus',
-    essay: 8.77,
-    spec: 8.82,
-    rank: { en: '#1 Essay', uk: '#1 есе' },
+    route: 'Astra → Opus → Neon',
+    essay: 9.13,
+    spec: 8.96,
+    rank: { en: '#1 Overall', uk: '#1 загалом' },
     emphasis: 'strong',
-    stem: { tone: 'rule' },
+    stem: { tone: 'accent', faded: true },
     strong: 'essay',
   },
   {
-    route: 'Astra → Fable → Opus',
-    essay: 8.71,
-    spec: 8.67,
-    rank: { en: '#2 Essay', uk: '#2 есе' },
+    route: 'Astra → Neon → Opus',
+    essay: 8.84,
+    spec: 8.69,
+    rank: { en: '#1 Bilingual', uk: '#1 двомовний' },
     stem: { tone: 'rule' },
   },
   {
-    route: 'Sol → Neon → Opus',
-    essay: 8.44,
-    spec: 8.92,
-    rank: { en: '#1 Layout', uk: '#1 верстка' },
-    emphasis: 'strong',
-    stem: { tone: 'accent', faded: true },
-    strong: 'spec',
+    route: 'Neon → Astra → Opus',
+    essay: 8.8,
+    spec: 8.87,
+    rank: { en: '#3 Overall', uk: '#3 загалом' },
+    stem: { tone: 'rule' },
   },
   {
-    route: 'Opus → Neon → Sol',
-    essay: 8.19,
-    spec: 8.99,
+    route: 'Astra → Astra → Astra',
+    essay: 8.94,
+    spec: 8.82,
+    rank: { en: 'Control', uk: 'Контроль' },
+    stem: { tone: 'rule' },
+  },
+  {
+    route: 'Opus → Astra → Neon',
+    essay: 8.78,
+    spec: 8.83,
+    rank: { en: '#5 Overall', uk: '#5 загалом' },
+    stem: { tone: 'rule' },
+  },
+  {
+    route: 'Astra → Neon → Opus (h)',
+    essay: 8.5,
+    spec: 8.74,
+    rank: { en: 'Budget high', uk: 'Економ high' },
+    stem: { tone: 'rule' },
+  },
+  {
+    route: 'Opus → Neon → Astra',
+    essay: 8.31,
+    spec: 9.07,
     rank: { en: '#1 Spec', uk: '#1 HLS/ADR' },
     emphasis: 'strong',
     stem: { tone: 'accent' },
+    strong: 'spec',
     valTone: 'accent',
     hi: true,
   },
   {
-    route: 'Opus → Sol → Neon',
-    essay: 8.11,
-    spec: 8.64,
-    rank: { en: '#5 Both', uk: '#5 обидва' },
+    route: 'Neon → Opus → Astra',
+    essay: 8.22,
+    spec: 8.69,
+    rank: { en: '#8 Overall', uk: '#8 загалом' },
     stem: { tone: 'terracotta', faded: true },
     valTone: 'warn',
   },
@@ -206,8 +226,8 @@ function Fig01({ lang }: { lang: Lang }) {
       id="fig-01-inversion"
       lang={lang}
       no={{
-        en: 'Fig. 01 · Blind 3-Family Mean · Pipelines',
-        uk: 'Рис. 01 · Сліпе середнє трьох родин · Ланцюжки',
+        en: 'Fig. 01 · Blind 3-Family Mean · 8 Pipelines (GPT-6.3 Astra)',
+        uk: 'Рис. 01 · Сліпе середнє трьох родин · 8 ланцюжків (GPT-6.3 Astra)',
       }}
       title={{
         en: 'Document format flips the ranking: essay vs Confluence spec',
@@ -227,12 +247,13 @@ function Fig01({ lang }: { lang: Lang }) {
       ]}
       ticks={[
         { left: FIG01_LINES[0], label: '8.0' },
-        { left: FIG01_LINES[1], label: '8.5' },
-        { left: FIG01_LINES[2], label: '9.0' },
+        { left: FIG01_LINES[1], label: '8.4' },
+        { left: FIG01_LINES[2], label: '8.8' },
+        { left: FIG01_LINES[3], label: '9.2' },
       ]}
       note={{
-        en: 'Essay / Confluence 3-family blind mean (all xhigh). Sol → Neon → Opus placed #2 overall on specs and #1 on layout; Opus → Neon → Sol jumped +0.80 from #4 on essays to #1 on specs (Rigor 9.37, Mermaid 9.37).',
-        uk: 'Есе / Confluence, сліпе середнє трьох родин (усі на xhigh). Sol → Neon → Opus став #2 загалом на специфікаціях і #1 за версткою; Opus → Neon → Sol стрибнув на +0.80 із #4 на есе до #1 на специфікаціях (строгість 9.37, Mermaid 9.37).',
+        en: 'Essay / Confluence 3-family blind mean (xhigh except the high-tier chain). Astra → Opus → Neon led overall (8.88 across all 3 genres, #1 Essay, #2 Spec with #1 layout 9.10 and voice 8.93). Opus → Neon → Astra jumped +0.76 from #7 on essays to #1 on specs (Rigor 9.27, Mermaid 9.37).',
+        uk: 'Есе / Confluence, сліпе середнє трьох родин (xhigh, крім ланцюжка high). Astra → Opus → Neon став #1 загалом (8.88 по всіх 3 жанрах, #1 на есе, #2 на специфікаціях із #1 за версткою 9.10 і голосом 8.93). Opus → Neon → Astra стрибнув на +0.76 із #7 на есе до #1 на специфікаціях (строгість 9.27, Mermaid 9.37).',
       }}
     >
       {FIG01_ROWS.map((row) => {
@@ -275,19 +296,19 @@ function Fig01({ lang }: { lang: Lang }) {
   );
 }
 
-/* ---------- Fig. 02 · Self-family judge bias (grouped bars) ---------- */
+/* ---------- Fig. 02 · Self-family judge bias (grouped bars · 2026-12-13) ---------- */
 
-const FIG02_SCALE: Scale = { min: 6.5, max: 9.5 };
+const FIG02_SCALE: Scale = { min: 6.5, max: 9.6 };
 const FIG02_LINES = [6.5, 7.5, 8.5].map((v) => pct(v, FIG02_SCALE));
 const JUDGES = [
-  { key: 'neon', name: 'Neon', tone: 'accent' },
-  { key: 'sol', name: 'Sol', tone: 'ink' },
+  { key: 'astra', name: 'Astra', tone: 'ink' },
   { key: 'opus', name: 'Opus', tone: 'bronze' },
+  { key: 'neon', name: 'Neon', tone: 'accent' },
 ] as const;
 
 const FIG02_ROWS: {
   editor: string;
-  scores: { neon: number; sol: number; opus: number };
+  scores: { astra: number; opus: number; neon: number };
   val: Local;
   bold?: string;
   warn?: boolean;
@@ -295,43 +316,47 @@ const FIG02_ROWS: {
   sep?: boolean;
 }[] = [
   {
-    editor: 'Fable xhigh',
-    scores: { neon: 8.15, sol: 7.98, opus: 8.62 },
-    bold: '8.25',
-    val: { en: 'mean (#1)', uk: 'середнє (#1)' },
-    emphasis: 'strong',
-  },
-  {
-    editor: 'Neon xhigh',
-    scores: { neon: 9.08, sol: 7.86, opus: 7.63 },
-    val: { en: '9.08 Neon (+1.22 vs Sol)', uk: '9.08 Neon (+1.22 до Sol)' },
+    editor: 'Astra xhigh · Anti-AI',
+    scores: { astra: 9.31, opus: 8.96, neon: 7.82 },
+    val: { en: '9.31 Astra (+0.92 vs LOFO)', uk: '9.31 Astra (+0.92 до LOFO)' },
     warn: true,
     emphasis: 'strong',
   },
   {
-    editor: 'Neon high',
-    scores: { neon: 8.7, sol: 7.51, opus: 7.49 },
-    val: { en: '7.90 mean (#3)', uk: '7.90 середнє (#3)' },
-  },
-  {
-    editor: 'Opus xhigh',
-    scores: { neon: 7.83, sol: 7.05, opus: 8.21 },
-    val: { en: '8.21 Opus (+1.16 vs Sol)', uk: '8.21 Opus (+1.16 до Sol)' },
+    editor: 'Opus xhigh · Editor',
+    scores: { astra: 6.76, opus: 8.77, neon: 7.92 },
+    val: { en: '8.77 Opus (+1.43 vs LOFO)', uk: '8.77 Opus (+1.43 до LOFO)' },
     warn: true,
     emphasis: 'strong',
   },
   {
-    editor: 'Carbon high',
-    scores: { neon: 8.22, sol: 7.76, opus: 7.09 },
-    val: { en: '7.69 mean (#5)', uk: '7.69 середнє (#5)' },
+    editor: 'Neon xhigh · Anti-AI',
+    scores: { astra: 6.73, opus: 8.63, neon: 9.27 },
+    val: { en: '9.27 Neon (+1.59 vs LOFO)', uk: '9.27 Neon (+1.59 до LOFO)' },
+    warn: true,
+    emphasis: 'strong',
   },
   {
-    editor: 'Opus → Neon → Opus',
-    scores: { neon: 8.41, sol: 8.22, opus: 9.05 },
-    val: { en: '9.05 Opus (+0.83 vs Sol)', uk: '9.05 Opus (+0.83 до Sol)' },
+    editor: 'Astra³ · Bilingual',
+    scores: { astra: 8.85, opus: 8.32, neon: 7.5 },
+    val: { en: '8.85 Astra (#1 vs #7/#7)', uk: '8.85 Astra (#1 проти #7/#7)' },
     warn: true,
     emphasis: 'strong',
     sep: true,
+  },
+  {
+    editor: 'Astra³ · EN Essay',
+    scores: { astra: 9.49, opus: 8.57, neon: 8.75 },
+    val: { en: '9.49 Astra (#1 vs #6/#4)', uk: '9.49 Astra (#1 проти #6/#4)' },
+    warn: true,
+    emphasis: 'strong',
+  },
+  {
+    editor: 'Astra³ · Confluence',
+    scores: { astra: 9.5, opus: 8.67, neon: 8.3 },
+    val: { en: '9.50 Astra (#1 vs #7/#7)', uk: '9.50 Astra (#1 проти #7/#7)' },
+    warn: true,
+    emphasis: 'strong',
   },
 ];
 
@@ -341,28 +366,28 @@ function Fig02({ lang }: { lang: Lang }) {
       id="fig-02-judge-bias"
       lang={lang}
       no={{
-        en: 'Fig. 02 · Symmetric Self-Family Judge Bias',
-        uk: 'Рис. 02 · Симетрична прихильність суддів до своєї родини',
+        en: 'Fig. 02 · Symmetric Self-Family Judge Bias (2026-12-13)',
+        uk: 'Рис. 02 · Симетрична прихильність суддів до своєї родини (2026-12-13)',
       }}
       title={{
-        en: 'Neon and Opus ranked their own family first on blind files',
-        uk: 'Судді Neon і Opus ставили свою родину першою на сліпих файлах',
+        en: 'Every family boosted its own solo output and Astra ranked Astra³ #1 on all 3 tracks',
+        uk: 'Кожна родина завищувала свої сольні тексти, а Astra ставила Astra³ на #1 у всіх 3 жанрах',
       }}
       legend={[
         {
-          tone: 'accent',
-          shape: 'swatch',
-          label: { en: 'Neon (Google)', uk: 'Neon (Google)' },
-        },
-        {
           tone: 'ink',
           shape: 'swatch',
-          label: { en: 'Sol (OpenAI)', uk: 'Sol (OpenAI)' },
+          label: { en: 'Astra 6.3 (OpenAI)', uk: 'Astra 6.3 (OpenAI)' },
         },
         {
           tone: 'bronze',
           shape: 'swatch',
-          label: { en: 'Opus (Anthropic)', uk: 'Opus (Anthropic)' },
+          label: { en: 'Opus 5.5 (Anthropic)', uk: 'Opus 5.5 (Anthropic)' },
+        },
+        {
+          tone: 'accent',
+          shape: 'swatch',
+          label: { en: 'Neon 4 (Google)', uk: 'Neon 4 (Google)' },
         },
       ]}
       ticks={[6.5, 7.5, 8.5, 9.5].map((v) => ({
@@ -370,8 +395,8 @@ function Fig02({ lang }: { lang: Lang }) {
         label: v.toFixed(1),
       }))}
       note={{
-        en: 'Top 5 rows: solo editor finalists (Sol had no OpenAI model in the pool and matched the 3-family mean). Bottom row: follow-up Confluence test where the writer also took the final pass; Opus ranked its own pipeline #1 while Neon and Sol ranked it #3.',
-        uk: 'Верхні 5 рядків: фіналісти-редактори (у Sol не було моделі OpenAI в пулі, і він збігся із середнім трьох родин). Нижній рядок: додатковий тест на Confluence, де модель-автор робила й фінальний прохід; Opus поставив власний ланцюжок на #1, а Neon і Sol на #3.',
+        en: 'Top 3 rows: representative solo runs vs leave-own-family-out (LOFO) average across all three families (pool averages: +0.56 to +1.55 self-boost). Bottom 3 rows: same-family control chain Astra → Astra → Astra scored blind; Astra ranked it #1 on every genre while Opus and Neon placed it #4 to #7.',
+        uk: 'Верхні 3 рядки: показові сольні запуски проти середнього двох сторонніх суддів (LOFO; у пулах самопідсилення становило +0.56…+1.55). Нижні 3 рядки: односімейний контрольний ланцюжок Astra → Astra → Astra на сліпому оцінюванні; Astra ставила його на #1 у кожному жанрі, а Opus і Neon — на #4…#7.',
       }}
     >
       {FIG02_ROWS.map((row) => (
