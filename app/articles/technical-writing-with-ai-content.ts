@@ -134,7 +134,7 @@ const en: PlaybookContent = {
       "blocks": [
         {
           "kind": "p",
-          "text": "On December 2–3, 2026, I ran 85 isolated chats across six OpenAI, Anthropic, and Google models at high and xhigh. Neon alone scored the solo roles, while all three families judged the pipelines. On December 13, I ran 101 more with GPT-6.3 Astra, Claude Opus 5.5, and Gemini 4 Neon, and all three scored every set blind. A cryptographic shuffle gave each file a different position for each judge, automated checks screened for identity leaks and Mermaid 10+ syntax errors, and I verified token counts against local logs. The table shows three-judge means at medium / high / xhigh."
+          "text": "On December 2–3, 2026, I ran 85 isolated chats across six OpenAI, Anthropic, and Google models at high and xhigh, testing bilingual site copy, an English technical essay, and Confluence specs with Mermaid diagrams. Neon alone scored the solo roles, while all three families judged the pipelines. On December 13, I ran 101 more with GPT-6.3 Astra, Claude Opus 5.5, and Gemini 4 Neon, and all three scored every set blind. A cryptographic shuffle gave each file a different position for each judge, automated checks screened for identity leaks and Mermaid 10+ syntax errors, and I verified token counts against local logs. The table shows three-judge means at medium / high / xhigh."
         },
         {
           "kind": "table",
@@ -170,7 +170,7 @@ const en: PlaybookContent = {
           "kind": "ul",
           "items": [
             "In the first test, GPT-6.2 Sol and GPT-6.2 Astra led on drafts (9.09–9.10) but fell to 6.13–7.36 on editing and Anti-AI review, flagging lines like my own *Де моя дисципліна досі кульгає* (“where my discipline still limps”) as “staged humility.” GPT-6.3 Astra won all three roles, even with each model’s own family excluded from judging, on roughly a fifth of 6.2 Astra’s solo tokens. It peaked at high for drafts and edits and at xhigh for review.",
-            "In the first test, Opus scored far lower on Anti-AI review at high than at xhigh. Opus 5.5 at high matched xhigh with over 40% fewer fresh (uncached) tokens and three-quarters fewer output tokens. Both Opus and Neon fell sharply at medium.",
+            "In the first test, Opus scored far lower on Anti-AI review at high than at xhigh. In the December 13 run, Opus 5.5 at high matched xhigh with over 40% fewer fresh (uncached) tokens and three-quarters fewer output tokens. Both Opus and Neon fell sharply at medium.",
             "On the bilingual draft, Astra at xhigh trailed Astra at high. All three judges caught it softening “a human on the team” into *Хтось із команди* (“someone on the team”), and Opus and Neon also noted it chopped the opening into short, clipped sentences.",
             "Self-review and single-family chains still trailed the best cross-family pipelines: Fable reviewing its own edit in the first test, and Astra doing all three jobs (Astra³) in the second."
           ]
@@ -201,7 +201,7 @@ const en: PlaybookContent = {
         },
         {
           "kind": "p",
-          "text": "Even on anonymous files, each family rated its own solo work half a point to just over a point and a half above the other judges’ average. Full pipelines showed the same bias. Astra ranked its own Astra³ chain first in every genre, while Opus and Neon placed it fourth to seventh out of eight. On the Confluence spec, Neon spotted an orphaned Redis node in Astra³’s Mermaid diagram, and Opus found no calculation showing that source lag, approval lifetime, and clock skew fit within the 60-second suspension SLA."
+          "text": "Even on anonymous files, each family scored its own solo work well above the other judges’ average. Full pipelines showed the same bias. Astra ranked its own Astra³ chain first in every genre, while Opus and Neon placed it fourth to seventh out of eight. On the Confluence spec, Neon spotted an orphaned Redis node in Astra³’s Mermaid diagram, and Opus found no calculation showing that source lag, approval lifetime, and clock skew fit within the 60-second suspension SLA."
         },
         {
           "kind": "p",
@@ -321,7 +321,7 @@ const en: PlaybookContent = {
             [
               "One text published in English and Ukrainian",
               "Astra → Opus → Neon for English, then Fable adapts it into Ukrainian and Opus checks parity",
-              "Draft both languages together with Astra → Neon (Ukrainian word list) → Opus or Astra → Opus → Neon"
+              "If you skip Fable and run one pass across both languages: Astra → Neon (Ukrainian word list) → Opus, or Astra → Opus → Neon"
             ],
             [
               "Standalone Ukrainian copy",
@@ -479,7 +479,7 @@ const uk: PlaybookContent = {
       "blocks": [
         {
           "kind": "p",
-          "text": "2–3 грудня 2026 року я запустив 85 ізольованих чатів із шістьма моделями OpenAI, Anthropic і Google на рівнях high і xhigh. Сольні ролі оцінював лише Neon, а ланцюжки судили всі три родини. 13 грудня я запустив ще 101 чат із GPT-6.3 Astra, Claude Opus 5.5 і Gemini 4 Neon, і всі три наосліп оцінювали кожен набір. Криптографічне перемішування ставило кожен файл на іншу позицію для кожного судді, автоматичні перевірки шукали сліди, які видають модель, і синтаксичні помилки Mermaid 10+, а кількість токенів я звірив із локальними логами. У таблиці наведено середні оцінки трьох суддів на medium / high / xhigh."
+          "text": "2–3 грудня 2026 року я запустив 85 ізольованих чатів із шістьма моделями OpenAI, Anthropic і Google на рівнях high і xhigh, перевіряючи двомовні тексти для сайту, англійське технічне есе та специфікації Confluence з діаграмами Mermaid. Сольні ролі оцінював лише Neon, а ланцюжки судили всі три родини. 13 грудня я запустив ще 101 чат із GPT-6.3 Astra, Claude Opus 5.5 і Gemini 4 Neon, і всі три наосліп оцінювали кожен набір. Криптографічне перемішування ставило кожен файл на іншу позицію для кожного судді, автоматичні перевірки шукали сліди, які видають модель, і синтаксичні помилки Mermaid 10+, а кількість токенів я звірив із локальними логами. У таблиці наведено середні оцінки трьох суддів на medium / high / xhigh."
         },
         {
           "kind": "table",
@@ -515,7 +515,7 @@ const uk: PlaybookContent = {
           "kind": "ul",
           "items": [
             "У першому тесті GPT-6.2 Sol і GPT-6.2 Astra лідирували в чернетках (9.09–9.10), але в редагуванні й Anti-AI ревʼю впали до 6.13–7.36 і позначали як «показну скромність» рядки на кшталт мого власного *Де моя дисципліна досі кульгає*. GPT-6.3 Astra виграв усі три ролі, навіть якщо для кожної моделі не рахувати оцінок її власної родини, і витратив приблизно пʼяту частину сольних токенів 6.2 Astra. Пік у чернетках і редагуванні припав на high, а в ревʼю на xhigh.",
-            "У першому тесті Opus на high отримав за Anti-AI ревʼю значно нижчу оцінку, ніж на xhigh. Opus 5.5 на high зрівнявся з xhigh, витративши більш ніж на 40% менше свіжих (некешованих) токенів і на три чверті менше вихідних. На medium і Opus, і Neon різко просіли.",
+            "У першому тесті Opus на high отримав за Anti-AI ревʼю значно нижчу оцінку, ніж на xhigh. У запуску 13 грудня Opus 5.5 на high зрівнявся з xhigh, витративши більш ніж на 40% менше свіжих (некешованих) токенів і на три чверті менше вихідних. На medium і Opus, і Neon різко просіли.",
             "На двомовній чернетці Astra на xhigh поступився Astra на high. Усі три судді помітили, як він помʼякшив «a human on the team» до *Хтось із команди*, а Opus і Neon також зауважили, що він порубав вступ на короткі уривчасті речення.",
             "Самоперевірка й ланцюжки однієї родини все одно відставали від найкращих ланцюжків із різних родин: у першому тесті це Fable, який перевіряв власну редактуру, а в другому Astra в усіх трьох ролях (Astra³)."
           ]
@@ -546,7 +546,7 @@ const uk: PlaybookContent = {
         },
         {
           "kind": "p",
-          "text": "Навіть на анонімних файлах кожна родина оцінювала власну сольну роботу вище за середнє інших суддів: від пів бала до трохи більш ніж півтора. Повні ланцюжки показали ту саму упередженість. Astra поставив власний ланцюжок Astra³ на перше місце в кожному жанрі, тоді як Opus і Neon ставили його на місця від четвертого до сьомого з восьми. На специфікації для Confluence Neon помітив осиротілий вузол Redis у Mermaid-діаграмі Astra³, а Opus не знайшов розрахунку, який показав би, що відставання джерела, час життя схвалення й розбіжність годинників вкладаються в 60-секундний SLA на призупинення."
+          "text": "Навіть на анонімних файлах кожна родина оцінювала власну сольну роботу відчутно вище за середнє інших суддів. Повні ланцюжки показали ту саму упередженість. Astra поставив власний ланцюжок Astra³ на перше місце в кожному жанрі, тоді як Opus і Neon ставили його на місця від четвертого до сьомого з восьми. На специфікації для Confluence Neon помітив осиротілий вузол Redis у Mermaid-діаграмі Astra³, а Opus не знайшов розрахунку, який показав би, що відставання джерела, час життя схвалення й розбіжність годинників вкладаються в 60-секундний SLA на призупинення."
         },
         {
           "kind": "p",
@@ -666,7 +666,7 @@ const uk: PlaybookContent = {
             [
               "Один текст, що виходить англійською й українською",
               "Astra → Opus → Neon для англійської, далі Fable адаптує текст українською, а Opus перевіряє паритет",
-              "Обидві мови разом через Astra → Neon (список українських слів) → Opus або Astra → Opus → Neon"
+              "Якщо без Fable й одним проходом на обидві мови: Astra → Neon (список українських слів) → Opus або Astra → Opus → Neon"
             ],
             [
               "Окремий український текст",
