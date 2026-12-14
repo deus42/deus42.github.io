@@ -122,6 +122,11 @@ const en: HomeContent = {
   spec: [
     { term: 'Career', value: 'Since 2006' },
     {
+      term: 'Focus',
+      value:
+        'Leading enterprise architecture transformations and major product launches',
+    },
+    {
       term: 'GitHub',
       value: 'github.com/deus42',
       href: URLS.github,
@@ -309,6 +314,11 @@ const uk: HomeContent = {
   heroAlt: 'Бетонні гвинтові сходи з видом на Адріатичне море',
   spec: [
     { term: 'Карʼєра', value: 'З 2006 року' },
+    {
+      term: 'Фокус',
+      value:
+        'Трансформація корпоративної архітектури та запуски великих продуктів',
+    },
     {
       term: 'GitHub',
       value: 'github.com/deus42',

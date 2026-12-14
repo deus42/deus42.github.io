@@ -239,15 +239,15 @@ button:focus-visible {
   gap: 24px;
 }
 
-/* OG · Open Swiss Monogram: fixed hit target, identical in both languages */
+/* DEUS · Swiss Geometric Wordmark: fixed hit target, identical in both languages */
 .brand-mark {
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: flex-start;
-  min-width: 48px;
+  min-width: 78px;
   height: 36px;
-  margin-left: -2px;
+  margin-left: -1px;
   color: var(--ink);
   transition: opacity 0.15s ease;
 }
@@ -349,13 +349,20 @@ button:focus-visible {
 
 .spec-strip {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: clamp(40px, 5vw, 64px) 0 0;
   border-top: 1px solid var(--rule);
 }
 
-.pb-hero .spec-strip {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.hero .spec-strip {
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.85fr) minmax(
+      0,
+      0.85fr
+    ) minmax(0, 0.72fr);
+}
+
+.hero .spec-strip dd {
+  text-wrap: balance;
 }
 
 .spec-strip > div {
@@ -909,8 +916,7 @@ button:focus-visible {
 }
 
 .home-article-title a {
-  display: inline-flex;
-  align-items: baseline;
+  display: inline;
   color: var(--ink);
   transition: color 0.15s ease;
 }
@@ -1109,7 +1115,7 @@ button:focus-visible {
   }
 
   .spec-strip,
-  .pb-hero .spec-strip {
+  .hero .spec-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1366,8 +1372,7 @@ button:focus-visible {
 }
 
 .ar-title a {
-  display: inline-flex;
-  align-items: baseline;
+  display: inline;
   transition: color 0.15s ease;
 }
 
@@ -1704,6 +1709,22 @@ button:focus-visible {
   overflow-x: auto;
   border-top: 1.5px solid var(--accent);
   overscroll-behavior-x: contain;
+  /* Scroll cue without JS: paper covers sit on the content (local) and hide
+     the edge shadows (scroll) until the table can actually scroll that way. */
+  background:
+    linear-gradient(to right, var(--paper) 30%, transparent) left / 36px 100%
+      no-repeat,
+    linear-gradient(to left, var(--paper) 30%, transparent) right / 36px 100%
+      no-repeat,
+    radial-gradient(farthest-side at 0 50%, rgba(20, 20, 19, 0.18), transparent)
+      left / 16px 100% no-repeat,
+    radial-gradient(
+        farthest-side at 100% 50%,
+        rgba(20, 20, 19, 0.18),
+        transparent
+      )
+      right / 16px 100% no-repeat;
+  background-attachment: local, local, scroll, scroll;
 }
 
 .pb-table-wrap:focus-visible {
@@ -2805,6 +2826,20 @@ button:focus-visible {
   .pb-h3 {
     gap: 12px;
   }
+
+  /* Narrow phones: let the next column peek in so horizontal scroll is obvious. */
+  .pb-table-4 {
+    min-width: 560px;
+  }
+
+  .pb-table th,
+  .pb-table td {
+    padding: 12px 14px;
+  }
+
+  .pb-table tbody th {
+    width: auto;
+  }
 }
 
 /* Header stays on one row across desktop and phones; only narrow screens tighten gap. */
@@ -2825,6 +2860,56 @@ button:focus-visible {
   }
 }
 
+/* Small phones: tighter gutter, mark and nav so the header never overflows. */
+@media (max-width: 390px) {
+  :root {
+    --gutter: 16px;
+  }
+
+  .header-inner {
+    gap: 10px;
+  }
+
+  .brand-mark {
+    min-width: 64px;
+  }
+
+  .brand-mark svg {
+    width: 64px;
+    height: auto;
+  }
+
+  .site-header nav {
+    gap: 11px;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 350px) {
+  :root {
+    --gutter: 14px;
+  }
+
+  .header-inner {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    min-width: 54px;
+  }
+
+  .brand-mark svg {
+    width: 54px;
+    height: auto;
+  }
+
+  .site-header nav {
+    gap: 7px;
+    font-size: 11.5px;
+    letter-spacing: -0.01em;
+  }
+}
+
 @media print {
   .pb-rail,
   .lang-toggle {
@@ -2837,6 +2922,7 @@ button:focus-visible {
 
   .pb-table-wrap {
     overflow: visible;
+    background: none;
   }
 
   .pb-snapshot,

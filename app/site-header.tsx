@@ -34,43 +34,48 @@ const COPY = {
 const LANG_LABEL: Record<Lang, string> = { en: 'EN', uk: 'UA' };
 const LANGS: readonly Lang[] = ['en', 'uk'];
 
-/** OG · Open Swiss Monogram: paired geometric O and open G with a deep-pine crossbar. */
+/** DEUS · Swiss Geometric Wordmark: open geometric letterforms with a deep-pine E crossbar. */
 function BrandMark() {
   return (
     <svg
-      width="44"
-      height="28"
-      viewBox="0 0 55 36"
+      width="78"
+      height="22"
+      viewBox="0 0 106 30"
+      fill="none"
       aria-hidden="true"
       focusable="false"
     >
-      <circle
-        cx="14.2"
-        cy="18"
-        r="10.6"
-        fill="none"
+      <path
+        d="M2 5H10.5C17 5 21.5 9.2 21.5 15C21.5 20.8 17 25 10.5 25H2V5Z"
         stroke="currentColor"
-        strokeWidth="2.4"
+        strokeWidth="2.3"
+        strokeLinejoin="miter"
       />
-      <g transform="translate(23.8 0)">
-        <path
-          d="M27.2 11.4C25 8.1 21.6 6.2 17.7 6.2C11.2 6.2 6.2 11.4 6.2 18C6.2 24.6 11.2 29.8 17.7 29.8C23.5 29.8 27.8 26.1 28.4 20.4V17.4H17.6V19.6H25.9C25.3 24.4 22 27.4 17.7 27.4C12.5 27.4 8.7 23.3 8.7 18C8.7 12.7 12.5 8.6 17.7 8.6C20.9 8.6 23.6 10.1 25.3 12.7L27.2 11.4Z"
-          fill="currentColor"
-        />
-        <rect
-          className="brand-accent"
-          x="17.6"
-          y="17.4"
-          width="3.5"
-          height="2.2"
-          fill="#2c4a3e"
-        />
-      </g>
+      <path d="M46 5H30.5V25H46" stroke="currentColor" strokeWidth="2.3" />
+      <rect
+        className="brand-accent"
+        x="30.5"
+        y="13.85"
+        width="12.5"
+        height="2.3"
+        fill="#2c4a3e"
+      />
+      <path
+        d="M55.5 5V17.2C55.5 21.8 58.9 25 64 25C69.1 25 72.5 21.8 72.5 17.2V5"
+        stroke="currentColor"
+        strokeWidth="2.3"
+      />
+      <path
+        d="M98.5 9.3C97.1 6.6 94.3 5 90.6 5C85.7 5 82.4 7.5 82.4 10.7C82.4 13.7 84.9 14.9 90.2 15.6C95.8 16.3 99.4 17.8 99.4 20.9C99.4 23.8 96 25.5 91.2 25.5C86.7 25.5 83.4 23.7 81.8 20.8"
+        stroke="currentColor"
+        strokeWidth="2.3"
+        strokeLinecap="square"
+      />
     </svg>
   );
 }
 
-/** One header for every route: G2 mark on the left, main navigation on the right. */
+/** One header for every route: DEUS mark on the left, main navigation on the right. */
 export function SiteHeader({
   lang,
   section,
