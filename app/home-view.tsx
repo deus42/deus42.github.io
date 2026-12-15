@@ -1,5 +1,6 @@
 /* oxlint-disable nextjs/no-html-link-for-pages -- static export: cross-page links are plain full-document loads */
 
+import { ArticleTitleLink } from './articles/article-title';
 import { ARTICLES } from './articles/articles-registry';
 import { home, type Product } from './home-content';
 import { SiteFooter, SiteHeader } from './site-header';
@@ -266,13 +267,8 @@ export function HomeView({ lang }: { lang: Lang }) {
                     </time>
                     <span>{articles.minutes(article.minutes[lang])}</span>
                   </p>
-                  <h3 className="home-article-title">
-                    <a href={article.route[lang]} lang={article.titleLang}>
-                      {article.title[lang]}
-                      <span className="ar-arrow" aria-hidden="true">
-                        →
-                      </span>
-                    </a>
+                  <h3 className="home-article-title" lang={article.titleLang}>
+                    <ArticleTitleLink article={article} lang={lang} />
                   </h3>
                   <p className="home-article-excerpt">
                     {article.excerpt[lang]}

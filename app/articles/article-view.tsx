@@ -18,6 +18,7 @@ import {
   type ArticleBlock,
   type ArticleContent,
 } from './article-content-types';
+import { headingText } from './article-title';
 import type { ArticleEntry } from './articles-registry';
 import { BenchmarkFigure } from './benchmark-figures';
 
@@ -146,7 +147,7 @@ function BlockView({
     case 'snapshot':
       return (
         <aside className="pb-snapshot" aria-label={block.title}>
-          <p className="pb-snapshot-title">{block.title}</p>
+          <p className="pb-snapshot-title">{headingText(block.title)}</p>
           <p className="pb-snapshot-note">{block.note}</p>
           <dl className="pb-snapshot-grid">
             {block.items.map((item, idx) => (
@@ -177,7 +178,7 @@ function BlockView({
             {block.index ? (
               <span className="pb-h3-index">{block.index}</span>
             ) : null}
-            <span>{block.title}</span>
+            <span>{headingText(block.title)}</span>
           </h3>
           {block.blocks.map((child, i) => (
             <BlockView
@@ -284,7 +285,7 @@ export function ArticleView({
       <main id="main">
         <section className="pb-hero frame" id="top" aria-labelledby="pb-title">
           <h1 id="pb-title" lang={article.titleLang}>
-            {content.title}
+            {headingText(content.title)}
           </h1>
           <dl className="spec-strip">
             <div>
@@ -364,7 +365,7 @@ export function ArticleView({
                 ))}
                 <h2 className="pb-h2" id={`${chapter.id}-title`}>
                   <span className="pb-h2-index">{chapter.index}</span>
-                  <span>{chapter.title}</span>
+                  <span>{headingText(chapter.title)}</span>
                 </h2>
                 {chapter.blocks.map((block, i) => (
                   <BlockView

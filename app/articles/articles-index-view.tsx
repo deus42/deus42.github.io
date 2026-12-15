@@ -2,6 +2,7 @@
 
 import { SiteFooter, SiteHeader } from '../site-header';
 import { ROUTES, type Lang } from '../site-metadata';
+import { ArticleTitleLink } from './article-title';
 import { ARTICLES } from './articles-registry';
 
 const COPY = {
@@ -54,13 +55,12 @@ export function ArticlesIndexView({ lang }: { lang: Lang }) {
                     </time>
                     <span>{t.minutes(article.minutes[lang])}</span>
                   </p>
-                  <h2 className="ar-title" id={`${article.slug}-title`}>
-                    <a href={article.route[lang]} lang={article.titleLang}>
-                      {article.title[lang]}
-                      <span className="ar-arrow" aria-hidden="true">
-                        →
-                      </span>
-                    </a>
+                  <h2
+                    className="ar-title"
+                    lang={article.titleLang}
+                    id={`${article.slug}-title`}
+                  >
+                    <ArticleTitleLink article={article} lang={lang} />
                   </h2>
                   <p className="ar-excerpt">{article.excerpt[lang]}</p>
                 </article>

@@ -8,11 +8,10 @@ const newsreader = Newsreader({
   display: 'swap',
 });
 
-// Newsreader ships Latin only; Literata (same optical-size lineage) carries
-// Cyrillic text so Ukrainian pages keep an editorial serif voice.
+// Ukrainian titles and leads use Literata even for Latin product names.
 const literata = Literata({
   variable: '--font-serif-cyrillic',
-  subsets: ['cyrillic'],
+  subsets: ['latin', 'cyrillic'],
   style: ['normal', 'italic'],
   weight: ['400', '500'],
   display: 'swap',

@@ -80,7 +80,7 @@ function Plate({
           {ticks.map((tick) => {
             const cls = [
               tick.gate ? 'bm-axis-gate' : '',
-              tick.left >= 98 ? 'bm-axis-end' : '',
+              tick.left >= 95 ? 'bm-axis-end' : '',
             ]
               .filter(Boolean)
               .join(' ');

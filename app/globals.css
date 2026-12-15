@@ -53,6 +53,8 @@
   --mono:
     var(--font-plex, ui-monospace), ui-monospace, 'SF Mono', Menlo, monospace;
 
+  --caption-size: 11.5px;
+  --caption-tracking: 0.045em;
   --frame: 1120px;
   --gutter: clamp(20px, 5vw, 48px);
   --header: 72px;
@@ -176,6 +178,43 @@ button:focus-visible {
 
 /* ---------- Shared type ---------- */
 
+/* Use one serif across both alphabets in Ukrainian titles and leads. */
+:is(
+  .hero h1,
+  .hero-lead,
+  .layer-title,
+  .home-article-title,
+  .ar-hero h1,
+  .ar-lead,
+  .ar-title,
+  .pb-hero h1,
+  .pb-h2,
+  .pb-h3,
+  .pb-snapshot-title,
+  .bm-fig-title,
+  .ac-zone-invariant,
+  .contact-title
+):lang(uk) {
+  font-family: 'Literata', var(--serif);
+}
+
+.hero-lead,
+.ar-lead,
+.home-article-title,
+.ar-title,
+.pb-h3,
+.bm-fig-title {
+  text-wrap: balance;
+}
+
+.plate-text,
+.layer-text,
+.bm-fig-note,
+.home-article-excerpt,
+.ar-excerpt {
+  text-wrap: pretty;
+}
+
 .eyebrow,
 .chapter-index,
 .spec-strip dt,
@@ -184,10 +223,10 @@ button:focus-visible {
 .copy-status,
 .colophon {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: var(--caption-size);
   font-weight: 400;
   line-height: 1.5;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--caption-tracking);
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -324,6 +363,7 @@ button:focus-visible {
 }
 
 .hero-lead em {
+  white-space: nowrap;
   font-style: italic;
   color: var(--ink);
 }
@@ -429,7 +469,7 @@ button:focus-visible {
 /* ---------- 01 / Products ---------- */
 
 .chapter-wide {
-  padding-block: var(--chapter-pad);
+  padding-block: min(96px, var(--chapter-pad)) var(--chapter-pad);
   border-top: 1px solid var(--rule);
 }
 
@@ -524,9 +564,9 @@ button:focus-visible {
   row-gap: 4px;
   margin: 16px 0 0;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: var(--caption-size);
   line-height: 1.5;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--caption-tracking);
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -629,9 +669,9 @@ button:focus-visible {
 .plate-repo-link {
   flex: none;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--caption-size);
   line-height: 1.4;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--caption-tracking);
   text-transform: uppercase;
   color: var(--muted);
   white-space: nowrap;
@@ -664,9 +704,9 @@ button:focus-visible {
   padding-left: 12px;
   border-left: 2px solid var(--accent-soft);
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: var(--caption-size);
   line-height: 1.6;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--caption-tracking);
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -757,9 +797,9 @@ button:focus-visible {
   border-bottom: 1px solid var(--rule);
   background: var(--accent-wash);
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: var(--caption-size);
   line-height: 1.4;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--caption-tracking);
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -823,9 +863,9 @@ button:focus-visible {
 
 .layer-index {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--caption-size);
   line-height: 1.5;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--caption-tracking);
   color: var(--bronze);
   font-variant-numeric: tabular-nums;
 }
@@ -1196,6 +1236,11 @@ button:focus-visible {
     padding-left: 0;
   }
 
+  .plate-spec {
+    column-gap: 10px;
+    letter-spacing: 0.02em;
+  }
+
   .chapter-head {
     flex-direction: column;
   }
@@ -1246,9 +1291,9 @@ button:focus-visible {
   padding: 0;
   border: 0;
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: var(--caption-size);
   line-height: 1;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--caption-tracking);
 }
 
 .lang-toggle > a,
@@ -1337,9 +1382,9 @@ button:focus-visible {
 
 .ar-no {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: var(--caption-size);
   line-height: 1.5;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--caption-tracking);
   color: var(--bronze);
 }
 
@@ -1354,9 +1399,9 @@ button:focus-visible {
   gap: 4px 20px;
   margin: 0;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--caption-size);
   line-height: 1.5;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--caption-tracking);
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -1378,6 +1423,10 @@ button:focus-visible {
 
 .ar-title a:hover {
   color: var(--accent);
+}
+
+.ar-title-end {
+  white-space: nowrap;
 }
 
 .ar-arrow {
@@ -1459,9 +1508,9 @@ button:focus-visible {
 .pb-toc-label,
 .pb-progress-value {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--caption-size);
   line-height: 1.5;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--caption-tracking);
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -1504,8 +1553,8 @@ button:focus-visible {
 .pb-toc-index {
   flex: none;
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
+  font-size: var(--caption-size);
+  letter-spacing: var(--caption-tracking);
   color: var(--bronze);
 }
 
@@ -1567,9 +1616,9 @@ button:focus-visible {
   display: block;
   margin-bottom: 16px;
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: var(--caption-size);
   line-height: 1.5;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--caption-tracking);
   color: var(--bronze);
 }
 
@@ -1610,8 +1659,8 @@ button:focus-visible {
 .pb-h3-index {
   flex: none;
   font-family: var(--mono);
-  font-size: 11.5px;
-  letter-spacing: 0.07em;
+  font-size: var(--caption-size);
+  letter-spacing: var(--caption-tracking);
   color: var(--bronze);
 }
 
@@ -1681,9 +1730,9 @@ button:focus-visible {
   top: 0;
   left: 0;
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: var(--caption-size);
   line-height: calc(17px * 1.7);
-  letter-spacing: 0.06em;
+  letter-spacing: var(--caption-tracking);
   color: var(--bronze);
 }
 
@@ -1773,9 +1822,9 @@ button:focus-visible {
   padding-block: 12px;
   border-bottom-color: var(--rule-strong);
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: var(--caption-size);
   font-weight: 400;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--caption-tracking);
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -1876,9 +1925,9 @@ button:focus-visible {
 
 .pb-snapshot-grid dt {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: var(--caption-size);
   line-height: 1.55;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--caption-tracking);
   text-transform: uppercase;
   color: var(--bronze-ink);
 }
@@ -1904,10 +1953,10 @@ button:focus-visible {
 .pb-callout-label {
   margin: 0 0 6px;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: var(--caption-size);
   font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--caption-tracking);
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -1952,8 +2001,8 @@ button:focus-visible {
   display: block;
   margin-bottom: 4px;
   font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.09em;
+  font-size: var(--caption-size);
+  letter-spacing: var(--caption-tracking);
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -1972,7 +2021,7 @@ button:focus-visible {
   flex-wrap: wrap;
   gap: 12px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--caption-size);
   color: var(--muted);
 }
 
@@ -2011,7 +2060,7 @@ button:focus-visible {
 .bm-row,
 .bm-axis-row {
   display: grid;
-  grid-template-columns: 168px minmax(0, 1fr) 172px;
+  grid-template-columns: 168px minmax(0, 1fr) 192px;
 }
 
 .bm-row {
@@ -2062,7 +2111,7 @@ button:focus-visible {
 
 .bm-val {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: var(--caption-size);
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
@@ -2179,7 +2228,7 @@ button:focus-visible {
   padding: 0 5px;
   background: var(--paper);
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: var(--caption-size);
   font-weight: 600;
   color: var(--accent);
   white-space: nowrap;
@@ -2232,7 +2281,7 @@ button:focus-visible {
   position: relative;
   height: 16px;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: var(--caption-size);
   font-variant-numeric: tabular-nums;
   color: var(--faint);
 }
@@ -2259,7 +2308,7 @@ button:focus-visible {
 .bm-fig-note {
   margin: 12px 0 0;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--caption-size);
   line-height: 1.55;
   color: var(--muted);
 }
@@ -2356,7 +2405,7 @@ button:focus-visible {
 .ac-zone-meta {
   margin: 2px 0 0;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: var(--caption-size);
   letter-spacing: 0.04em;
   color: var(--muted);
 }
@@ -2388,7 +2437,7 @@ button:focus-visible {
 
 .ac-layer-detail {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: var(--caption-size);
   line-height: 1.45;
   color: var(--muted);
 }
@@ -2397,7 +2446,7 @@ button:focus-visible {
   margin: auto 0 0;
   padding-top: 10px;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: var(--caption-size);
   line-height: 1.5;
   color: var(--muted);
 }
@@ -2446,8 +2495,8 @@ button:focus-visible {
 .ac-boundary-label {
   margin: 0;
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.09em;
+  font-size: var(--caption-size);
+  letter-spacing: var(--caption-tracking);
   text-align: center;
   text-transform: uppercase;
   color: var(--bronze-ink);
@@ -2520,7 +2569,7 @@ button:focus-visible {
 
 .ac-channel-detail {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: var(--caption-size);
   color: var(--muted);
 }
 
@@ -2577,7 +2626,7 @@ button:focus-visible {
 
 .ac-summary-detail {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: var(--caption-size);
   line-height: 1.45;
   color: var(--muted);
 }
@@ -2607,7 +2656,7 @@ button:focus-visible {
 
 .ac-share-signal {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: var(--caption-size);
   line-height: 1.4;
   color: var(--muted);
 }
