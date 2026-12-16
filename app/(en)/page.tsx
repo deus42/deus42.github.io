@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMetadata({
   lang: 'en',
   title: 'Oleksii Gapchenko — Solution Architect',
   description:
-    'Oleksii Gapchenko — Solution Architect. Software projects and notes on system architecture, ML research, and working with AI agents.',
+    'Oleksii Gapchenko, Solution Architect. Enterprise architecture, product launches across multiple systems, and software I build with AI agents.',
   author: 'Oleksii Gapchenko',
   type: 'profile',
 });

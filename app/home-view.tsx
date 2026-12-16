@@ -215,7 +215,17 @@ export function HomeView({ lang }: { lang: Lang }) {
           </div>
           <div className="chapter-body">
             <div className="prose">
-              <p>{experience.intro}</p>
+              <p>
+                {experience.intro.map((run) =>
+                  run.href ? (
+                    <a key={run.text} className="text-link" href={run.href}>
+                      {run.text}
+                    </a>
+                  ) : (
+                    run.text
+                  ),
+                )}
+              </p>
             </div>
             <section
               className="layers-plate"

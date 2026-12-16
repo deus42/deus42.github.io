@@ -21,11 +21,11 @@ node scripts/verify-dist.mjs
 # Output: dist/client
 ```
 
-`scripts/verify-dist.mjs` checks the built output for all eight content routes: `<html lang>`, title, canonical, `hreflang`, `og:locale` and `og:locale:alternate` (all inside `<head>`), landmarks, same-page and cross-page `#fragment` targets, local assets (with `/the-getaway/` allowlisted as a separate same-origin site), and the email markup on both homepages. It also checks that the two redirect pages exist, are not indexed, point their canonical, `<noscript>` refresh, and fallback link at the new article URL, that `404.html` exists, and that no `<name>.html` shadows a `<name>/` directory without `index.html`. The Pages workflow runs it after every build.
+`scripts/verify-dist.mjs` checks the built output for all twelve content routes: `<html lang>`, title, canonical, `hreflang`, `og:locale` and `og:locale:alternate` (all inside `<head>`), landmarks, same-page and cross-page `#fragment` targets, local assets (with `/the-getaway/` allowlisted as a separate same-origin site), and the email markup on both homepages. It also checks that the two redirect pages exist, are not indexed, point their canonical, `<noscript>` refresh, and fallback link at the new article URL, that `404.html` exists, and that no `<name>.html` shadows a `<name>/` directory without `index.html`. The Pages workflow runs it after every build.
 
 ## Routes and structure
 
-The static export has eight content pages, each with its own true `<html lang>`, plus two redirect pages for retired URLs:
+The static export has twelve content pages, each with its own true `<html lang>`, plus two redirect pages for retired URLs:
 
 | Route | Output | Page |
 |---|---|---|
@@ -33,10 +33,14 @@ The static export has eight content pages, each with its own true `<html lang>`,
 | `/uk/` | `uk/index.html` | Ukrainian homepage |
 | `/articles/` | `articles/index.html` | English Articles index |
 | `/uk/articles/` | `uk/articles/index.html` | Ukrainian Articles index (`Статті`) |
-| `/articles/agentic-playbook/` | `articles/agentic-playbook/index.html` | English Agentic Playbook |
-| `/uk/articles/agentic-playbook/` | `uk/articles/agentic-playbook/index.html` | Ukrainian Agentic Playbook |
+| `/articles/architecture-beyond-the-diagram/` | `articles/architecture-beyond-the-diagram/index.html` | English Architecture Beyond the Diagram |
+| `/uk/articles/architecture-beyond-the-diagram/` | `uk/articles/architecture-beyond-the-diagram/index.html` | Ukrainian Architecture Beyond the Diagram |
+| `/articles/building-allcheck/` | `articles/building-allcheck/index.html` | English Building and Running AllCheck |
+| `/uk/articles/building-allcheck/` | `uk/articles/building-allcheck/index.html` | Ukrainian Building and Running AllCheck |
 | `/articles/technical-writing-with-ai/` | `articles/technical-writing-with-ai/index.html` | English Technical Writing with AI |
 | `/uk/articles/technical-writing-with-ai/` | `uk/articles/technical-writing-with-ai/index.html` | Ukrainian Technical Writing with AI |
+| `/articles/agentic-playbook/` | `articles/agentic-playbook/index.html` | English Agentic Playbook |
+| `/uk/articles/agentic-playbook/` | `uk/articles/agentic-playbook/index.html` | Ukrainian Agentic Playbook |
 | `/playbook/` | `playbook/index.html` | Redirect to `/articles/agentic-playbook/` (`?lang=uk` goes to the Ukrainian article) |
 | `/uk/playbook/` | `uk/playbook/index.html` | Redirect to `/uk/articles/agentic-playbook/` |
 
@@ -55,7 +59,7 @@ The site is an editorial, architectural-monograph layout: warm alabaster paper (
 - **Header (all routes):** the `DEUS · Swiss Geometric Wordmark` (an inline `78×22` SVG geometric wordmark in ink with a deep-pine crossbar accent inside `E`, linking to `/` or `/uk/` with the name as its accessible label) and the `Products`, `Experience`, `Articles`, `Contact` links (`Продукти`, `Досвід`, `Статті`, `Контакти` in Ukrainian), mapping 1:1 to chapters `01`–`04` on the homepage so every header link scrolls consistently on home (and jumps to that section from article pages). Cross-document view transitions keep the header in place while the page cross-fades in `140ms` (off under `prefers-reduced-motion`). Old `?lang=uk` links on `/` forward to `/uk/`.
 - **Opening (`/#top`):** a two-column split with `Solution Architect`, the `<h1>` `Oleksii Gapchenko`, and a single lead sentence on the left, and the frameless architectural study plate on the right with no caption. A four-column specification strip (`Career`, `Focus`, `GitHub`, `Location`) runs below; it has no bottom rule of its own, so the Products chapter's top rule closes it.
 - **01 / Products (`/#products`):** AllCheck (`01`, open beta) is a flagship strip with its plate on the left and details on the right. Below it a `2×2` grid holds Capsula (`02`, private beta), Routewise (`03`, prototype), MoneyWave (`04`, open source), and Untagged (`05`, playable demo); it collapses to one column on phones. All five plates crop to `16:9`. Each product's plate and heading link straight to its primary destination (`allcheck.app`, `capsula.fit`, `github.com/deus42/Routewise`, `github.com/deus42/moneywave`, `deus42.github.io/the-getaway/`); products that also have a public repository (`Capsula`, `Untagged`) carry a quiet right-aligned `GitHub ↗` on the title baseline, with no separate bottom link bar. A single `Also` (`Також`) line describes what `StandUp Pal` and `Afterchess` do.
-- **02 / Experience (`/#experience`):** a one-sentence opening, followed by a four-row experience elevation plate (`01 Code and Products`, `02 Architecture and Cloud`, `03 Teams and Delivery`, `04 ML, R&D, and AI`), and the stack line (`AWS · Azure · .NET · Java · TypeScript · React · Python · ML`).
+- **02 / Experience (`/#experience`):** a one-sentence opening (linking inline to `Architecture Beyond the Diagram`), followed by a four-row experience elevation plate (`01 Product & Business Architecture`, `02 Enterprise Systems & Cloud`, `03 Teams, Contracts & Delivery`, `04 ML, R&D, and AI`), and the stack line (`AWS · Azure · .NET · Java · TypeScript · React · Python · ML`).
 - **03 / Articles (`/#articles`):** published essays pulled directly from `articles-registry.ts` (number, date, reading time, clickable title with arrow, one-sentence excerpt). Standalone `/articles/` and `/uk/articles/` routes remain available as direct directory URLs.
 - **04 / Contact (`/#contact`) and footer:** a full-bleed obsidian closing band anchored flush to the bottom of the viewport via a `100svh` flex-column body. The left rail has `04 / Contact`; the right column has `Get in touch`, the copyable email (`deusson@gmail.com` appears once on the page), and `LinkedIn` and `X`. The shared footer (`SiteFooter`, identical across all six pages) holds only the copyright on the left and the `EN / UA` typographic slash switch on the right. Print renders the band as white paper with dark ink.
 - **Articles (`/articles/` and `/uk/articles/`):** a calm editorial index of published articles from the registry: number, date, reading time, clickable title with a quiet arrow, and a one-sentence excerpt.

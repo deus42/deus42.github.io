@@ -42,6 +42,9 @@ export type SystemLayer = {
 /** A run of text; `em` marks the restrained italic accents in the hero lead. */
 export type Run = { text: string; em?: boolean };
 
+/** A run of text; `href` turns it into an inline link inside the sentence. */
+export type LinkRun = { text: string; href?: string };
+
 export type HomeContent = {
   skip: string;
   eyebrow: string;
@@ -59,7 +62,7 @@ export type HomeContent = {
   };
   experience: {
     label: string;
-    intro: string;
+    intro: LinkRun[];
     layersLabel: string;
     layersHeader: [string, string];
     layers: SystemLayer[];
@@ -124,7 +127,7 @@ const en: HomeContent = {
     {
       term: 'Focus',
       value:
-        'Leading enterprise architecture transformations and major product launches',
+        'Enterprise architecture, multi-system product launches, and AI-assisted engineering',
     },
     {
       term: 'GitHub',
@@ -248,30 +251,36 @@ const en: HomeContent = {
   },
   experience: {
     label: 'Experience',
-    intro:
-      'Designing and shipping large-scale systems alongside the teams who run and support them.',
+    intro: [
+      { text: 'I’ve written about ' },
+      {
+        text: 'how I approach the role',
+        href: '/articles/architecture-beyond-the-diagram/',
+      },
+      { text: ', from discovery to production.' },
+    ],
     layersLabel: 'Four areas of experience',
     layersHeader: ['Area', 'In practice'],
     layers: [
       {
         index: '01',
-        title: 'Code and Products',
-        text: 'Building backend services, data pipelines, distributed systems, and web interfaces across multiple stacks, alongside independent software.',
+        title: 'Product & Business Architecture',
+        text: 'Working with product, business, legal, and security to define commercial rules and turn them into system boundaries and data models.',
       },
       {
         index: '02',
-        title: 'Architecture and Cloud',
-        text: 'Modernizing more than 50 enterprise applications, moving systems to the cloud without downtime, setting up SSO and access controls, integrations, and tuning performance and cloud spend.',
+        title: 'Enterprise Systems & Cloud',
+        text: 'Modernizing more than 50 enterprise applications across AWS, Azure, and SaaS: zero-downtime migrations, SSO and access control, integrations, performance, and cloud spend.',
       },
       {
         index: '03',
-        title: 'Teams and Delivery',
-        text: 'Working with business, product, and up to eight engineering teams on complex launches: resolving cross-team dependencies, aligning on decisions, and mentoring engineers.',
+        title: 'Teams, Contracts & Delivery',
+        text: 'Aligning up to eight teams on complex launches, agreeing on API contracts, verifying design assumptions against live systems, and mentoring engineers.',
       },
       {
         index: '04',
         title: 'ML, R&D, and AI',
-        text: 'Pre-LLM machine learning work: document understanding, NLP, model evaluation, and research prototypes, now extended into daily software development with AI agents.',
+        text: 'Prototyping document understanding tools and evaluating NLP models before LLMs. Now building software with AI agents and automating checks on architecture specs and contracts.',
       },
     ],
   },
@@ -317,7 +326,7 @@ const uk: HomeContent = {
     {
       term: 'Фокус',
       value:
-        'Трансформація корпоративної архітектури та запуски великих продуктів',
+        'Корпоративна архітектура, запуски продуктів одразу в кількох системах і розробка з AI',
     },
     {
       term: 'GitHub',
@@ -441,30 +450,36 @@ const uk: HomeContent = {
   },
   experience: {
     label: 'Досвід',
-    intro:
-      'Проєктування й запуск великих систем разом із командами, які їх підтримують.',
+    intro: [
+      { text: 'Я написав про те, ' },
+      {
+        text: 'як підходжу до цієї ролі',
+        href: '/uk/articles/architecture-beyond-the-diagram/',
+      },
+      { text: ', від перших вимог до продакшну.' },
+    ],
     layersLabel: 'Чотири напрями досвіду',
     layersHeader: ['Напрям', 'На практиці'],
     layers: [
       {
         index: '01',
-        title: 'Код і продукти',
-        text: 'Розробка бекенд-сервісів, даних, розподілених систем і вебінтерфейсів на кількох стеках, а також власні продукти.',
+        title: 'Продуктова й бізнес-архітектура',
+        text: 'Робота з продуктом, бізнесом, юристами й безпекою: визначення комерційних правил і перетворення їх на межі систем та моделі даних.',
       },
       {
         index: '02',
-        title: 'Архітектура й хмара',
-        text: 'Оновлення понад 50 корпоративних застосунків, перенесення систем у хмару без простою, SSO й права доступу, інтеграції, оптимізація швидкодії та витрат на хмару.',
+        title: 'Корпоративні системи й хмара',
+        text: 'Оновлення понад 50 корпоративних застосунків в AWS, Azure та SaaS: міграції без простою, SSO й права доступу, інтеграції, швидкодія та витрати на хмару.',
       },
       {
         index: '03',
-        title: 'Команди й запуски',
-        text: 'Спільні запуски з бізнесом, продуктом і до восьми інженерних команд: узгодження складних залежностей, технічні рішення й менторство.',
+        title: 'Команди, контракти й запуски',
+        text: 'Координація до восьми команд на складних запусках, узгодження API-контрактів, перевірка архітектурних припущень на реальних системах і менторство інженерів.',
       },
       {
         index: '04',
         title: 'ML, R&D та AI',
-        text: 'Прикладний ML ще до епохи LLM: розпізнавання документів, обробка тексту, оцінка моделей і дослідницькі прототипи, а сьогодні це продовжується в щоденній роботі з AI-агентами.',
+        text: 'Прототипи інструментів для розпізнавання документів і оцінка NLP-моделей ще до епохи LLM. Тепер розробка з AI-агентами й автоматизація перевірок архітектурних специфікацій і контрактів.',
       },
     ],
   },

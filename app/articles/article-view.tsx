@@ -14,6 +14,10 @@ import { useActiveSection } from '../site-hooks';
 import type { Lang } from './agentic-playbook-content';
 import { AllcheckFigure, isAllcheckFigureId } from './allcheck-figures';
 import {
+  ArchitectureFigure,
+  isArchitectureFigureId,
+} from './architecture-figures';
+import {
   articleStats,
   type ArticleBlock,
   type ArticleContent,
@@ -200,6 +204,9 @@ function BlockView({
         </aside>
       );
     case 'figure':
+      if (isArchitectureFigureId(block.id)) {
+        return <ArchitectureFigure id={block.id} lang={lang} />;
+      }
       return isAllcheckFigureId(block.id) ? (
         <AllcheckFigure id={block.id} lang={lang} />
       ) : (

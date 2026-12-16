@@ -3,6 +3,7 @@
 
 import { articleRoute, type Lang, type LocalizedRoute } from '../site-metadata';
 import { playbook, playbookStats } from './agentic-playbook-content';
+import { architectureBeyondTheDiagramArticle } from './architecture-beyond-the-diagram-content';
 import { articleStats } from './article-content-types';
 import { buildingAllcheckArticle } from './building-allcheck-content';
 import { technicalWritingWithAiArticle } from './technical-writing-with-ai-content';
@@ -24,6 +25,29 @@ export type ArticleEntry = {
 };
 
 export const ARTICLES: readonly ArticleEntry[] = [
+  {
+    slug: 'architecture-beyond-the-diagram',
+    number: '04',
+    published: '2026-12',
+    route: articleRoute('architecture-beyond-the-diagram'),
+    title: {
+      en: 'Architecture Beyond the Diagram',
+      uk: 'Архітектура за межами діаграми',
+    },
+    date: { en: 'December 2026', uk: 'Грудень 2026' },
+    minutes: {
+      en: articleStats(architectureBeyondTheDiagramArticle.en).minutes,
+      uk: articleStats(architectureBeyondTheDiagramArticle.uk).minutes,
+    },
+    excerpt: {
+      en: 'How I work out which team owns a change, when we can drop an integration, and what I need to see before I sign off on a design.',
+      uk: 'Як я зʼясовую, яка команда відповідає за зміну, коли від інтеграції можна відмовитися і що мені треба побачити, перш ніж погодити дизайн системи.',
+    },
+    description: {
+      en: 'How I work with product and engineering teams to define business rules, verify what live systems support, and test API contracts before launch.',
+      uk: 'Як я разом із продуктовими та інженерними командами визначаю бізнес-правила, перевіряю, що підтримують реальні системи, і тестую API-контракти перед запуском.',
+    },
+  },
   {
     slug: 'building-allcheck',
     number: '03',

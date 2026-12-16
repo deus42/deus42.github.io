@@ -9,9 +9,13 @@ import {
   type PlaybookContent,
 } from './agentic-playbook-content';
 import type { AllcheckFigureId } from './allcheck-figures';
+import type { ArchitectureFigureId } from './architecture-figures';
 import type { BenchmarkFigureId } from './benchmark-figures';
 
-export type ArticleFigureId = BenchmarkFigureId | AllcheckFigureId;
+export type ArticleFigureId =
+  | BenchmarkFigureId
+  | AllcheckFigureId
+  | ArchitectureFigureId;
 
 export type ArticleBlock =
   | Exclude<Block, { kind: 'figure' } | { kind: 'section' }>

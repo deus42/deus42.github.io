@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMetadata({
   lang: 'uk',
   title: 'Олексій Гапченко — Solution Architect',
   description:
-    'Олексій Гапченко — Solution Architect. Проєкти та нотатки про системну архітектуру, ML-дослідження й роботу з AI-агентами.',
+    'Олексій Гапченко, Solution Architect. Корпоративна архітектура, запуски продуктів одразу в кількох системах і застосунки, які я створюю з AI-агентами.',
   author: 'Олексій Гапченко',
   type: 'profile',
 });
