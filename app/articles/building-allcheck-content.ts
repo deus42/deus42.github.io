@@ -197,7 +197,7 @@ const en: ArticleContent = {
       id: 'operational-scars',
       index: '04',
       nav: 'Scars',
-      title: 'Two operational scars',
+      title: 'Three operational scars',
       blocks: [
         {
           kind: 'p',
@@ -212,9 +212,17 @@ const en: ArticleContent = {
           text: 'The other mistake was ControlRoom’s first home screen, which looked too much like Grafana. I’d put enough panels on it to fill several screens, and on a quiet afternoon I enjoyed scrolling around to see what everything was doing. When something did break, I had to do the same scrolling just to find out whether there was anything I needed to decide. I rebuilt the page around one question: what actually needs my attention right now? Everything waiting on me fits on one laptop screen now, and the timings and logs behind each item are a click away.',
         },
         {
+          kind: 'p',
+          text: 'The third scar was in the codebase itself. At the pace I was building AllCheck with AI, it was easy to say yes to another one-off script. Seven months in, I audited the repo and found 328 of them in `scripts/`, each with a date in its name. The audit also turned up 97.8 MB of static JSON in `src/`, duplicated lease and retry loops, and secondary scrapers that had grown far larger than the job called for.',
+        },
+        {
+          kind: 'p',
+          text: 'I turned those patterns into a rule-based scanner that never calls an LLM, and cleaned up the repo. The duplicate loops became one shared implementation, and the static JSON in `src/` dropped to 1.48 MB, a 98.5% reduction. All told, the cleanup removed 52,611 lines, about 13% of the codebase, without changing how AllCheck behaves. The scanner is now public as `deus-anti-ai-code-slop` in [deus42/deus-agent-skills](https://github.com/deus42/deus-agent-skills), and it checks every diff before I commit.',
+        },
+        {
           kind: 'callout',
           label: 'Lesson',
-          text: 'A scheduled job should pick up from a record on disk rather than from an old chat, and a first screen should show only the decisions that are still open.',
+          text: 'A scheduled job should pick up from a record on disk rather than from an old chat, a first screen should show only the decisions that are still open, and every cleanup should leave behind a check that stops the same shortcut from coming back.',
         },
       ],
     },
@@ -437,7 +445,7 @@ const uk: ArticleContent = {
       id: 'operational-scars',
       index: '04',
       nav: 'Шрами',
-      title: 'Два операційні шрами',
+      title: 'Три операційні шрами',
       blocks: [
         {
           kind: 'p',
@@ -452,9 +460,17 @@ const uk: ArticleContent = {
           text: 'Другою помилкою був перший головний екран ControlRoom, надто схожий на Grafana. Панелей я туди наставив на кілька екранів, і спокійного дня мені навіть подобалося гортати й дивитися, що там чим зайняте. А коли щось справді ламалося, доводилося гортати так само, тільки щоб зрозуміти, чи є там щось, що маю вирішити я. Я перебудував сторінку довкола одного питання: що справді потребує моєї уваги просто зараз? Тепер усе, що чекає на мене, вміщається на одному екрані ноутбука, а заміри й логи до кожного пункту відкриваються в один клік.',
         },
         {
+          kind: 'p',
+          text: 'Третій шрам був у самому коді. У тому темпі, в якому я будував AllCheck з AI, легко було сказати «так» ще одному одноразовому скрипту. Через сім місяців я провів аудит репозиторію й знайшов у `scripts/` 328 таких скриптів, кожен із датою в назві. Аудит також виявив 97,8 МБ статичного JSON у `src/`, продубльовані цикли lease і повторних спроб та другорядні скрейпери, які розрослися значно більше, ніж було треба для їхньої роботи.',
+        },
+        {
+          kind: 'p',
+          text: 'Ці патерни я перетворив на сканер, який працює за правилами й ніколи не викликає LLM, і почистив репозиторій. Продубльовані цикли стали однією спільною реалізацією, а статичний JSON у `src/` зменшився до 1,48 МБ, тобто на 98,5%. Загалом прибирання забрало 52\u00a0611 рядків, близько 13% усього коду, а поведінка AllCheck не змінилася. Тепер сканер опубліковано як `deus-anti-ai-code-slop` у [deus42/deus-agent-skills](https://github.com/deus42/deus-agent-skills), і він перевіряє кожен diff, перш ніж я зроблю коміт.',
+        },
+        {
           kind: 'callout',
           label: 'Урок',
-          text: 'Планова задача має продовжувати роботу із запису на диску, а не зі старого чату. На першому екрані місце тільки рішенням, яких ще не ухвалено.',
+          text: 'Планова задача має продовжувати роботу із запису на диску, а не зі старого чату. На першому екрані місце тільки рішенням, яких ще не ухвалено. Кожне прибирання має лишати по собі перевірку, яка не дасть знову піти тим самим легким шляхом.',
         },
       ],
     },

@@ -231,7 +231,7 @@ const en: PlaybookContent = {
           },
           {
             "kind": "p",
-            "text": "I keep about 45 core skills and load specialist sets on demand. Every `description` takes up space in every chat, so I use it to say when the skill should fire. “Before merging a change to authentication” beats “a skill for security.”"
+            "text": "I keep 48 core skills and load specialist sets on demand. Every `description` takes up space in every chat, so I use it to say when the skill should fire. “Before merging a change to authentication” beats “a skill for security.”"
           },
           {
             "kind": "table",
@@ -243,29 +243,33 @@ const en: PlaybookContent = {
             "rows": [
               [
                 "Research and planning",
-                "`find-skills`, `brainstorming`, `grill-me`, `writing-plans`, `planning-and-task-breakdown`, `codebase-design`"
+                "`find-skills`, `brainstorming`, `grill-me`, `writing-plans`, `planning-and-task-breakdown`, `codebase-design`, `deus-architect`"
               ],
               [
                 "Writing and UI taste",
-                "Authorial voice guide, Anti-AI check, visual critique, diagram rules"
+                "`deus-voice`, `deus-anti-ai-roast`, `deus-ui-taste-review`, `deus-drawing`"
               ],
               [
                 "Development and isolation",
-                "`using-git-worktrees`, `test-driven-development`, `dispatching-parallel-agents`, `split-to-prs`"
+                "`using-git-worktrees`, `test-driven-development`, `dispatching-parallel-agents`, `split-to-prs`, `deus-anti-rabbit-hole`"
               ],
               [
                 "Verification and debugging",
-                "`verification-before-completion`, `agent-browser`, `systematic-debugging`, `gh-fix-ci`"
+                "`verification-before-completion`, `agent-browser`, `systematic-debugging`, `gh-fix-ci`, `deus-anti-ai-code-slop`"
               ],
               [
                 "Review and security",
-                "`requesting-code-review`, `receiving-code-review`, `grill-me-review`, `review-security`"
+                "`requesting-code-review`, `receiving-code-review`, `grill-me-review`, `review-security`, `deus-cross-model-review`"
               ],
               [
                 "Memory and handoff",
                 "`handoff`, `planning-with-files`, `skill-creator`"
               ]
             ]
+          },
+          {
+            "kind": "p",
+            "text": "I extracted the eight `deus-*` skills in the table from my private registry into [deus42/deus-agent-skills](https://github.com/deus42/deus-agent-skills), which is public under the MIT license. I stripped out my local paths, project-specific examples, and the model names that would date them, so the rules still make sense on someone else’s machine with a different model. You can install them with `npx skills add deus42/deus-agent-skills`."
           },
           {
             "kind": "p",
@@ -431,6 +435,10 @@ const en: PlaybookContent = {
       },
       {
         "kind": "p",
+        "text": "My `deus-anti-ai-code-slop` skill then scans the diff against fixed rules, without an LLM. It blocks code fitted to specific test cases, deleted assertions, hardcoded override maps, large data files in `src/`, dated one-off scripts, and duplicated lease and retry loops. The last three had built up in AllCheck, and I wrote about clearing them out in [Building and Running AllCheck](/articles/building-allcheck/#operational-scars). Only a clean diff goes on to `deus-cross-model-review`, which brings in another model family by default, or two other families for shared gates, auth and security, migrations, or core architecture."
+      },
+      {
+        "kind": "p",
         "text": "The model that wrote the code tends to defend its choices. For substantial changes I give a reviewer from another family just the diff in a fresh, read-only chat. On this site, local checks were green when that reviewer found three holes in the link and build checks. One of them let through a link to a missing section on another page."
       },
       {
@@ -526,7 +534,7 @@ const en: PlaybookContent = {
           },
           {
             "kind": "p",
-            "text": "I cover the full cross-family writing pipeline, its Anti-AI checks, and two rounds of blind benchmark data in [Technical Writing with AI](/articles/technical-writing-with-ai/)."
+            "text": "I’ve published the workflow behind these documents as `deus-architect` and the diagram rules as `deus-drawing`, both in [deus42/deus-agent-skills](https://github.com/deus42/deus-agent-skills). I cover the full cross-family writing pipeline, its Anti-AI checks, and two rounds of blind benchmark data in [Technical Writing with AI](/articles/technical-writing-with-ai/)."
           }
         ]
       }
@@ -755,7 +763,7 @@ const uk: PlaybookContent = {
           },
           {
             "kind": "p",
-            "text": "Базових навичок тримаю близько 45, а спеціалізовані набори підвантажую за потреби. Кожен `description` займає місце в кожному чаті, тож я пишу в ньому, коли навичка має ввімкнутися. «Перед мерджем змін в автентифікації» спрацьовує краще, ніж «навичка для безпеки»."
+            "text": "Базових навичок тримаю 48, а спеціалізовані набори підвантажую за потреби. Кожен `description` займає місце в кожному чаті, тож я пишу в ньому, коли навичка має ввімкнутися. «Перед мерджем змін в автентифікації» спрацьовує краще, ніж «навичка для безпеки»."
           },
           {
             "kind": "table",
@@ -767,29 +775,33 @@ const uk: PlaybookContent = {
             "rows": [
               [
                 "Дослідження і планування",
-                "`find-skills`, `brainstorming`, `grill-me`, `writing-plans`, `planning-and-task-breakdown`, `codebase-design`"
+                "`find-skills`, `brainstorming`, `grill-me`, `writing-plans`, `planning-and-task-breakdown`, `codebase-design`, `deus-architect`"
               ],
               [
                 "Тексти і смак в UI",
-                "Настанови з авторського голосу, перевірка Anti-AI, візуальна критика, правила для діаграм"
+                "`deus-voice`, `deus-anti-ai-roast`, `deus-ui-taste-review`, `deus-drawing`"
               ],
               [
                 "Розробка та ізоляція",
-                "`using-git-worktrees`, `test-driven-development`, `dispatching-parallel-agents`, `split-to-prs`"
+                "`using-git-worktrees`, `test-driven-development`, `dispatching-parallel-agents`, `split-to-prs`, `deus-anti-rabbit-hole`"
               ],
               [
                 "Перевірка і налагодження",
-                "`verification-before-completion`, `agent-browser`, `systematic-debugging`, `gh-fix-ci`"
+                "`verification-before-completion`, `agent-browser`, `systematic-debugging`, `gh-fix-ci`, `deus-anti-ai-code-slop`"
               ],
               [
                 "Ревʼю і безпека",
-                "`requesting-code-review`, `receiving-code-review`, `grill-me-review`, `review-security`"
+                "`requesting-code-review`, `receiving-code-review`, `grill-me-review`, `review-security`, `deus-cross-model-review`"
               ],
               [
                 "Памʼять і передача контексту",
                 "`handoff`, `planning-with-files`, `skill-creator`"
               ]
             ]
+          },
+          {
+            "kind": "p",
+            "text": "Вісім навичок `deus-*` із таблиці я виніс зі свого приватного реєстру в [deus42/deus-agent-skills](https://github.com/deus42/deus-agent-skills), публічний репозиторій під ліцензією MIT. Я прибрав звідти свої локальні шляхи, приклади з конкретних проєктів і назви моделей, через які навички застаріли б, тож правила не втрачають сенсу й на чужій машині з іншою моделлю. Встановити їх можна командою `npx skills add deus42/deus-agent-skills`."
           },
           {
             "kind": "p",
@@ -955,6 +967,10 @@ const uk: PlaybookContent = {
       },
       {
         "kind": "p",
+        "text": "Потім моя навичка `deus-anti-ai-code-slop` сканує diff за фіксованими правилами, без LLM. Вона блокує код, підігнаний під конкретні тест-кейси, видалені асерти, зашиті в код мапи перевизначень, великі файли даних у `src/`, датовані одноразові скрипти та продубльовані цикли lease і повторних спроб. Останні три накопичилися в AllCheck, і про те, як я їх вичищав, я написав у статті [Як я будую й тримаю AllCheck](/uk/articles/building-allcheck/#operational-scars). Тільки чистий diff іде далі до навички `deus-cross-model-review`, яка за замовчуванням залучає іншу родину моделей, а дві інші родини для спільних обовʼязкових перевірок, автентифікації й безпеки, міграцій чи базової архітектури."
+      },
+      {
+        "kind": "p",
         "text": "Модель, яка написала код, схильна захищати свої рішення. Коли зміна суттєва, я віддаю тільки diff ревʼюеру з іншої родини в новому чаті з доступом лише для читання. На цьому сайті локальні перевірки були зелені, коли такий ревʼюер знайшов три діри в перевірках посилань і збірки. Одна з них пропускала посилання на розділ, якого на іншій сторінці немає."
       },
       {
@@ -1050,7 +1066,7 @@ const uk: PlaybookContent = {
           },
           {
             "kind": "p",
-            "text": "Повний пайплайн для текстів на моделях із різних родин, його перевірки Anti-AI та дані двох раундів сліпого бенчмарку я описую в статті [Technical Writing with AI](/uk/articles/technical-writing-with-ai/)."
+            "text": "Процес, за яким я пишу ці документи, я опублікував як `deus-architect`, а правила для діаграм як `deus-drawing`, і обидві навички лежать у [deus42/deus-agent-skills](https://github.com/deus42/deus-agent-skills). Повний пайплайн для текстів на моделях із різних родин, його перевірки Anti-AI та дані двох раундів сліпого бенчмарку я описую в статті [Technical Writing with AI](/uk/articles/technical-writing-with-ai/)."
           }
         ]
       }

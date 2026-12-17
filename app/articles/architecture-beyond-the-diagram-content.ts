@@ -189,6 +189,10 @@ const en: ArticleContent = {
           kind: 'p',
           text: 'For a contract review, I start a fresh chat with a different model family, following the process in [Technical Writing with AI](/articles/technical-writing-with-ai/). I’ll often give it just the contract and ask for a sequence of requests that would leave two systems disagreeing about the same order. If I can reproduce the failure, I agree with the teams on who owns the fix.',
         },
+        {
+          kind: 'p',
+          text: 'The skills behind this workflow are public in [deus42/deus-agent-skills](https://github.com/deus42/deus-agent-skills): `deus-architect` for specs, `deus-drawing` for diagrams, and `deus-cross-model-review` for cross-family reviews.',
+        },
       ],
     },
     {
@@ -389,6 +393,10 @@ const uk: ArticleContent = {
         {
           kind: 'p',
           text: 'Для ревʼю контракту я відкриваю новий чат із моделлю з іншої родини, як описано в статті [Technical Writing with AI](/uk/articles/technical-writing-with-ai/). Часто я даю їй лише контракт і прошу послідовність запитів, після якої дві системи по-різному бачитимуть те саме замовлення. Якщо збій вдається відтворити, я домовляюся з командами, хто відповідає за виправлення.',
+        },
+        {
+          kind: 'p',
+          text: 'Навички, на яких тримається цей процес, лежать у публічному репозиторії [deus42/deus-agent-skills](https://github.com/deus42/deus-agent-skills): `deus-architect` для специфікацій, `deus-drawing` для діаграм і `deus-cross-model-review` для ревʼю моделями з інших родин.',
         },
       ],
     },

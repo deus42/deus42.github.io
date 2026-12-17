@@ -123,6 +123,10 @@ const en: PlaybookContent = {
         {
           "kind": "p",
           "text": "I skipped the interview for my first two drafts of this article and got an overly literary essay and a dry report crowded with numbers. A 30-question interview with A/B mockups settled the spec. This update ran through GPT-6.3 Astra → Claude Opus 5.5 → Gemini 4 Neon, after which Claude Fable 5.2 adapted it into Ukrainian and Opus checked parity."
+        },
+        {
+          "kind": "p",
+          "text": "I left model names out of the skills I shared in [deus42/deus-agent-skills](https://github.com/deus42/deus-agent-skills), so I can change that lineup without rewriting the rules. The repo includes my writing guide (`deus-voice`), the reviewer’s Anti-AI Roast checklist with its Ukrainian word list (`deus-anti-ai-roast`), and the architecture workflow with its Confluence validator (`deus-architect`)."
         }
       ]
     },
@@ -468,6 +472,10 @@ const uk: PlaybookContent = {
         {
           "kind": "p",
           "text": "Для перших двох чернеток цієї статті я пропустив інтервʼю й отримав надто літературне есе та сухий звіт, перевантажений цифрами. Специфікація склалася після інтервʼю на 30 питань з A/B-макетами. Це оновлення пройшло через GPT-6.3 Astra → Claude Opus 5.5 → Gemini 4 Neon, після чого Claude Fable 5.2 адаптував його українською, а Opus перевірив паритет."
+        },
+        {
+          "kind": "p",
+          "text": "У навичках, якими я поділився в [deus42/deus-agent-skills](https://github.com/deus42/deus-agent-skills), я обійшовся без назв моделей, тож можу змінити цей склад, не переписуючи правил. У репозиторії є мої настанови з письма (`deus-voice`), чекліст ревʼюера для Anti-AI Roast зі списком українських слів (`deus-anti-ai-roast`) і архітектурний процес із валідатором для Confluence (`deus-architect`)."
         }
       ]
     },
